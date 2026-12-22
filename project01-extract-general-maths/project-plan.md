@@ -20,7 +20,9 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 Migrate mt-rs incrementally on isolated candidate branches. Pin each accepted provider before changing its consumers, test the real callers and carry the verified pair forward. Compare against evolving main before any integration. Keep local development, default-branch integration and releases as separate decisions. All six provider arcs use `release/0.1.x`. No mt-rs push, merge, tag or publication is authorised by this closeout.
 
-**Arc 02 authority, 22 December 2026.** Duncan selected Slice 01 dispatch only, with CC (OpenAI GPT-6 Luna High) implementing and CDC (OpenAI GPT-6.1 Sol High) reviewing independently. Sophie authored and issues the first assignment and owns the planning index. CC owns the scoped local provider commit. No substitutions. [Arc 02](arc02-coordinates-and-intervals/arc-plan.md) opens at the accepted pair below. Stop after first-slice review and records. The counterpart is mt-rs Project08 on its planning branch, with new source work on `release/0.8.x`. The preceding GitHub authority was for Arc 01 only.
+**Arc 02 continuation.** Duncan authorised Autonomous Mode on 22 December 2026 through both Arc02 closeouts, including local commits and remediation. This supersedes the earlier Slice01 limit. Sophie owns arc design, opening handoffs, application and Git indexes. CC (/root/cc, GPT-6 Luna High) returns implementation patches and evidence from private exports. CDC (/root/cdc, GPT-6.1 Sol High) reviews independently and records retrospectives. These are the selected settings, with no substitution. Keep two contributors and expedited handoffs with at most five refinements. Stop at both local closes. No push, merge, tag, publish, version bump or Arc03 execution.
+
+**Original Arc 02 authority, 22 December 2026.** Duncan selected Slice 01 dispatch only, with CC (OpenAI GPT-6 Luna High) implementing and CDC (OpenAI GPT-6.1 Sol High) reviewing independently. Sophie authored and issues the first assignment and owns the planning index. CC owns the scoped local provider commit. No substitutions. [Arc 02](arc02-coordinates-and-intervals/arc-plan.md) opens at the accepted pair below. Stop after first-slice review and records. The counterpart is mt-rs Project08 on its planning branch, with new source work on `release/0.8.x`. The preceding GitHub authority was for Arc 01 only.
 
 ### Original Arc 01 authority and execution record
 
@@ -120,6 +122,8 @@ The [ledger](ledger.md) governs completion. All six capabilities must compose in
 CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
 
 ## Version History
+
+- **v1.11 · 2026-12-22.** Both Arc02s authorised through local closure.
 
 - **v1.10 · 2026-12-22.** Arc 02 Slice 01 independently accepted at `3c874e9`. The signed operation is ready for Project08. Further execution awaits a new handoff.
 

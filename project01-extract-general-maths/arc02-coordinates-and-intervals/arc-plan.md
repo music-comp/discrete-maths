@@ -2,7 +2,13 @@
 
 [Project 01](../project-plan.md) · [Composition ledger](ledger.md) · [First slice](slice01-signed-translation/slice-plan.md)
 
-**Opened 22 December 2026.** Duncan asked Sophie to plan and initiate every remaining arc. Sophie owns the opening contract and first dispatch. Only Slice 01 is authorised for execution, with CC (GPT-6 Luna High) implementing and CDC (GPT-6.1 Sol High) reviewing. Further slices are planned here so that a provider function has a known musical use. No later assignment, remote action or release follows automatically.
+**Opened 22 December 2026.** Duncan asked Sophie to plan and initiate every remaining arc. Sophie owns the opening contract and first dispatch. The first authorisation covered Slice 01, with CC (GPT-6 Luna High) implementing and CDC (GPT-6.1 Sol High) reviewing. Further slices are planned here so that a provider function has a known musical use. No later assignment, remote action or release follows automatically.
+
+## Joint preflight
+
+Duncan authorised Autonomous Mode on 22 December 2026 through both Arc02 closeouts, including local commits and remediation. This supersedes the earlier Slice01 limit. Sophie owns arc design, opening handoffs, application and Git indexes. CC (/root/cc, GPT-6 Luna High) returns implementation patches and evidence from private exports. CDC (/root/cdc, GPT-6.1 Sol High) reviews independently and records retrospectives. These are the selected settings, with no substitution. Keep two contributors and expedited handoffs with at most five refinements. Stop at both local closes. No push, merge, tag, publish, version bump or Arc03 execution.
+
+Use dedicated source worktrees `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.8.x` on release/0.8.x at `eac868ecdf78d2d1f202e5c854c2d11157c0e30f` and `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` on release/0.1.x at `3c874e91f38fc4f2aff3432ed657dc3ce27821ce`. Both started clean. Planning starts at mt-rs 622eb6b and discrete-maths 69ffc4e. Keep all eight untracked Project07 outputs untouched. Preserve the original 0.7.3 reference 2439924 and preceding provider 03df7dc. Never patch a moving provider. Use stable 1.95.0 and 1.91.0, fresh archives and isolated targets. Registry-only packaging still requires the unpublished provider. Builds and staging follow the prior Project08 Arc01 closing report in mt-rs. Inspect the local planning instructions, both projects, prior close and versioned development guide. Apply collaboration-framework 3.2.0, project management, work verification, testing, stewardship and Rust guidance under `/Users/oubiwann/Library/Application Support/ChatGPT-Profiles/personal/codex-home/skills`. Record every changed pin at handoff.
 
 ## Capability
 
@@ -24,13 +30,15 @@ Keep one accumulating provider branch `release/0.1.x`. Coordinate with the mt-rs
 
 ## Review and endpoint
 
-Each implementation needs a scoped ledger, attestation, independent verification, failures and dispositions. Follow [project proof requirements](../project-plan.md#adoption-proof-and-delivery). Accept composition only with matching provider and consumer commits, a fresh independent check and a project update. No approval to change a musical convention is implied. Record disagreements in the owning close and return to Sophie before a dependent dispatch. Stop at Slice 01 review for the present assignment.
+Each implementation needs a scoped ledger, attestation, independent verification, failures and dispositions. Follow [project proof requirements](../project-plan.md#adoption-proof-and-delivery). Accept composition only with matching provider and consumer commits, a fresh independent check and a project update. No approval to change a musical convention is implied. Record disagreements in the owning close and return to Sophie before a dependent dispatch. The current assignment ends at both Arc02 closes.
 
 ## Current position
 
-[Slice 01 accepted](slice01-signed-translation/closing-report.md) at `3c874e91f38fc4f2aff3432ed657dc3ce27821ce`. Authorised execution ended here. Slice 02 is unissued. Coordinate its source baseline with mt-rs Project08 before opening.
+[Slice 01 accepted](slice01-signed-translation/closing-report.md) at `3c874e91f38fc4f2aff3432ed657dc3ce27821ce`. The new authorisation continues with [Slice02](slice02-written-register/slice-plan.md) and the independently accepted Project08 baseline.
 
 ## Version History
+
+- **v1.2 · 2026-12-22.** Duncan extended autonomous execution to both full arcs. Use the Project08 release candidate for all new work.
 
 - **v1.1 · 2026-12-22.** Signed carry and residue accepted with no API correction. The cross-check with all representable written notes supports the planned adoption. No consumer change in this slice.
 
