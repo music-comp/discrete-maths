@@ -21,3 +21,5 @@ Change only provider modules, integration tests, README, NOTICE and add new test
 ## Assignment history
 
 - v1.0 · 2026-12-22. Sophie issued the initial assignment under the joint Arc03 authority.
+
+- v1.1 · 2026-12-22. [Original](cc-prompt.md) extended during implementation by [current assignment](cc-prompt-iteration01.md). Two general subset operations also serve the OTH vertex and edge predicates. Preserve the original work. Both return together for acceptance.
