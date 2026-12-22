@@ -12,9 +12,11 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 **Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
 
-[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Research](../artifacts/README.md)
+[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Closed Arc 03](arc03-finite-sets-and-transformations/closing-report.md) · [Research](../artifacts/README.md)
 
 ## Scope and authority
+
+**Arc03 closed locally, 22 December 2026.** [Results](arc03-finite-sets-and-transformations/closing-report.md) · [Independent review](arc03-finite-sets-and-transformations/cdc-verification.md). Provider `b6241fa` and adopter `43427eb` passed the paired native and staged checks against 0.7.3. The registry and hosted gates remain separate. This authorisation ended at Arc03. Sophie owns the next plan and initial handoff when authorised.
 
 [Arc03](arc03-finite-sets-and-transformations/arc-plan.md) · Duncan authorised Autonomous Mode for both complete Arc03s on 22 December 2026. Sophie plans both, initiates handoffs, owns every checkout mutation and Git index, and decides integration. CC (/root/cc, GPT-6 Luna High) implements in scratch. CDC (/root/cdc, GPT-6.1 Sol High) independently reproduces each delivery and the assembled results and writes retrospectives. These are Duncan’s selected roles and settings. Use expedited handoffs with at most five numbered corrections per assignment. Preserve prompts. Local commits and scoped remediation are authorised. Stop at the two local arc closes. No external changes, push, tag, publication, merge, version change, project acceptance or Arc04.
 
@@ -127,6 +129,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.14 · 2026-12-22.** Closed Arc03 locally with the paired finite-set migration verified and P03 accepted.
 - **v1.13 · 2026-12-22.** Opened paired Arc03 after the hosted Arc02 checks.
 
 - **v1.12 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.
