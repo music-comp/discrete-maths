@@ -52,6 +52,10 @@ Run the joint staged package and public client checks from the project plan on t
 - Final Slice 04 uses the dynamic prefix API for raw Scale recipes and the existing allocation-free cyclic inverse for validated four-gap OTH modes, with standard slice rotation. This resolves the source-grounded draft tradeoff without changing public musical behavior.
 - Slice 02 draft was prepared before acceptance solely to reduce handoff delay; it becomes executable only with the accepted provider pin recorded on issue.
 
+## Independent composition probe
+
+The manager `/root` authored [artifacts/parity.rs](artifacts/parity.rs) and requested its verbatim retention for the unique independent complete public-output comparison. It covers all 20736 ordered four-PC inputs, including invalid repetitions; 1728 named triples and eight edge strings; 3240 scale requests; full public mode snapshots and the known collision. Passing slice assertions alone cannot reconstruct this transcript. Compile the unchanged fixture separately against default-feature predecessor and accepted-candidate rlibs using the check-harmony rustc dependency flags; write stdout only to temporary transcripts and compare them. No supporting transcript logs or additional script are retained. Actual manager observations and the final pair/recipe belong in the arc close, with A10 pending the manager's final review.
+
 ## Composition and review
 
 Each change carries its own tests, public documentation, notice handling and applicable package checks. The project [adoption and evidence rules](../project-plan.md#adoption-proof-and-delivery) apply. Store evidence in the owning slice, preserving failed attempts and the input pair. No later slice may rely on an unaccepted interface. If a consumer exposes a flaw in a proposed generalisation, return it to the owning scope with the regression case. Re-run affected checks when the provider changes.
@@ -60,6 +64,7 @@ At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs t
 
 ## Version History
 
+- **v1.5 · 2026-12-22.** During Slice 04 verification the manager requested retention of the unique independent public-output parity fixture. It is preserved verbatim at arc scale; this adds a reproducible witness, not implementation scope or a pre-emptive A10 verdict.
 - **v1.4 · 2026-12-22.** Slice 03 accepted exact provider with new raw prefixes, standard rotation policy, proven README examples and CI source. Four-slice scope unchanged. Slice 04 issued with the manager-selected fixed-cycle inverse for OTH starts; final staging/arc gate still open.
 - **v1.3 · 2026-12-22.** Slice 02 accepted at exact source pair with two operations adopted at three sites. Corrected the local patch mechanism after real nested-tool failure, preserving failed attempts and registry-only gate. Four-slice capability/sequence unchanged; Slice 03 issued.
 - **v1.2 · 2026-12-21.** Slice 01 independently accepted with the exact provider handoff. No capability, sequence or scope amendment needed; Slice 02 now opens against accepted exports. Recorded Slice 03 README presentation follow-through.
