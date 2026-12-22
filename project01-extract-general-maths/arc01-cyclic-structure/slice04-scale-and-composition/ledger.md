@@ -6,7 +6,7 @@ CC evidence is proposed-done until CDC reproduces. This slice proves final joint
 |---|---|---|---|---|---|---|---|
 | S01 | Exact accepted pair, scope, branch and ownership | Full source identities/status/diff and five-file source allowlist; provider unchanged | serious | Scope | open | | |
 | S02 | Inherited scale accumulation delegates with complete musical semantics | Literal ascending/descending recipes and full Interval metadata, original/current lineage and removed sum | correctness-grade | Route 1 | open | | |
-| S03 | OTH mode prefixes use accepted provider and retain four starts | Exact Q777 table, all valid requests, no manual prefix chain or extra endpoint | correctness-grade | Route 2 | open | | |
+| S03 | OTH mode starts use the accepted fixed-array cyclic inverse | Exact Q777 table/all 56 requests, positive one-cycle invariant, no manual prefix chain/allocation/extra endpoint | correctness-grade | Route 2 | open | | |
 | S04 | Manual rotation is delegated to std without losing identity | Private 0/1/4/MAX tests, repeated patterns, 14 orbits/52 modes and no public wrapper | correctness-grade | Route 3 | open | | |
 | S05 | Complete scale request population preserves boundaries | All 3240 requests, independent prefix/Interval oracle, actual denominator, existing spellings/wire/errors | serious | Finite tests | open | | |
 | S06 | Chord, canonical-set, inversion and wire adoption still composes | S02 finite tests, modes/fiber/Serde, known collision and both D-bass CLI parity | serious | Composition | open | | |
