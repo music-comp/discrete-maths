@@ -12,9 +12,11 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 **Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
 
-[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Closed Arc 03](arc03-finite-sets-and-transformations/closing-report.md) · [Research](../artifacts/README.md)
+[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Closed Arc 03](arc03-finite-sets-and-transformations/closing-report.md) · [Closed Arc 04](arc04-ordered-stacks-and-voicings/closing-report.md) · [Research](../artifacts/README.md)
 
 ## Scope and authority
+
+**Arc04 closed locally, 22 December 2026.** [Results](arc04-ordered-stacks-and-voicings/closing-report.md) · [Independent review](arc04-ordered-stacks-and-voicings/cdc-verification.md). The integrated pair `e715c3c` and `974b11e` passed the native and staged comparisons against mt-rs 0.7.3. Hosted and registry checks remain separate. Autonomous Mode ended with Arc04. Sophie owns the next plan and initial handoff when authorised.
 
 [Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) · On 22 December 2026 Duncan authorised Autonomous Mode through both complete Arc04s after successful Arc03 CI. Sophie plans the paired increments and first handoffs, owns all worktree and index mutations, and decides integration. CC (GPT-6 Luna High) implements in private exports. CDC (GPT-6.1 Sol High) independently verifies the actual revisions and composition and supplies verification and retrospectives. Use the same named contexts through both arcs. No extra contributors. Local source and planning commits only, including scoped repairs. Preserve each handoff, with at most five numbered corrections per slice. Escalate unresolved design, ownership, compatibility or scope issues. No push of Arc04, merge, tag, version bump, publication, project acceptance or Arc05.
 
@@ -131,6 +133,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.16 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
 - **v1.15 · 2026-12-22.** Opened [Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) after both Arc03 release workflows passed.
 - **v1.14 · 2026-12-22.** Closed Arc03 locally with the paired finite-set migration verified and P03 accepted.
 - **v1.13 · 2026-12-22.** Opened paired Arc03 after the hosted Arc02 checks.
