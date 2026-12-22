@@ -7,6 +7,9 @@ The library is newly written, adapting the positive forward-distance rule and cy
 - Current cyclic witnesses: https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/quintal/fiber.rs, ChordScale::new, and https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/quintal/modes.rs, pc_chord_step_sequence, by Duncan McGreggor (87f3d08 and 7b1e8ca).
 - The current repository license and the historical witness carry the MIT notice for Ozan Kaşıkçı. The crate's own 2026 music-comp MIT notice is in LICENSE.
 
+- Scale prefix witness: https://github.com/music-comp/mt-rs/blob/20c9f2ad846eb3126106c44b4f8b80bb6873fed3/src/scale/scale.rs, `Scale::absolute_intervals`. The running-sum body traces to Tim van Cann (8e35eb6a029009118b9aa44ec9df750a88b8813e). The same behavior appears at https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/scale/mod.rs, maintained by Duncan McGreggor. The general checked prefix operation is newly implemented from this behavioral witness.
+- Rotation witness: Duncan McGreggor's `rotate_steps` at https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/quintal/modes.rs (7b1e8ca2). This crate delegates rotation to the standard slice operation in its examples.
+
 ## Original MIT notice
 
 MIT License

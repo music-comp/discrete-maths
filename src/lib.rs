@@ -5,3 +5,5 @@
 //! imposing a musical interpretation.
 
 pub mod cyclic;
+
+pub mod sequence;
