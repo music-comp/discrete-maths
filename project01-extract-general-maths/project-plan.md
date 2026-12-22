@@ -16,6 +16,8 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 ## Scope and authority
 
+[Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) · On 22 December 2026 Duncan authorised Autonomous Mode through both complete Arc04s after successful Arc03 CI. Sophie plans the paired increments and first handoffs, owns all worktree and index mutations, and decides integration. CC (GPT-6 Luna High) implements in private exports. CDC (GPT-6.1 Sol High) independently verifies the actual revisions and composition and supplies verification and retrospectives. Use the same named contexts through both arcs. No extra contributors. Local source and planning commits only, including scoped repairs. Preserve each handoff, with at most five numbered corrections per slice. Escalate unresolved design, ownership, compatibility or scope issues. No push of Arc04, merge, tag, version bump, publication, project acceptance or Arc05.
+
 **Arc03 closed locally, 22 December 2026.** [Results](arc03-finite-sets-and-transformations/closing-report.md) · [Independent review](arc03-finite-sets-and-transformations/cdc-verification.md). Provider `b6241fa` and adopter `43427eb` passed the paired native and staged checks against 0.7.3. The registry and hosted gates remain separate. This authorisation ended at Arc03. Sophie owns the next plan and initial handoff when authorised.
 
 [Arc03](arc03-finite-sets-and-transformations/arc-plan.md) · Duncan authorised Autonomous Mode for both complete Arc03s on 22 December 2026. Sophie plans both, initiates handoffs, owns every checkout mutation and Git index, and decides integration. CC (/root/cc, GPT-6 Luna High) implements in scratch. CDC (/root/cdc, GPT-6.1 Sol High) independently reproduces each delivery and the assembled results and writes retrospectives. These are Duncan’s selected roles and settings. Use expedited handoffs with at most five numbered corrections per assignment. Preserve prompts. Local commits and scoped remediation are authorised. Stop at the two local arc closes. No external changes, push, tag, publication, merge, version change, project acceptance or Arc04.
@@ -129,6 +131,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.15 · 2026-12-22.** Opened [Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) after both Arc03 release workflows passed.
 - **v1.14 · 2026-12-22.** Closed Arc03 locally with the paired finite-set migration verified and P03 accepted.
 - **v1.13 · 2026-12-22.** Opened paired Arc03 after the hosted Arc02 checks.
 
