@@ -2,7 +2,7 @@
 
 [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
-**Issued 2026-12-22.** Slice 03 provider and Slice 02 adopter independently accepted. This is the last implementation slice of authorised Arc 01; it does not authorise Arc 02 or a release.
+**Accepted 2026-12-22.** Final provider/adopter pair independently reproduced. This is the last implementation slice of authorised Arc 01; it does not authorise Arc 02 or a release.
 
 ## Goal, ownership and source scope
 
@@ -50,10 +50,12 @@ Inspect all three `.crate` archives and normalized manifests, licences/notices/R
 
 CDC inspected original/current scale accumulation, stored-recipe/descending policy, manual OTH prefix and rotation, including the manager-selected fixed-array inverse equivalence, existing literal/wire/matrix tests and the manager's successfully exercised two-manifest-delta staging method. Author readiness is complete: Slice 03 implementation/archives/exports accepted; final Slice 02 identity, Interval conversion domain, Scale constructor/default/wire invariants and current OthMode/rotation bodies rechecked by CDC. The tested stage method is specified above; no consequential choice remains unresolved. No public musical contract change is proposed. The helper is a reproducibility aid, not a substitute for independent artifact inspection.
 
-**Current assignment — active.** `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, issued 2026-12-22, no predecessor. No refinement pass executed. Arc closure/fresh manager composition and CDC retrospective remain after this slice; stop at Arc 01 thereafter.
+**Current assignment — accepted.** `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, issued 2026-12-22, no predecessor. No refinement pass executed. Arc closure/fresh manager composition and CDC retrospective remain after this slice; stop at Arc 01 thereafter.
 
 | Issued | Prompt | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| 2026-12-22 | `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md` | none | Final musical adoption and joint source/package proof after provider acceptance | active |
+| 2026-12-22 | `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md` | none | Final musical adoption and joint source/package proof after provider acceptance | accepted at `f2e07bb` |
 
 **Supporting helper integrated 2026-12-22.** `artifacts/stage-packages.sh` is authored by CC `/root/cc` and copied verbatim from its temporary return by CDC. It accepts exact source directories/full revisions and retains owned scratch evidence. Proposed adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131` is under independent review; integration of the helper does not itself accept the source or package gates. CDC will execute it and separately inspect outputs/CLI parity.
+
+**Completion 2026-12-22.** The preceding integration note is historical: candidate `f2e07bb` is now independently accepted with provider `03df7dc`. All fourteen rows are reproduced; no CC source work remains. Arc assembly and the manager's independent final verdict follow, with Arc 02 execution still unauthorised.
