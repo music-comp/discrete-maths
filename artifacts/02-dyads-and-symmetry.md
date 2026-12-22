@@ -4,7 +4,7 @@
 
 Duncan McGreggor's roughly seven-minute woodwind sextet movement was anchored by **[E, B]** and **[C, G]**, two fifths that could be heard as separate harmonic objects. The sound suggested an expanse of suspensions. The practical decision was to finish composing and return to the mathematics afterwards. This is the question it left us with. How much of a four-note OTH chord survives if we think of it as two dyads?
 
-The answer has two parts. The formal order of every existing OTH chord is governed by a pairing. Independently borrowed dyads can also carry the composer outside the 228 sets. Both observations matter.
+The answer has two parts. The formal order of every existing OTH chord is governed by a pairing. Independently borrowed dyads can also carry the composer outside the 228 sets. Both observations matter. A snag while annotating bar 38 of the first movement gives us a way to turn the question around. If we start with the two dyads we can hear, which chords could have supplied them?
 
 ## What counts as the same chord?
 
@@ -98,6 +98,104 @@ Transpose the first fifth to [C,G]. Place the second fifth at root distance $k$ 
 For $k=4$, C G E B would have gaps 7, 9, 7. Even reordering cannot rescue it. List the allowed **directed** fifths steps of 6, 7 or 8 semitones. C can go only to G, and G has no successor. E can go to B or C. B can go only to G. Thus G must finish the stack, yet C and B both need to be immediately before G. The complementary fourths case follows by reversal. Both fifths can be borrowed from OTH independently. Their combination can be both a perfectly familiar major seventh and an example of harmonic thinking in pairs. The score would be needed to tell how long the four pitches actually coincide or how the listener groups them.
 
 For $k=6$, the stack C F♯ C♯ G has gaps 6, 7, 6. The union admits a stack, yet the input pair partition is different from the stack's. So **set membership** and **preservation of the composer's chosen dyads** are separately testable questions.
+
+## What happened at bar 38?
+
+While labelling the first movement of the woodwind sextet, Duncan expected to meet the independently borrowed dyads in the third. The opening was easy to name, C⟨5⟩. Just before bar 38 the annotation reads G⟨4 ♭3 ♭4⟩/C, sounding C G ∣ A E. At the cursor the four notes were G C ∣ B E. The 0.7.2 command `mt oth identify G C B E` stopped with “not a formal OTH ordering of these four pitches”.
+
+Look at what survives across the bar line. The first pair turns over. The second keeps E and exchanges A for B. Now turn both pairs over on paper. There are the two fifths from the sextet, C G and E B. We have met the $k=4$ case in the music, with **two fourths** under our fingers. How could we write that in the small space above a bar? And could the name tell us how we got there?
+
+Write **`G[4]|B[4]`**. Square brackets stop the stack after two members. The bar keeps the two units apart in low-to-high voice order. `C[5]|E[5]` uses the same two unordered pairs, with both orientations reversed. The corresponding lead-sheet symbols are Cmaj7/G and Cmaj7. The square brackets tell the players which notes belong together. As with a complete stack, an alteration addresses a member. `C[4 ♯2]` gives C F♯ and `C[5 ♭2]` gives C G♭.
+
+### The two notes we do not hear
+
+Start with the opening stack. Write a second pure stack beginning on its third member.
+
+```text
+C⟨5⟩    C G | D A
+D⟨5⟩          D A | E B
+         C G       E B
+```
+
+Set aside D A, the pair common to both. Read the remaining pairs as fourths. The open duals make the order particularly easy to see. A⟨4⟩ sounds A D **G C** and B⟨4⟩ sounds **B E** A D. In an analysis we could write `A⟨4⟩[34] | B⟨4⟩[12]`, where the digits select stack positions. That longer expression proposes a derivation. The short label commits us only to what sounds.
+
+At the level of sets this is *symmetric difference*. Each of the two common pitches occurs twice and drops out.
+
+$$
+\{C,G,D,A\}\mathbin{\triangle}\{D,A,E,B\}=\{C,G,E,B\}.
+$$
+
+There is a catch. The set operation forgets the pairing, orientation and bass. To recover a possible borrowing we require the common notes to be partners in **both** chords. Otherwise we might cut across the very units we set out to study.
+
+### Make the dyads the vertices
+
+Draw one point for each unordered dyad that occurs as a formal pair. For every legal set, join its two opposite-rank pairs. Each edge recovers its four pitches by union, and the pairing theorem gives exactly one edge per set. Thus the 228 points of the OTH voice-leading graph become **228 edges** in this graph. Incidence here means sharing a whole dyad. Whether that can describe a particular one-semitone move is a separate question.
+
+The [finite check](check-harmony.rs) builds the graph directly from the sorted sets. An interval class is the shorter distance round the chromatic circle.
+
+| Interval class | Dyads | Partners per dyad |
+|---:|---:|---:|
+| 4 | 12 | 13 |
+| 5 | 12 | 16 |
+| 6 | 6 | 18 |
+
+The sum of degrees is $12(13)+12(16)+6(18)=456$, twice the number of edges. For a second count, each pitch belongs to five dyads. Of $\binom{30}{2}$ choices, $12\binom{5}{2}$ share a pitch. That leaves 315 disjoint pairs. Of these, 228 give the formal pairing, 48 give a different pairing of a legal set, and 39 take us outside the 228 sets. Each choice still has eight ways to order the two units. That gives $87\times8=696$ additional orders to name while leaving the formal chord rule intact.
+
+Now let $X=\{C,G\}$ and $Y=\{E,B\}$. Each has sixteen neighbours. A two-edge walk $X-H-Y$ gives two parent chords $X\cup H$ and $H\cup Y$. Intersect the two neighbourhoods and **seven** possible middle dyads remain. Here is one quintal ordering of each parent, with pitch classes written using sharps for comparison.
+
+| Shared $H$ | Parent with C G | Parent with E B |
+|---|---|---|
+| **D A** | **C G D A** | **D A E B** |
+| C♯ G♯ | C G C♯ G♯ | C♯ G♯ E B |
+| C♯ A | C G C♯ A | C♯ A E B |
+| D G♯ | C G D G♯ | D G♯ E B |
+| D A♯ | C G D A♯ | D A♯ E B |
+| D♯ A | C G D♯ A | D♯ A E B |
+| D♯ A♯ | C G D♯ A♯ | D♯ A♯ E B |
+
+Only D A gives two pure stacks. This makes the opening harmony a particularly economical possible source. The calculation cannot tell us what the composer had in mind. Independent borrowing also permits parents that share no dyad at all.
+
+### Two hexagons and a major seventh
+
+Keep just the pure edges and their endpoints. Label a fifth $d_r=\{r,r+7\}$ with arithmetic modulo twelve. The open fifths stack on $r$ is $d_r\mid d_{r+2}$. Moving along an edge adds or subtracts two. Even and odd roots never meet, and six steps in one direction bring us home. The twelve pure chords form **two disjoint hexagons**. Read each row cyclically.
+
+```text
+C–G    D–A    E–B    F♯–C♯   G♯–D♯   B♭–F
+D♭–A♭  E♭–B♭  F–C    G–D     A–E     B–F♯
+```
+
+Bar 38 joins the first and third points of the first hexagon. Every short diagonal has the same consequence. Its endpoints give
+
+$$
+d_r\cup d_{r+4}=\{r,r+4,r+7,r+11\},
+$$
+
+a major seventh on $r$. A student can play the edge, then the diagonal, by keeping C G and moving D A up a whole tone to E B. Reverse each pair and listen again. Does the connection to the opening persist when the bass becomes G?
+
+### The last chord belongs to both descriptions
+
+Duncan's next test was the ending of the piece, C G ∣ B F♯. He heard a strikingly familiar sense of triadic resolution. This time the two fifths, `C[5]|B[5]`, are already formal partners. Their roots differ by one semitone around the circle. The stack B F♯ C G has steps 7, 6, 7. Its dual G C F♯ B, taken to the second inversion, gives **G⟨4 ♯3 ♯4⟩/C**. The same symbol appears earlier in the first movement.
+
+The lead-sheet reading is **Cmaj7(#11,no3)**. C, G and B remain from the collection at bar 38. E has given way to F♯. The third is absent, yet the composer hears resolution. Which part of that impression comes from the bass, which from the approach, and which from the return of a familiar voicing? These are comparisons between points in the piece. We have no reason to assume the chords occur consecutively.
+
+The two vertices lie on different pure hexagons. They have **eleven** common neighbours in the full graph, four giving one pure parent and none giving two. Two walks bring back harmonies we have already met.
+
+| Shared pair | Parent supplying C G | Parent supplying B F♯ |
+|---|---|---|
+| D A | C G ∣ D A (the opening) | B F♯ ∣ D A |
+| A E | C G ∣ A E (just before bar 38) | A E ∣ B F♯ |
+
+Try a small experiment. Keep C G in place and move the entire upper fifth up a semitone at a time.
+
+```text
+C G | A  E     G⟨4 ♭3 ♭4⟩/C     C6
+C G | B♭ F     G⟨4⟩/C           C7sus4
+C G | B  F♯    G⟨4 ♯3 ♯4⟩/C     Cmaj7(#11,no3)
+```
+
+The pure stack sits exactly halfway between the two altered ones. This is a proposed listening comparison. The middle row makes no claim about the score.
+
+## A listening experiment
 
 A concrete next experiment is to sustain C–G and let D♭–A♭, D–A, E♭–B♭, E–B pass above it. The upper pair moves rigidly by semitone. The last step crosses the formal boundary. Can a listener hear that crossing, and what effect does splitting the pairs between instruments have? Compare a second rendering with the same sounding pitches redistributed between players. These are proposed listening experiments. Neither the formal proof nor the anecdote establishes psychological primacy.
 

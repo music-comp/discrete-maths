@@ -17,8 +17,97 @@ fn pairs([a, b, c, d]: [u8; 4]) -> [[u8; 2]; 2] {
     p
 }
 
+fn check_dyads(graph: &BaseSpace) {
+    let mut neighbours = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut pure = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut legal = BTreeSet::new();
+    for chord in graph.chords() {
+        let [u, v, w, x] = chord.pcs();
+        legal.insert(chord.pcs());
+        let [a, b] = pairs([u, w, v, x]);
+        for (from, to) in [(a, b), (b, a)] {
+            assert!(neighbours.entry(from).or_default().insert(to));
+            if chord.quintal_stack().unwrap().intervals_upward_mod12() == [7; 3] {
+                pure.entry(from).or_default().insert(to);
+            }
+        }
+    }
+    let mut degrees = BTreeMap::new();
+    let mut counts = [0; 3];
+    for (&a, partners) in &neighbours {
+        let [x, y] = a;
+        *degrees
+            .entry(((y - x).min(12 - (y - x)), partners.len()))
+            .or_insert(0) += 1;
+        for &b in neighbours.keys() {
+            if a >= b || a.iter().any(|p| b.contains(p)) {
+                continue;
+            }
+            let mut union = [x, y, b[0], b[1]];
+            union.sort_unstable();
+            let group = if partners.contains(&b) {
+                0
+            } else if legal.contains(&union) {
+                1
+            } else {
+                2
+            };
+            counts[group] += 1;
+        }
+    }
+    assert_eq!(
+        degrees,
+        BTreeMap::from([((4, 13), 12), ((5, 16), 12), ((6, 18), 6)])
+    );
+    assert_eq!(counts, [228, 48, 39]);
+    let fifth = |r: u8| {
+        let mut d = [r % 12, (r + 7) % 12];
+        d.sort_unstable();
+        d
+    };
+    assert_eq!(pure.len(), 12);
+    for r in 0..12 {
+        assert_eq!(
+            pure[&fifth(r)],
+            BTreeSet::from([fifth(r + 2), fifth(r + 10)])
+        );
+    }
+    let common = |g: &BTreeMap<_, BTreeSet<_>>| {
+        g[&fifth(0)]
+            .intersection(&g[&fifth(4)])
+            .copied()
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        common(&neighbours),
+        [[1, 8], [1, 9], [2, 8], [2, 9], [2, 10], [3, 9], [3, 10]]
+    );
+    assert_eq!(common(&pure), [[2, 9]]);
+    let last = [fifth(0), fifth(11)];
+    let mut by_purity = [0; 3];
+    for h in neighbours[&last[0]].intersection(&neighbours[&last[1]]) {
+        by_purity[last.iter().filter(|d| pure[*d].contains(h)).count()] += 1;
+    }
+    assert_eq!(by_purity, [7, 4, 0]);
+    for (upper, label, jazz) in [
+        ([9, 4], "G<4 b3 b4>/C", "C6"),
+        ([10, 5], "G<4>/C", "C7sus4"),
+        ([11, 6], "G<4 #3 #4>/C", "Cmaj7(#11,no3)"),
+    ] {
+        let order = [0, 7, upper[0], upper[1]];
+        let s = OthSymbol::from_pitch_order(order.map(Pitch::from_u8)).unwrap();
+        assert_eq!(s.ascii(), label);
+        assert_eq!(s.jazz(), jazz);
+    }
+    println!(
+        "Dyad degrees {degrees:?}, disjoint pairs {counts:?}, bar 38 via {:?}",
+        common(&neighbours)
+    );
+}
+
 fn main() {
     let graph = BaseSpace::new();
+    check_dyads(&graph);
     let mut stacks = BTreeMap::new();
     let mut symbols = BTreeSet::new();
     let mut rooted = BTreeSet::new();
