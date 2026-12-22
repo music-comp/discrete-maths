@@ -2,6 +2,10 @@
 
 This is the independent `planning` branch of [music-comp/discrete-maths](https://github.com/music-comp/discrete-maths). Its first collection is [**The Algebra and Geometry of Harmony**](artifacts/README.md), including the original woodwind miniature [*Four Returns*](artifacts/four-returns/Four-returns.mid).
 
+## Project plans
+
+[Project 01 · Extract the general mathematics of music](project01-extract-general-maths/project-plan.md) is the proposed roadmap for a standalone Rust library and its adoption in mt-rs, including the inherited code. [Arc 01](project01-extract-general-maths/arc01-cyclic-structure/arc-plan.md) begins with the different ways a sequence of notes or pulses can describe a circle.
+
 ## Where the records live
 
 The standard linked worktree is `.worktrees/planning` in the source clone. The planning branch has its own root commit. Keep its history separate from the implementation branch. On 21 December 2026 Duncan selected the worktree's top-level `artifacts/` for this preliminary research spanning several future projects. The path from the source checkout is `.worktrees/planning/artifacts/`.

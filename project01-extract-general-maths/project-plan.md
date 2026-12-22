@@ -1,0 +1,108 @@
+---
+project: project01-extract-general-maths
+status: planned
+depends-on: []
+blocks: []
+related: [music-comp/mt-rs, music-comp/discrete-maths, "mt-rs@0.7.2"]
+---
+
+# Project 01 · Extract the general mathematics of music
+
+A composer writes C G D A. As **ordered notes**, these give three ascending gaps of seven semitones. As **points on the pitch-class circle**, they give four gaps of 2, 5, 2 and 3. The same four numbers describe the rhythm of attacks on pulses 0, 2, 7 and 9 in a twelve-pulse cycle. A programmer should be able to compute either kind of gap without knowing what a chord is.
+
+**Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
+
+[Project ledger](ledger.md) · [Next arc](arc01-cyclic-structure/arc-plan.md) · [First slice](arc01-cyclic-structure/slice01-cyclic-gaps/slice-plan.md) · [Research](../artifacts/README.md)
+
+## Scope and authority
+
+Duncan McGreggor is the Operator. His request authorises planning. This is the proposed v1.0 roadmap for review. No implementation has started. The default Two-Contributor Workflow applies. Sofie in the planning context is CDC, responsible for design, assignment preparation and independent review of CC's work. A separate CC context implements after handoff through Duncan. The earlier one-contributor choice was for a bounded notation spike. No CRC, autonomous execution or expedited advancement is assumed.
+
+The [design direction](../artifacts/06-library-direction.md) and [source inventory](../artifacts/03-mathematics-in-mt-rs.md) at planning commit `2a4e18fa488d8aaf368f76e24c53edaeb0dc21fb` establish intent and the initial evidence. The design decisions below are proposals until accepted. Duncan owns package identity, architectural or compatibility changes, scope exceptions and external actions. A planning document, an issued prompt and authorisation to merge or release are separate events. Preserve the planning branch independently of both source histories.
+
+| Input | Commit and use |
+|---|---|
+| New library | `9953e60e3bb129e6431753d3e30333b573b16067` on discrete-maths main. README, MIT licence and ignores only. No Cargo package yet. |
+| First adopter | `f56c915b2afe715f7f21c0fb4fca24e4669d2d60` on mt-rs main. Rust source matches 0.7.2 at `df9fab8e69cd0fbfac0f8b19b6918215a60b3fcb`. Use a clean worktree at the pin. Local changes observed in Makefile and README.md are outside this plan. |
+| Inherited witness | `20c9f2ad846eb3126106c44b4f8b80bb6873fed3`, the direct parent of the first Duncan-authored first-parent change `c89d49a`. This identifies a local history boundary. Authorship of individual functions still requires tracing. |
+| Continuity | The Rust tree was reorganised at `cc84e276eb36f18762acf8f76483a12920c76f2d`. Follow earlier paths through renames, splits and later rewrites. Preserve the original Git witnesses and credit all contributors identified for moved material. |
+
+## Design and extraction rule
+
+Use one library crate at the discrete-maths source root. Duncan approved the package name `music-comp-discrete-maths`, initial version `0.1.0`, Rust edition 2024 and minimum Rust version 1.91.0 on 21 December 2026. The Rust import is `music_comp_discrete_maths`. Registry name availability and publication remain unverified. The current mt-rs crates keep their edition, import paths, error types and features. Start with the standard library. A dependency earns its place by implementing a defined operation.
+
+```text
+mt CLI → music-comp-mt → music-comp-discrete-maths → general dependencies
+                               ↑
+                 independent rhythm client
+```
+
+**Move a mathematical operation when its inputs, outputs and laws can be stated independently of the caller's musical decisions.** A single caller can justify extraction. Prefer a clear finite domain over an unbounded trait hierarchy. A library with no knowledge of a named scale, chord spelling, MIDI device or OTH family should be able to own the calculation. A reusable music-specific domain may still qualify. Give the caller its musical policy through inputs or an adapter. Keep names, parsing, preferred spellings, tonal judgements, physical register policy, domain errors and wire contracts in mt-rs. A genuine standard-library operation can be adopted directly. Avoid a parallel wrapper library for primitive operators.
+
+For each operation discharge one of four cases in the owning slice's ledger or close record.
+
+1. **Extract and adopt.** Name the old symbol, new API, live callers and removed production computations. Show the same result through a real mt-rs caller and a library-only example.
+2. **Delegate.** Cite the equivalent standard or upstream operation, its domain and the evidence that replacing the custom algorithm works.
+3. **Retain.** Show the irreducible musical rule, absence of an algorithm, or existing primitive that would merely be renamed. For a mixed function split out the general part first. Give a concrete witness for every contested retention.
+4. **Unresolved.** Give the obstacle, owner, consequence and re-entry condition. Missing time, difficult provenance and a passing old test do not justify retention. A viable extraction left unresolved blocks the original completion claim unless Duncan explicitly amends it.
+
+In the owning close record, use one line per operation with a stable key, current path and symbol, historical witness, mathematical law and domain, disposition, provider destination, all use sites, parity evidence and residual reason or owner. Link related use sites to that key. A file without a candidate gets a short disposition, such as error definitions only. Assign each historical module a surviving counterpart or identify the removal commit. This gives a later reader a way to audit what stayed behind without creating a second project tracker.
+
+Count unique operations and reconciled use sites. Report extracted, delegated, retained and unresolved separately, including the inherited subset. Neither a line-percentage target nor a second copy of a function demonstrates success. Inspect signatures, bodies, tests, re-exports, examples, generated data and private call sites. After each move check for residual parallel implementations. Keep independent small reference computations in tests where they can falsify the production code.
+
+## Coverage and provenance
+
+Recreate the populations with `git ls-tree -r --name-only REV` in mt-rs. At the pinned current revision, **153 Rust files** comprise 70 core source, three CLI source, seven example/support, 72 library test and one CLI test file. At the inherited witness the corresponding historical population is **65 Rust files** across 40 source, seven examples and 18 tests. These figures describe files, not algorithms. Keep the two populations separate. Assign every current source and example file an owner below, including error-only and re-export modules. Tests are behavioural witnesses and may contain reusable helpers. Check any newly discovered executable paths, generated code and source drift before final reconciliation.
+
+Historical coverage means tracing the surviving and transformed mathematics from the original fork. Compare every inherited source module to a present owner, replacement or evidenced removal. Record retired WASM and playback implementations as historical where absent. If a generally useful algorithm survives only in a deleted path, bring the specific candidate to Duncan for a scope decision. Do not resurrect whole deleted products. A new implementation of a corrected formula must keep the current contract.
+
+| Inherited witness | Current owner below `crates/mt/src` | Specific decision to prove |
+|---|---|---|
+| `src/chord/chord.rs`, `Chord::from_string` | `chord/mod.rs`, same method | Ordered positive gap. Equal endpoints yield 12, even when the pattern is rejected. Keep the parser and quality vocabulary local. |
+| `src/scale/scale.rs`, `Scale::absolute_intervals` | `scale/mod.rs`, same method | Exclusive prefix sums including zero, excluding the terminal octave. Descending scales retain their ascending recipe semantics. |
+| `src/note/pitch.rs` and `src/note/key_signature.rs` | `note/pitch.rs` and `note/key_signature.rs` | Extract signed residue, displacement and relative offsets. Preserve letter choices, direction and their tables. |
+| `src/interval/interval.rs`, `Interval::invert` | `interval/mod.rs` | Separate modular complement from the explicit 12 → 12 octave convention. Exercise 0, 7, 12, 24 and extreme raw values. |
+| `src/note/note.rs`, `src/chord/*`, `src/scale/*` and support | `note`, `chord`, `scale` and `interval` | Trace coordinate conversions, indexed traversal, templates and supporting code even where the later API changed. Preserve the current signed sound and error boundaries. |
+
+For every transferred unit record original repository, full revision, source location and symbol, relevant earlier commits, people, transformation (copied, adapted or independently implemented), destination and licence handling. Use `git log --follow -- PATH`, `git log -S 'symbol' -- OLD NEW`, `git blame -C -C` and `git show REV:PATH` together. A last-touch author alone cannot establish origin. Preserve history links across repositories and retain full attribution on imported code. The existing MIT texts carry different notices, 2020 Ozan Kaşıkçı and 2026 music-comp. Keep both where applicable, including the full original notice and permission in distributed copies. Verify the archive itself. Any larger upstream history import needs an agreed method before proceeding.
+
+## Arc roadmap
+
+The order is a delivery sequence. Dependencies in the last column are the actual capabilities needed. Each arc ships usable mathematics and its relevant musical adoption on coordinated candidate branches. Only the next arc has a detailed plan.
+
+| Arc | Capability and delivery destination | Required inputs and acceptance example |
+|---|---|---|
+| [01 · Cyclic structure](arc01-cyclic-structure/arc-plan.md) | Positive gaps, circular steps, reconstruction and prefix offsets in discrete-maths. Replace the inherited chord and scale computations and the two OTH step computations. Establish the package and adoption route. | Pinned inputs above. First usable library increment is Slice 01. First mt-rs adoption is Slice 02. Check C G D A both ways and the matching rhythm. |
+| 02 · Coordinates and interval arithmetic | Signed residues, cyclic displacement, coordinate decomposition, complement and safe translation. Adopt in note, interval, scale, chord, key signatures, spelling calculations and harmonizer input conversions. | Accepted cycle conventions and package route. Check B♯3 and C4 sound alike, C♭4 sounds as B3, distinct spellings survive and MIDI failures stay checked. |
+| 03 · Finite sets and transformations | Extract finite normalisation, rotation and tie selection, interval-class counts, subset relations, group actions, orbits and repeated template searches. Apply in set_class, harmony, analysis, neo_riemannian, chord and scale identification, OTH group, orbit, modes and parent matching. | Residues and rotations. Exercise all 4,096 twelve-class subsets where applicable, empty/symmetric inputs, T/I orbits and all major/minor PLR cases. Retain Forte, quality, Roman numeral and PLR musical policy. |
+| 04 · Ordered stacks and voicings | Extract general traversal, reversal/complement, displacement differences, projection, cyclic lifting, order and permutation logic used in quintal, quartal and oth. Keep the stack domains, symbols, voicing selection and musical checks local. | Accepted coordinate and set operations. Recover 252 generators per family, 228 sets, 2,016 names and the exact eight orders per set. Distinguish uniform octave shift from independent respacing. |
+| 05 · Graphs of musical relationships | Separate general graph construction, adjacency storage, BFS, all distances, geodesic counting and enumeration, passing points and normalised betweenness from BaseSpace, quartal views and example analysis. | Accepted finite identities, stable chord indices and legality predicate. Reproduce all 51,984 ordered distance/count pairs, ties, diameter 8, centre size 54 and vertex scores. Preserve deterministic public order. |
+| 06 · Assignment and optimal paths | Extract physical L1, minimum assignment, cost accumulation and top-K layered reconstruction. Apply in voice_leading, harmonize and remaining counterpoint, figured_bass, CLI and example computations. Deliver the integrated consumer, runnable examples and package pairing. | Accepted numeric, set and voicing operations. Graph outputs needed for combined examples only. Check deterministic enharmonic ties, duplicates, missing layers, equal-cost paths, overflow and musical replay. |
+
+The owning arc inspects all subordinate files, not just named functions. Arc 01 owns package roots, integration plumbing and the first history comparisons. Arc 02 owns residual foundational modules. Arc 03 owns set, rule and action modules. Arc 04 owns residual quartal, quintal and OTH code except graph and optimisation work. Arc 05 owns graph examples and views. Arc 06 reconciles all remaining CLI, example/support and cross-family paths, including any reassigned findings. Every arc updates the project ledger's coverage evidence with the actual disposition records. Escalate missing ownership when discovered.
+
+## Adoption, proof and delivery
+
+Use clean, dedicated source worktrees at recorded revisions. Coordinate one writer per affected worktree. Keep implementation and published examples in source. Keep planning on this orphan branch. For cross-repository work take the provider change first, then its consumer diff as a separate slice when necessary. Record both Git identities and every required build input. Re-evaluate drift before accepting or integrating a pair.
+
+**During development** use a normal versioned dependency in `crates/mt/Cargo.toml` and an explicitly supplied, disposable [Cargo patch](https://doc.rust-lang.org/cargo/reference/overriding-dependencies.html) for the chosen local provider. Resolve and inspect the candidate lock and `cargo metadata` from the consumer root. Check the actual package ID, manifest path and dependency tree. Do not apply a developer-wide override, commit a machine-specific path, or treat a locally patched lock as a release lock. Give reviewers exact commands for the pair and a clean reproduction outside the original checkouts.
+
+**For package proof** build the provider archive first and test an external rhythm client against the extracted archive. Before registry availability, use an isolated staging workspace containing the provider, mt and CLI sources from the recorded pair, with versioned intra-workspace paths for packaging only. Record that manifest delta and use [Cargo workspace packaging](https://doc.rust-lang.org/cargo/commands/cargo-package.html) to verify the normalised archives and extracted consumers. Validate archive contents, notices and external imports. Staged success proves the staged pair only. A real failure of the separate repository's package gate remains visible. Reconcile dependency source changes and rerun the unpatched native gate before release. If staging cannot faithfully represent a contract, hold the affected claim and escalate.
+
+**Release boundary.** The project aims at an independently accepted, reproducible source pair and validated staged packages. Merging into default branches, pushing, tagging and publishing are separately authorised. Before an unpatched registry-dependent mt-rs integration, the provider must be available at the chosen version. Refresh the consumer lock against the actual registry, check source and checksum, then rerun unpatched builds, `make package-check` and downstream installation. The [Cargo dependency rules](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html) distinguish a local path from registry resolution. Duncan owns any release decision. No merge of a consumer that requires an undocumented patch.
+
+**Proof on each affected increment.** Compare pinned old outputs with the new public path, using independent arithmetic or exhaustive tiny cases as a second witness. Preserve documented errors, input ordering, failure precedence, public paths, Serde validation, deterministic ties, features, CLI output, documentation and examples. Review diffs and call paths to prove ownership moved. Keep meaningful failures and recheck affected evidence after changes.
+
+- Provider gates include formatting, warnings-denied Clippy and rustdoc, unit, integration and documentation tests, Rust 1.91.0, package extraction and an external consumer.
+- Use mt-rs's committed `CLAUDE.md`, `Makefile` and `.github/workflows/ci.yml` for the applicable native checks. Run workspace all-features and isolated library default, midi, serde and midi+serde tests with `--locked` on stable and 1.91.0. Keep `make lint`, `make docs`, `make coverage-check` (90% line floor), package checks and the existing platform matrix. Record actual CI separately from local results. Explain blocked registry or runner checks accurately.
+- The [archived replay](../artifacts/reproduce.sh) explicitly pins predecessor commits. Run it unchanged for baseline evidence. On the candidate, compile the same [enumeration](../artifacts/check-harmony.rs) and [transport](../artifacts/four-returns/transport.rs) against the actual candidate library in scratch, with the candidate dependency directory. Compare all 49 rows and regenerated MIDI bytes to the originals and run the strict reader. Record the exact pair and build paths. A predecessor pass proves nothing about the candidate.
+
+## Completion and review
+
+The [ledger](ledger.md) governs completion. All six capabilities must compose in one pair, with a standalone client, real downstream use, traceable inherited coverage and a final accounting for every remaining calculation. Reconcile all exclusions and changes to scope. Future work includes replacing graph machinery with petgraph wherever possible, filling gaps unrelated to current callers, general transport/gauge APIs, upstream contributions and extended pedagogy. Preserve a backend-independent interface and consult [the graph comparison](../artifacts/05-rust-library-survey.md) during extraction. Project 01 does not require a wholesale backend rewrite or promote preliminary research to a public specification.
+
+CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
+
+## Version History
+
+- **v1.0 · 2026-12-21.** Initial six-arc proposal drawn from the archived research and the inherited and current sources. Arc 01 and its first slice are prepared for review. The package name, initial version, Rust edition and minimum compiler version are approved. Implementation and delivery acceptance remain open.
