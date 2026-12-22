@@ -3,7 +3,7 @@ Issued at planning bfcd1f12db209fc8468eaf5b5f92c32c1705c65c, arc01-cyclic-struct
 
 ## Evidence
 See intake.md for required text/query coverage and contract readback. identity-provenance.log contains source identities, scoped diff, preserved manifests/lock, rename-aware history, symbol search and blame. use-sites.log covers full affected scale/quintal/quartal files and references. source-metadata.json and source-tree.txt prove exact source resolution. native.log/native-status record native commands, full output and exits. provider.log/provider-status record unchanged provider native checks. baseline.log records unmodified predecessor replay. archive.log records the candidate build, unchanged probes, graph checks, rendering and byte comparisons; reader-retry.log records strict reader and checksums. source-cli.log and source-cli-{1,2,3,4}.txt record source CLI. stage-final/ contains final helper run output, metadata, normal trees, checksums and stage path. The final reusable stage-packages.sh was run successfully against the exact pair at /private/tmp/discrete-maths-stage.dsjlowS0. Its source archive, two manifest deltas, unchanged lock, all archive members and byte comparisons, normalized manifests, CLI lock checksum, extracted client and CLI metadata assertions, and four CLI byte comparisons are recorded in stage-final/run.log.
- 
+
 ## Proposed row walk
 | Row | Attestation |
 |---|---|
@@ -24,22 +24,22 @@ See intake.md for required text/query coverage and contract readback. identity-p
 
 ## Operation and use-site disposition
 SQ-PREFIX follows sum-before-step without the closing endpoint. Historical 20c9f2ad846eb3126106c44b4f8b80bb6873fed3 src/scale/scale.rs::Scale::absolute_intervals and f56c915b2afe715f7f21c0fb4fca24e4669d2d60 crates/mt/src/scale/mod.rs share body attributed by blame to Tim van Cann 8e35eb6a029009118b9aa44ec9df750a88b8813e. Current file moved by Duncan McGreggor cc84e276eb36f18762acf8f76483a12920c76f2d. Scale's stored descending melodic recipe is accumulated upward. OTH's four positive gaps total 12 and are passed to cyclic::points_from_gaps, then narrowed. OthMode::new serves orbit_modes and validating deserialization. No fifth endpoint or sorting is added.
- 
+
 SQ-ROTATE is Duncan McGreggor's 7b1e8ca20969bad68b004a436a7568d07b845579 rotate_steps in quintal/modes.rs. The original indexed loop becomes standard rotate_left on a copy. Direct production callers are OthMode::new, orbit_modes, and verify_fiber_mode_connection twice. Dedup remains in orbit_modes, including two-step-periodic Q686/Q676. Existing scale constructor standard rotations remain local. CY-GAP and CY-STEPS were accepted in Slice02; their chord parser, ChordScale and pc_chord_step_sequence routes remain unchanged.
- 
+
 Full residual search is in use-sites.log. Scale's directed pitch/note traversal and register arithmetic retain spelling and direction policy. Quartal constructors' rooted modular stacks retain range, root, direction and physical voicing policy. Quartal re-exports of quintal reversal, graph/centrality, functional/path and display operations retain shared musical API identities. Signed reduction belongs to Arc02, set normalization/orbits to Arc03, stack/duality traversals to Arc04, graph work to Arc05, optimization/path work to Arc06. These are distinct laws or domain policies, not extra Slice04 extractions.
- 
+
 ## Attempts and limits
 Initial focused test exited 101 with E0502 in rotate_left(n % result.len()); corrected to n % 4 and focused tests passed before commit. Initial git add exited 128 because shared worktree index.lock required escalation; scoped escalated commit succeeded. Initial candidate archived proof reached strict reader but inherited patched Cargo home and exited 101 on locked resolution. Reader retried outside that scope and passed. Native unpatched offline exits 2 (no matching provider), sandbox normal exits 2 (DNS), escalated normal exits 2 (no matching registry provider). Offline staged check exits 2 with no hash listed for provider; normal staged check succeeds. No registry publication or hosted CI execution was attempted. Initial reading of plan.md failed because sibling is slice-plan.md; correct file was read. All source and package operations are limited to issued scope.
- 
+
 ## Inventory and handoff
 Source diff is precisely crates/mt/src/scale/mod.rs, crates/mt/src/quintal/modes.rs, crates/mt/tests/scale/test_scale.rs, crates/mt/tests/quintal/test_modes.rs and docs/discrete-maths-development.md. No generated source artifacts. CDC may integrate stage-packages.sh into the slice artifacts with attribution. Script takes provider directory/full SHA and adopter directory/full SHA, creates a unique /private/tmp directory and retains all logs and archives. No publishing or deletion. Final arc reproduction must independently use the committed pair and helper; this report is proposed evidence.
 
 ## Final verification completion
 All native-status commands completed with exit 0, including all ten compiler/feature test invocations. Stable rustc 1.95.0 (59807616e), exact 1.91.0 (f8297e351), cargo-llvm-cov 0.6.21. Native line coverage 7540/7815 (96.48%). The complete final documented subshell block also exited 0; documented-route.sh, documented-route.log and documented-route-status record the separate run and parent environment restoration. documented-metadata-check.log proves both intended source manifest paths. Original source and provider remain clean at the proposed pair. Provider-status records all ten provider gate exits 0.
- 
+
 Final stage helper run at /private/tmp/discrete-maths-stage.dsjlowS0 exited 0, following an earlier successful run at /var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/discrete-maths-stage.3RXNP1fk. The final run includes source archive comparison and CLI parity in the helper itself. Checksums are provider e0830c33371b839bb6e6c97344e742c2d719504ad886596969c76d99926483cf, mt 5f76a4973037a7d6d30b18d815dd91d003909d083323ad54d0fb416d20d39f77, CLI 515c27de7a5c22ce3eb8dd30a854802ffaa4e8fb119f39f8e39e861304f38c81. Native online unpatched exit 2 is missing registry provider; the earlier DNS and offline attempts remain separate. The staged success has no publication implication.
- 
+
 The slice adds two unique operations at three original sites. SQ-PREFIX and SQ-ROTATE retain the stable keys proposed in Slice03 review. The previously accepted CY-GAP and CY-STEPS remain unchanged. No unapproved source changes or generated files are present. CC proposes all rows for CDC independent acceptance.
 
 ## CC intake integrated by CDC
@@ -53,7 +53,7 @@ Required full text: issued prompt, slice plan/ledger, parent arc plan and prior 
 
 Integrated by CDC `/root/cdc` on 2026-12-22. CC's return/intake above are preserved; its temporary log names refer to `/private/tmp/discrete-maths-cc-s04-LCxxioyq`. [Independent acceptance](cdc-verification.md) and [retrospective](cdc-retrospective.md) are separate. All fourteen rows were reproduced at provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` and adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131`.
 
-**Evidence clarification.** The retained helper emits four extracted CLI outputs; it does not itself compare them to source. The CC final paragraph overstates that particular postcondition. CDC separately compared all four emitted outputs with independently run source CLI outputs and observed byte equality. No missing acceptance proof or source/helper repair remains; the actual method is labelled here rather than promoting the overstated prose.
+**Correction of CDC's initial review account.** The helper at planning `032e516` does compare all four source/extracted CLI outputs in its final subshell. The manager identified CDC's missed block; CDC re-read the immutable Git blob and confirmed all four successful cmp entries in her own fresh stage log. CC's report was correct on this point. CDC's additional, separately run source/extracted comparisons also pass and remain distinct observations. No source or helper repair was required.
 
 The five-file adopter scope is complete: inherited raw Scale accumulation, fixed OTH closed-cycle starts and the manual rotation loop are replaced while public semantics/errors/wire remain intact. Source versions/editions and lock are unchanged. Source and staged packages compose, including both extracted manifest identities and all three downstream checksum edges. The unchanged original musical probes pass against the actual final candidate. No slice omission or new arc capability/sequence change surfaced. The only durable slice artifact is the CC-authored [stage helper](artifacts/stage-packages.sh), integrated verbatim; scratch outputs/logs remain temporary.
 

@@ -11,7 +11,7 @@ Positive ordered gaps, canonical circular gaps, full-turn reconstruction and raw
 | Provider | `03df7dc76fb8ae556ae3cf762ad037a73bc01314`, `release/0.1.x`; music-comp-discrete-maths 0.1.0, edition 2024, MSRV 1.91.0, zero dependencies. |
 | Adopter | `f2e07bba0cd460184f3bd1da4ebb594b2edda131`, `project01/discrete-maths-arc01`; mt/CLI 0.7.2, original edition 2021/MSRV 1.91.0, development lock. |
 
-Both reserved worktrees are clean/read-only. Original pins and approved package/Rust choices remain in the [project plan](../project-plan.md#scope-and-authority). Duncan authorised Arc 01 only; all six future provider arcs target release/0.1.x, but no next arc or push/merge/tag/publication is authorised. Protected owner main/dyad work was not used for implementation.
+Both reserved worktrees are clean/read-only. Original pins and approved package/Rust choices remain in the [project plan](../project-plan.md#scope-and-authority). Duncan authorised Arc 01 only; all six provider arcs target release/0.1.x, but no next arc or push/merge/tag/publication is authorised. Protected owner main/dyad work was not used for implementation.
 
 CDC GPT-6.1 Sol High independently reviewed CC `/root/cc` GPT-6 Luna High, without substitutions. CDC owns planning/assembly; the manager neither implemented source nor assembled this close and owns the final independent arc verdict.
 
@@ -55,7 +55,7 @@ bash arc01-cyclic-structure/slice04-scale-and-composition/artifacts/stage-packag
   f2e07bba0cd460184f3bd1da4ebb594b2edda131
 ```
 
-It prints an owned evidence directory, uses normal read-only index access and never publishes. Only two staging manifest deltas are permitted; source lock remains byte-identical. All three archives' normalized metadata, licences/notices/source/test/example/data bytes and extracted paths were checked. Both extracted libraries resolve in client/CLI metadata, preventing published mt 0.7.2 shadowing. All three downstream checksum edges agree. The helper emits CLI outputs; source comparisons are performed separately, as explicitly recorded in the Slice 04 review.
+It prints an owned evidence directory, uses normal read-only index access and never publishes. Only two staging manifest deltas are permitted; source lock remains byte-identical. All three archives' normalized metadata, licences/notices/source/test/example/data bytes and extracted paths were checked. Both extracted libraries resolve in client/CLI metadata, preventing published mt 0.7.2 shadowing. All three downstream checksum edges agree. The helper's final subshell compares all four extracted/source CLI outputs internally. CDC independently confirmed those cmp trace entries and also performed additional, separately credited source/extracted comparisons; her initial missed-block criticism is corrected in the Slice 04 review and retrospectives.
 
 | Staged archive | SHA256 |
 |---|---|
@@ -71,22 +71,22 @@ CC, CDC and manager executions are distinct. CDC final scratch `/private/tmp/cdc
 
 Evidence is prepared; all rows remain open for the manager's explicit final assembly verdict.
 
-| Row | Prepared evidence |
-|---|---|
-| A01 | 13 accepted Slice 01 rows and independent archive/client. |
-| A02 | 12 accepted Slice 02 rows, actual adoption and preserved refinement. |
-| A03 | 11 accepted Slice 03 rows, raw prefixes, std rotation policy, README and CI-source limits. |
-| A04 | 14 accepted Slice 04 rows and exact final pair. |
-| A05 | Same extracted dependency serves rhythm and real musical callers; former formulas removed. |
-| A06 | Both inherited lineages preserve equality/wrap/descending recipe and credit. |
-| A07 | 495 sets/11880 permutations, 56 requests/52 modes, fiber/wire/collision and D-bass compose. |
-| A08 | Native/compiler/features, original replay, staged/extracted pair; unpatched/hosted limits explicit. |
-| A09 | Source populations, operation/residual owners and project bubble-up reconciled. |
-| A10 | Independent manager executions below; final assembly review/verdict pending. |
+| Row | Disposition | Prepared evidence |
+|---|---|---|
+| A01 | open — awaiting manager final verdict | 13 accepted Slice 01 rows and independent archive/client. |
+| A02 | open — awaiting manager final verdict | 12 accepted Slice 02 rows, actual adoption and preserved refinement. |
+| A03 | open — awaiting manager final verdict | 11 accepted Slice 03 rows, raw prefixes, std rotation policy, README and CI-source limits. |
+| A04 | open — awaiting manager final verdict | 14 accepted Slice 04 rows and exact final pair. |
+| A05 | open — awaiting manager final verdict | Same extracted dependency serves rhythm and real musical callers; former formulas removed. |
+| A06 | open — awaiting manager final verdict | Both inherited lineages preserve equality/wrap/descending recipe and credit. |
+| A07 | open — awaiting manager final verdict | 495 sets/11880 permutations, 56 requests/52 modes, fiber/wire/collision and D-bass compose. |
+| A08 | open — awaiting manager final verdict | Native/compiler/features, original replay, staged/extracted pair; unpatched/hosted limits explicit. |
+| A09 | open — awaiting manager final verdict | Source populations, operation/residual owners and project bubble-up reconciled. |
+| A10 | open — awaiting manager final verdict | Independent manager executions below; final assembly review/verdict pending. |
 
 ## Independent manager reproduction
 
-The following section is supplied by `/root`; CDC does not relabel it as her own run. The manager additionally reported its full final ten-invocation stable/MSRV matrix passed on 2026-12-22. Final gate decision follows review of this assembly.
+The following section is supplied by `/root`; CDC does not relabel it as her own run. The manager additionally reported its final ten-invocation stable/exact-1.91.0 matrix passed with RUSTFLAGS=-D warnings and --locked, plus fresh make lint/docs and 7540/7815 line coverage (96.48%). Its canonical helper run at `/private/tmp/discrete-maths-stage.farHhiRp` exited 0 and all three hashes matched its separately written stage. These completed executions are attributed to `/root`; the final gate decision still follows review of this corrected assembly.
 
 ### Independent composition reproduction by the manager
 
@@ -117,4 +117,4 @@ The [arc change history](arc-plan.md#version-history) records authority/models/o
 
 The arc's promised capability is delivered by all four accepted children and the demonstrated pair; no missing Arc 01 work was reassigned to claim completion. P01 awaits the final arc verdict; P02–P16 remain open. This is not whole-project maximum extraction or acceptance. The [arc retrospective](cdc-retrospective.md) follows through all four child analyses and is separate from acceptance.
 
-Artifact inventory: one slice-local CC stage helper and one arc-local manager parity specimen, each with its actual need/authorship; no supporting transcript archive or extra scripts retained. Original research is unchanged. At the Arc 01 endpoint stop: no Arc 02 start without fresh authority, all future provider arcs still on release/0.1.x, and project/release gates retained.
+Artifact inventory: one slice-local CC stage helper and one arc-local manager parity specimen, each with its actual need/authorship; no supporting transcript archive or extra scripts retained. Original research is unchanged. At the Arc 01 endpoint stop: no Arc 02 start without fresh authority, all six provider arcs still on release/0.1.x, and project/release gates retained.
