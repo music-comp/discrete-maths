@@ -1,6 +1,6 @@
 # Project 01 · Composition ledger
 
-[Roadmap](project-plan.md) · v1.0 · Planned. CDC assembles evidence. An independent reviewer reproduces the system checks and Duncan owns final acceptance. The first six rows require child closes. The remaining rows require fresh project-level evidence on one identified pair. Link each arc's operation and provenance dispositions into its row as they land. Track an operation once and reference every affected caller.
+[Roadmap](project-plan.md) · Criteria v1.0, execution record aligned with plan v1.5. The six-arc roadmap is approved; Autonomous Mode authorises Arc 01 only, with final Slice 04 active. All six provider arcs target `release/0.1.x`; later-arc execution and publication remain unauthorised. CDC assembles evidence and owns the planning index; the manager independently reproduces Arc 01 composition. Independent system review and Duncan's final project acceptance remain separate. The first six rows require child closes. The remaining rows require fresh project-level evidence on one identified pair. Link each arc's operation and provenance dispositions into its row as they land. Track an operation once and reference every affected caller.
 
 Keep rows open through doer attestation. Record distinct attempts, revisions, commands, measured populations, failures and attribution. A done row requires reproduced or reconciled evidence at this scale. A deferral needs reason, owner and re-entry condition. A no-op needs a demonstrated rationale. Unapproved omissions block completion.
 

@@ -1,6 +1,6 @@
 # Slice 01 · Acceptance ledger
 
-[Slice contract](slice-plan.md) · [Assignment draft](cc-prompt.md). CC records the candidate and attestation. CDC independently reproduces each criterion before acceptance. Keep each row open until a justified disposition. The [project evidence rules](../../ledger.md) apply. Use the literal input table in the slice plan for all named cases.
+[Slice contract](slice-plan.md) · [Issued assignment](cc-prompt.md). CC records the candidate and attestation. CDC independently reproduces each criterion before acceptance. Keep each row open until a justified disposition. The [project evidence rules](../../ledger.md) apply. Use the literal input table in the slice plan for all named cases.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is independently accepted at `cf645966`; Slice 02 is independently accepted at `dbd4879` against that provider; Slice 03 is independently accepted at `03df7dc`; final Slice 04 is issued. Later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
+**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is independently accepted at `cf645966`; Slice 02 is independently accepted at `dbd4879` against that provider; Slice 03 is independently accepted at `03df7dc`; final Slice 04 is issued. Later slices remain gated on accepted inputs. The preserved original source pins are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
 
 ## Capability
 

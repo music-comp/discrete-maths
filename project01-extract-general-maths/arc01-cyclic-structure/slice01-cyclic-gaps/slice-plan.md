@@ -14,6 +14,8 @@ At mt-rs `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`, paths below are relative to
 - `src/quintal/types.rs:50–63` establishes valid sorted distinct residues. `src/quintal/fiber.rs:43–52` and `src/quintal/modes.rs:235–244` repeat the consecutive differences plus wrap. `tests/quintal/test_fiber.rs:9–15` and `tests/quintal/test_modes.rs:14–19` both witness the C example.
 - Preserve the original notice at the pinned mt-rs `LICENSE` in packaged `NOTICE.md` with repository, revision, historical lineage and adaptation credit. Leave the 2026 music-comp `LICENSE` untouched. Report what was adapted or newly written.
 
+<a id="proposed-public-contract"></a>
+
 ## Public contract
 
 The following sketch defines the observable surface under the approved plan. It has not been implemented or compiled. Put all items under `music_comp_discrete_maths::cyclic`. Use a dependency-free library, version 0.1.0, edition 2024, MSRV 1.91.0, MIT, linked to the repository with description and README. Include tests, notices and documentation in the package. Use a tracked lock for reproducible development.
