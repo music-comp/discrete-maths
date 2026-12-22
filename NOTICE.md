@@ -75,3 +75,16 @@ validates the sorted distinct representation. The generic iterator and
 allocation-free merge are newly written. The musical legality and
 semitone-adjacency rules remain with mt-rs. The same Ozan Kaşıkçı and
 music-comp MIT notices apply as recorded above.
+
+## Ordered traversals
+
+The ordered traversal operations are newly written generalisations of
+Duncan McGreggor's mt-rs stack, inversion and voicing operations. Witnesses
+include [stack identity](https://github.com/music-comp/mt-rs/blob/c5b8af857c3bfff3639cb44eff716b249dd5ce48/crates/mt/src/quintal/stack.rs),
+[quintal inversion](https://github.com/music-comp/mt-rs/blob/87f3d086df0ca023aa904a87db2cde8c0ff364da/crates/mt/src/quintal/fiber.rs),
+[OTH notation](https://github.com/music-comp/mt-rs/blob/ed64cf7236d2bb5c242081caef4f8030f85807ba/crates/mt/src/oth/mod.rs)
+and [duality](https://github.com/music-comp/mt-rs/blob/478a563b6ed4c329c7b705ea8b8c9eb3e444e0fd/mt/src/quintal/duality.rs).
+The historical [fork](https://github.com/music-comp/mt-rs/tree/20c9f2ad846eb3126106c44b4f8b80bb6873fed3)
+predates these later stack operations. Musical legality, spelling and
+physical voicing policy remain with the caller. The existing Ozan Kaşıkçı
+MIT notice and the music-comp MIT license in LICENSE remain applicable.

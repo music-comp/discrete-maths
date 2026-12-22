@@ -157,3 +157,16 @@ let moved = CyclicSet::new(16, [1, 5, 10]).unwrap();
 assert_eq!(attacks.single_exchange(&moved), Some((4, 5)));
 assert_eq!(single_exchange(&[1, 4, 10], &[1, 5, 10]), Some((4, 5)));
 ```
+
+## Ordered traversals
+
+A sixteen-pulse rhythm retains its starting cut and traversal order.
+
+```rust
+use music_comp_discrete_maths::traversal::{integrate, differences, walk};
+let points = integrate(10, [4, 3, 3, 6]).unwrap();
+assert_eq!(differences(10, points), Some([4, 3, 3, 6]));
+assert_eq!(walk(16, 10, [4, 3, 3, 6]).unwrap(), [14, 1, 4, 10]);
+// A free walk can cross several turns.
+assert_eq!(walk(12, 0, [7, 7, 7]).unwrap(), [7, 2, 9]);
+```

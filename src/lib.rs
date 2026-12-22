@@ -10,3 +10,5 @@ pub mod cyclic;
 pub mod sequence;
 
 pub mod finite;
+
+pub mod traversal;
