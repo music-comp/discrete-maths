@@ -66,4 +66,31 @@ if !steps.is_empty() {
 assert_eq!(words.len(), 2);
 ```
 
+## Signed translation and carry
+
+Moving a coordinate returns its new position and the signed number of periods
+crossed. On a sixteen-pulse grid, moving pulse 1 back three pulses lands on 14
+in the previous bar.
+
+```rust
+use music_comp_discrete_maths::cyclic::translate_with_carry;
+
+assert_eq!(translate_with_carry(16, 1, -3).unwrap(), (-1, 14));
+assert_eq!(translate_with_carry(12, 2, 35).unwrap(), (3, 1));
+assert_eq!(translate_with_carry(12, 4, 0).unwrap(), (0, 4));
+```
+
+The caller supplies the spelling and written octave. B-sharp in written
+octave 3 sounds as C in octave 4, and C-flat in written octave 4 sounds as B
+in octave 3.
+
+```rust
+use music_comp_discrete_maths::cyclic::translate_with_carry;
+
+let (carry, pc) = translate_with_carry(12, 11, 1).unwrap();
+assert_eq!((3 + carry, pc), (4, 0)); // B-sharp 3
+let (carry, pc) = translate_with_carry(12, 0, -1).unwrap();
+assert_eq!((4 + carry, pc), (3, 11)); // C-flat 4
+```
+
 The project is distributed under the MIT license. See LICENSE and NOTICE.md for attribution.

@@ -10,6 +10,8 @@ The library is newly written, adapting the positive forward-distance rule and cy
 - Scale prefix witness: https://github.com/music-comp/mt-rs/blob/20c9f2ad846eb3126106c44b4f8b80bb6873fed3/src/scale/scale.rs, `Scale::absolute_intervals`. The running-sum body traces to Tim van Cann (8e35eb6a029009118b9aa44ec9df750a88b8813e). The same behavior appears at https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/scale/mod.rs, maintained by Duncan McGreggor. The general checked prefix operation is newly implemented from this behavioral witness.
 - Rotation witness: Duncan McGreggor's `rotate_steps` at https://github.com/music-comp/mt-rs/blob/f56c915b2afe715f7f21c0fb4fca24e4669d2d60/crates/mt/src/quintal/modes.rs (7b1e8ca2). This crate delegates rotation to the standard slice operation in its examples.
 
+- Signed pitch witness: https://github.com/music-comp/mt-rs/blob/20c9f2ad846eb3126106c44b4f8b80bb6873fed3/src/note/pitch.rs, `Pitch::into_u8`. Its inherited history includes Ozan Kaşıkçı and Henry Sloan. Duncan McGreggor's corrected widened Euclidean reduction appears in https://github.com/music-comp/mt-rs/commit/1923fcf84f366769d9a6cc04210a3a811499d09f and at https://github.com/music-comp/mt-rs/blob/f2e07bba0cd460184f3bd1da4ebb594b2edda131/crates/mt/src/note/pitch.rs, `Pitch::as_u8`. The signed translation and carry operation is independently generalised from that arithmetic and the written-register decomposition in `note_from_spelling_and_absolute`; no source is copied.
+
 ## Original MIT notice
 
 MIT License

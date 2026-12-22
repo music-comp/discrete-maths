@@ -173,3 +173,107 @@ fn every_seven_pulse_subset_and_cut() {
     assert_eq!(subsets, 127);
     assert_eq!(cuts, 448);
 }
+
+#[test]
+fn signed_translation_examples_and_errors() {
+    use music_comp_discrete_maths::cyclic::translate_with_carry as translate;
+
+    for (period, start, displacement, expected) in [
+        (12, 11, 1, (1, 0)),
+        (12, 0, -1, (-1, 11)),
+        (12, 4, 0, (0, 4)),
+        (12, 4, -12, (-1, 4)),
+        (12, 2, 35, (3, 1)),
+        (16, 1, -3, (-1, 14)),
+        (7, 0, -15, (-3, 6)),
+    ] {
+        assert_eq!(translate(period, start, displacement), Ok(expected));
+    }
+    assert_eq!(forward_gap(12, 4, 4), Ok(12));
+    assert_eq!(
+        translate(0, u32::MAX, i64::MIN),
+        Err(CycleError::ZeroPeriod)
+    );
+    for start in [12, 13, u32::MAX] {
+        for displacement in [i64::MIN, 0, i64::MAX] {
+            assert_eq!(
+                translate(12, start, displacement),
+                Err(CycleError::OutOfRange {
+                    index: 0,
+                    value: start
+                })
+            );
+        }
+    }
+}
+
+#[test]
+fn signed_translation_integer_extremes() {
+    use music_comp_discrete_maths::cyclic::translate_with_carry as translate;
+
+    for period in [1, 2, 12, u32::MAX] {
+        for start in [0, period - 1] {
+            for displacement in [i64::MIN, i64::MIN + 1, -1, 0, 1, i64::MAX - 1, i64::MAX] {
+                let (carry, position) = translate(period, start, displacement).unwrap();
+                assert!(position < period);
+                assert_eq!(
+                    i128::from(start) + i128::from(displacement),
+                    i128::from(period) * i128::from(carry) + i128::from(position)
+                );
+                if period == 1 {
+                    assert_eq!((carry, position), (displacement, 0));
+                }
+            }
+        }
+    }
+    assert_eq!(translate(2, 1, i64::MAX), Ok((4611686018427387904, 0)));
+}
+
+fn walk_translation(period: u32, start: u32, displacement: i64) -> (i64, u32) {
+    let mut position = start;
+    let mut carry = 0;
+    for _ in 0..displacement.unsigned_abs() {
+        if displacement >= 0 {
+            if position == period - 1 {
+                position = 0;
+                carry += 1;
+            } else {
+                position += 1;
+            }
+        } else if position == 0 {
+            position = period - 1;
+            carry -= 1;
+        } else {
+            position -= 1;
+        }
+    }
+    (carry, position)
+}
+
+#[test]
+fn signed_translation_matches_walk_and_composition() {
+    use music_comp_discrete_maths::cyclic::translate_with_carry as translate;
+
+    let mut cases = 0;
+    for period in 1..=16 {
+        let limit = 2 * i64::from(period);
+        for start in 0..period {
+            for displacement in -limit..=limit {
+                let actual = translate(period, start, displacement).unwrap();
+                assert_eq!(actual, walk_translation(period, start, displacement));
+                assert!(actual.1 < period);
+                assert_eq!(
+                    i128::from(start) + i128::from(displacement),
+                    i128::from(period) * i128::from(actual.0) + i128::from(actual.1)
+                );
+                cases += 1;
+                for second in -limit..=limit {
+                    let (second_carry, end) = translate(period, actual.1, second).unwrap();
+                    let combined = translate(period, start, displacement + second).unwrap();
+                    assert_eq!(combined, (actual.0 + second_carry, end));
+                }
+            }
+        }
+    }
+    assert_eq!(cases, 6120);
+}

@@ -104,6 +104,62 @@ pub fn forward_gap(period: u32, from: u32, to: u32) -> Result<u32, CycleError> {
     Ok(positive_distance(period, from, to))
 }
 
+/// Translate a canonical coordinate and return its signed period carry.
+///
+/// The result `(carry, position)` satisfies
+/// `start + displacement = period * carry + position` in mathematical
+/// integers, with `position` in `0..period`. The carry counts crossings
+/// relative to the cycle containing `start`, including negative crossings.
+/// A zero displacement returns `(0, start)`.
+///
+/// # Errors
+///
+/// Returns [`CycleError::ZeroPeriod`] for a zero period, then
+/// [`CycleError::OutOfRange`] at index 0 if the start is outside the period.
+/// Every `i64` displacement is accepted.
+///
+/// # Examples
+///
+/// A rhythm shifted backwards can cross a bar line.
+///
+/// ```
+/// use music_comp_discrete_maths::cyclic::translate_with_carry;
+///
+/// assert_eq!(translate_with_carry(16, 1, -3)?, (-1, 14));
+/// # Ok::<(), music_comp_discrete_maths::cyclic::CycleError>(())
+/// ```
+///
+/// A caller retains the written spelling and octave. B-sharp in written
+/// octave 3 sounds in octave 4, while C-flat in written octave 4 sounds
+/// in octave 3.
+///
+/// ```
+/// use music_comp_discrete_maths::cyclic::translate_with_carry;
+///
+/// let (b_sharp_carry, b_sharp_pc) = translate_with_carry(12, 11, 1)?;
+/// assert_eq!((3 + b_sharp_carry, b_sharp_pc), (4, 0));
+/// let (c_flat_carry, c_flat_pc) = translate_with_carry(12, 0, -1)?;
+/// assert_eq!((4 + c_flat_carry, c_flat_pc), (3, 11));
+/// # Ok::<(), music_comp_discrete_maths::cyclic::CycleError>(())
+/// ```
+pub fn translate_with_carry(
+    period: u32,
+    start: u32,
+    displacement: i64,
+) -> Result<(i64, u32), CycleError> {
+    check_period(period)?;
+    check_coordinate(period, 0, start)?;
+
+    // The sum of an i64 and a u32 fits in i128. For d >= 0, 0 <= q <= d
+    // since start < period. For d < 0, d <= q <= 0. Thus q fits i64 even
+    // at MIN and MAX. The Euclidean remainder is below the u32 period.
+    let total = i128::from(start) + i128::from(displacement);
+    let period = i128::from(period);
+    let carry = i64::try_from(total.div_euclid(period)).expect("carry bounded by displacement");
+    let position = u32::try_from(total.rem_euclid(period)).expect("remainder below u32 period");
+    Ok((carry, position))
+}
+
 /// Compute consecutive gaps, including the closing gap, of sorted points.
 ///
 /// The first point fixes the cut. A singleton has one full-period gap.
