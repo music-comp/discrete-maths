@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status** — Next arc, planned in detail. No implementation assigned. CDC prepares each slice under the project's two-contributor workflow. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
+**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is issued; later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
 
 ## Capability
 
@@ -22,7 +22,7 @@ Do not force one sorted, unique-set representation on all three. In particular a
 
 ### 01 · Positive cyclic gaps and reconstruction
 
-[Plan](slice01-cyclic-gaps/slice-plan.md) · [Ledger](slice01-cyclic-gaps/ledger.md) · [Draft assignment](slice01-cyclic-gaps/cc-prompt.md)
+[Plan](slice01-cyclic-gaps/slice-plan.md) · [Ledger](slice01-cyclic-gaps/ledger.md) · [Issued assignment](slice01-cyclic-gaps/cc-prompt.md)
 
 Produce the first usable Rust package in discrete-maths. It supplies checked forward gaps, sorted cyclic partitions and reconstruction from a specified start. Demonstrate a rhythm and a pitch-class example against the extracted package. No mutation of mt-rs. This gives Slice 02 a tested dependency with both kinds of gap.
 
@@ -52,4 +52,5 @@ At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs t
 
 ## Version History
 
+- **v1.1 · 2026-12-21.** Activated all four slices under Arc 01-only authority. Provider destination is `release/0.1.x`; adopter is the isolated `project01/discrete-maths-arc01` worktree. Fresh arc composition and mandatory retrospectives remain required.
 - **v1.0 · 2026-12-21.** Initial four-slice proposal. Separate provider and consumer changes keep each diff within one repository. The arc owns the evidence that they work together.

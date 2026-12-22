@@ -1,6 +1,6 @@
 ---
 project: project01-extract-general-maths
-status: planned
+status: active
 depends-on: []
 blocks: []
 related: [music-comp/mt-rs, music-comp/discrete-maths, "mt-rs@0.7.2"]
@@ -16,9 +16,15 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 ## Scope and authority
 
-Duncan McGreggor is the Operator. His request authorises planning. This is the proposed v1.0 roadmap for review. No implementation has started. The default Two-Contributor Workflow applies. Sofie in the planning context is CDC, responsible for design, assignment preparation and independent review of CC's work. A separate CC context implements after handoff through Duncan. The earlier one-contributor choice was for a bounded notation spike. No CRC, autonomous execution or expedited advancement is assumed.
+Duncan McGreggor is the Operator. On 21 December 2026 he approved this six-arc plan, including `music-comp-discrete-maths` 0.1.0, edition 2024 and Rust 1.91.0, and explicitly authorised **Autonomous Mode through the end of Arc 01 only**. Arc 02 and later execution require fresh authority. His requirement is that **all six arcs accumulate on discrete-maths `release/0.1.x`**; that delivery destination does not extend the current Arc 01 endpoint. Expedited Mode applies within that endpoint, with all ledger, independent review, composition and retrospective gates retained.
 
-The [design direction](../artifacts/06-library-direction.md) and [source inventory](../artifacts/03-mathematics-in-mt-rs.md) at planning commit `2a4e18fa488d8aaf368f76e24c53edaeb0dc21fb` establish intent and the initial evidence. The design decisions below are proposals until accepted. Duncan owns package identity, architectural or compatibility changes, scope exceptions and external actions. A planning document, an issued prompt and authorisation to merge or release are separate events. Preserve the planning branch independently of both source histories.
+The selected Two-Contributor arrangement assigns CDC to context `/root/cdc`, OpenAI Codex **GPT-6.1 Sol, High**, and CC to `/root/cc`, OpenAI Codex **GPT-6 Luna, High**. These are Duncan's explicit choices relayed by managing context `/root`; no substitutions are authorised. The manager owns dispatch and fresh arc-composition reproduction. Model names here record selected assignments, not independent backend inspection. CDC owns architecture within the approved plan, assignment design, slice review and acceptance, progression, retrospectives and the sole canonical planning index. CC owns source implementation and scoped local source commits. CC returns reports by message or temporary handoff; CDC integrates them with attribution. No CRC or additional agents are selected.
+
+**Current execution preflight.** Planning is `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/planning` on `planning`, initially `ce88aa382508939918067b4684ae248fa2d6729c`, owned exclusively by CDC. Provider is `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, `release/0.1.x` at `9953e60e3bb129e6431753d3e30333b573b16067`, clean on issue. Adopter is `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, `project01/discrete-maths-arc01` at `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`, clean on issue. CC is the sole source writer when assigned; CDC checks stable committed identities between assignments. The mt-rs owner checkout at `40a54cb62ec55cbb40b934b61bc6ea4488fc3a64` contains unrelated dyad work and remains protected. No resets, cleaning, index operations or implementation there. Revalidate actual branch, HEAD, dirty state and ownership at each handoff.
+
+Authority includes scoped local source and planning commits, implementation, corrections, independent slice reproduction and Arc 01 closure. **No pushes, merges, tags, publication, remote mutations or external workflow dispatch.** Provider CI source can be authored in Slice 03; an actual remote run remains unauthorised. CDC records slice reproduction in `cdc-verification.md`; the manager arranges a fresh independent Arc 01 composition check. Duncan retains material architecture/scope/acceptance decisions and all release gates. Preserve issued prompts, all rows, original failures and a maximum five refinement passes. Stop at the Arc 01 endpoint even if the next arc is prepared by the roadmap.
+
+The [design direction](../artifacts/06-library-direction.md) and [source inventory](../artifacts/03-mathematics-in-mt-rs.md) at planning commit `2a4e18fa488d8aaf368f76e24c53edaeb0dc21fb` establish intent and the initial evidence. Preserve the planning branch independently of source histories. The package and development route, provenance, native gates and staged-versus-registry distinction below remain binding.
 
 | Input | Commit and use |
 |---|---|
@@ -105,4 +111,5 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.1 · 2026-12-21.** Operator approved the plan and Arc 01 Autonomous Mode, exact role/model choices and local commits. Recorded stable ownership, protected adopter main and all-six-arcs `release/0.1.x` destination. No external action or later-arc execution authorised.
 - **v1.0 · 2026-12-21.** Initial six-arc proposal drawn from the archived research and the inherited and current sources. Arc 01 and its first slice are prepared for review. The package name, initial version, Rust edition and minimum compiler version are approved. Implementation and delivery acceptance remain open.

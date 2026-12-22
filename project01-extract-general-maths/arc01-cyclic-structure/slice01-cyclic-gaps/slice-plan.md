@@ -1,12 +1,12 @@
 # Slice 01 · Positive cyclic gaps and reconstruction
 
-[Project](../../project-plan.md) · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Draft assignment](cc-prompt.md)
+[Project](../../project-plan.md) · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
 **Goal.** Supply a first independently usable Rust library. A caller can measure a forward interval, calculate the complete gap sequence of points in one period, or reconstruct the points in traversal order. A four-onset rhythm and an OTH chord scale use the same implementation. This slice delivers a reviewable provider candidate. Arc 01 Slice 02 owns consumer adoption and removal of old computations.
 
 ## Baseline and scope
 
-At discrete-maths `9953e60e3bb129e6431753d3e30333b573b16067` only the title, MIT licence and ignores exist. Use a dedicated clean source branch and worktree off that commit when authorised. Preserve the title and licence. Proposed deliverables are `Cargo.toml`, `Cargo.lock`, `src/lib.rs`, `src/cyclic.rs`, `tests/cyclic.rs`, `README.md` and `NOTICE.md`. No CI policy change, new runtime dependency, repository-wide formatter change or mt-rs edit. Validate the minimum compiler locally. A continuing CI matrix belongs with the provider's integration work.
+At discrete-maths `9953e60e3bb129e6431753d3e30333b573b16067` only the title, MIT licence and ignores exist. Use the authorised clean `release/0.1.x` source worktree recorded in the project plan. Preserve the title and licence. Proposed deliverables are `Cargo.toml`, `Cargo.lock`, `src/lib.rs`, `src/cyclic.rs`, `tests/cyclic.rs`, `README.md` and `NOTICE.md`. No CI policy change, new runtime dependency, repository-wide formatter change or mt-rs edit. Validate the minimum compiler locally. A continuing CI matrix belongs with the provider's integration work.
 
 At mt-rs `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`, paths below are relative to `crates/mt`.
 
@@ -14,9 +14,9 @@ At mt-rs `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`, paths below are relative to
 - `src/quintal/types.rs:50–63` establishes valid sorted distinct residues. `src/quintal/fiber.rs:43–52` and `src/quintal/modes.rs:235–244` repeat the consecutive differences plus wrap. `tests/quintal/test_fiber.rs:9–15` and `tests/quintal/test_modes.rs:14–19` both witness the C example.
 - Preserve the original notice at the pinned mt-rs `LICENSE` in packaged `NOTICE.md` with repository, revision, historical lineage and adaptation credit. Leave the 2026 music-comp `LICENSE` untouched. Report what was adapted or newly written.
 
-## Proposed public contract
+## Public contract
 
-The following sketch defines the observable surface on plan approval. It has not been implemented or compiled. Put all items under `music_comp_discrete_maths::cyclic`. Use a dependency-free library, version 0.1.0, edition 2024, MSRV 1.91.0, MIT, linked to the repository with description and README. Include tests, notices and documentation in the package. Use a tracked lock for reproducible development.
+The following sketch defines the observable surface under the approved plan. It has not been implemented or compiled. Put all items under `music_comp_discrete_maths::cyclic`. Use a dependency-free library, version 0.1.0, edition 2024, MSRV 1.91.0, MIT, linked to the repository with description and README. Include tests, notices and documentation in the package. Use a tracked lock for reproducible development.
 
 ```rust
 pub fn forward_gap(period: u32, from: u32, to: u32) -> Result<u32, CycleError>
@@ -102,6 +102,10 @@ Extract the generated `.crate` outside both repositories. Inspect the package co
 
 The [ledger](ledger.md) is the acceptance contract. CC reports per-row attestation and gaps in the slice closing report. CDC independently checks source and reproduces package and behaviour before accepting. Record newly discovered obligations, omissions and the adopter handoff, including the provider commit. Durable supporting artifacts are not expected. If a failure needs a retained fixture or log for reproduction use this slice's `artifacts/`, linked from the return. The original research archive remains unchanged.
 
-**Author readiness.** Baselines, callers and test witnesses are identified above. The proposed contract, error precedence, arithmetic route, packaging and observable tests have been checked at design level. The code sketch is unexecuted. No material behaviour is left for CC to invent. Duncan approved the package name, version, Rust edition and compiler floor on 21 December 2026. The initial public API and implementation handoff remain for Duncan’s review.
+**Author readiness.** Baselines, callers and test witnesses are identified above. The proposed contract, error precedence, arithmetic route, packaging and observable tests have been checked at design level. The code sketch is unexecuted. No material behaviour is left for CC to invent. Duncan approved the package name, version, Rust edition and compiler floor on 21 December 2026. Duncan has now approved the plan and Arc 01 implementation. CDC revalidated the clean provider/adopter pins, inherited chord formula, both OTH formulas and canonical constructor before issue; targeted Rust guide sections support the existing typed errors, borrowed arrays, edition/MSRV, docs and metadata decisions. Source-grounded recipe, interacting error order, concrete implementation route and independent literal/finite oracles satisfy author readiness. No held design choice blocks Slice 01.
 
-**Current assignment** — None issued. Prepared 2026-12-21, `arc01-cyclic-structure/slice01-cyclic-gaps/cc-prompt.md` is a draft with no predecessor. At handoff record actual issue date, source branch, disposition and current assignment here. Preserve issued text. A correction gets the next numbered sibling prompt.
+**Current assignment** — `arc01-cyclic-structure/slice01-cyclic-gaps/cc-prompt.md`, issued and active 2026-12-21; no predecessor. Provider `release/0.1.x` at full base above, CC sole source writer with local commits limited to the seven named files. CDC alone edits/stages/commits planning and integrates CC's temporary return with attribution. Approved models and Arc 01-only authority are recorded in the project plan and issued prompt. Preserve issued text; corrections use numbered siblings. No refinement pass executed.
+
+| Issued | Prompt | Predecessor | Reason | Disposition |
+|---|---|---|---|---|
+| 2026-12-21 | `arc01-cyclic-structure/slice01-cyclic-gaps/cc-prompt.md` | none | Approved first usable provider increment | active |
