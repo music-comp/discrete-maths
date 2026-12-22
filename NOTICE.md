@@ -39,7 +39,7 @@ SOFTWARE.
 ## Canonical distance
 
 The independently written `forward_distance` shares the checked positive-gap
-rule and maps a full turn to zero. Its callers include Duncan McGreggor's
+rule and maps a full turn to zero. Behavioural witnesses include Duncan McGreggor's
 [`NoteLetter::distance_to`](https://github.com/music-comp/mt-rs/commit/32763148d2bccac13d891648f5d1add5128bd461),
 [`Interval::between`](https://github.com/music-comp/mt-rs/commit/42ece45a1ee4bfd267f1fcdfe6c6ccaf364179d1)
 and [`Chord::identify`](https://github.com/music-comp/mt-rs/commit/263d1bca79f5f5a8c4ff55c4e53fe870a9e98cb8).

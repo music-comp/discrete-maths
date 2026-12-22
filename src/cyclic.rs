@@ -1,4 +1,4 @@
-//! Positive distances and single-turn traversals on a finite circle.
+//! Directed distances, signed translations and traversals on a finite circle.
 
 use std::fmt;
 
