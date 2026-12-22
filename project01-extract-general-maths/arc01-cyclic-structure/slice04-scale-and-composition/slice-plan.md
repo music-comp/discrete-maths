@@ -55,3 +55,5 @@ CDC inspected original/current scale accumulation, stored-recipe/descending poli
 | Issued | Prompt | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
 | 2026-12-22 | `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md` | none | Final musical adoption and joint source/package proof after provider acceptance | active |
+
+**Supporting helper integrated 2026-12-22.** `artifacts/stage-packages.sh` is authored by CC `/root/cc` and copied verbatim from its temporary return by CDC. It accepts exact source directories/full revisions and retains owned scratch evidence. Proposed adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131` is under independent review; integration of the helper does not itself accept the source or package gates. CDC will execute it and separately inspect outputs/CLI parity.
