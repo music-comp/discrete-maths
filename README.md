@@ -66,6 +66,23 @@ if !steps.is_empty() {
 assert_eq!(words.len(), 2);
 ```
 
+## Zero distance and a complete turn
+
+A canonical endpoint has zero distance to itself. A positive gap between
+those same endpoints represents a full turn. Reverse the endpoints to obtain
+the complementary distance, including at zero.
+
+```rust
+use music_comp_discrete_maths::cyclic::{forward_distance, forward_gap};
+
+assert_eq!(forward_distance(12, 7, 2).unwrap(), 7);
+assert_eq!(forward_distance(12, 2, 7).unwrap(), 5);
+assert_eq!(forward_distance(12, 4, 4).unwrap(), 0);
+assert_eq!(forward_gap(12, 4, 4).unwrap(), 12);
+// A sixteen-pulse rhythm uses the same distance rule.
+assert_eq!(forward_distance(16, 14, 1).unwrap(), 3);
+```
+
 ## Signed translation and carry
 
 Moving a coordinate returns its new position and the signed number of periods

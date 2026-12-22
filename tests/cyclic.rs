@@ -277,3 +277,96 @@ fn signed_translation_matches_walk_and_composition() {
     }
     assert_eq!(cases, 6120);
 }
+
+#[test]
+fn canonical_distances_and_complements() {
+    use music_comp_discrete_maths::cyclic::{forward_distance, translate_with_carry};
+
+    let mut pairs = 0;
+    for period in 1..=32_u32 {
+        for from in 0..period {
+            for to in 0..period {
+                // Widen before subtraction. The oracle is independent of the
+                // branch-based positive-gap implementation.
+                let expected =
+                    (i64::from(to) - i64::from(from)).rem_euclid(i64::from(period)) as u32;
+                let actual = forward_distance(period, from, to).unwrap();
+                assert_eq!(actual, expected, "period={period}, {from} -> {to}");
+                assert_eq!(
+                    forward_gap(period, from, to),
+                    Ok(if expected == 0 { period } else { expected })
+                );
+                let reverse = forward_distance(period, to, from).unwrap();
+                assert_eq!(actual + reverse, if from == to { 0 } else { period });
+                let (_, position) =
+                    translate_with_carry(period, from, i64::from(expected)).unwrap();
+                assert_eq!(position, to);
+                pairs += 1;
+            }
+        }
+    }
+    assert_eq!(pairs, 11440);
+}
+
+#[test]
+fn canonical_distance_bounds_and_error_order() {
+    use CycleError::*;
+    use music_comp_discrete_maths::cyclic::forward_distance;
+
+    assert_eq!(forward_distance(0, u32::MAX, u32::MAX), Err(ZeroPeriod));
+    assert_eq!(
+        forward_distance(12, 12, 13),
+        Err(OutOfRange {
+            index: 0,
+            value: 12
+        })
+    );
+    assert_eq!(
+        forward_distance(12, 11, 12),
+        Err(OutOfRange {
+            index: 1,
+            value: 12
+        })
+    );
+    assert_eq!(forward_distance(1, 0, 0), Ok(0));
+    let m = u32::MAX;
+    for from in [0, 1, m / 2, m - 2, m - 1] {
+        for to in [0, 1, m / 2, m - 2, m - 1] {
+            let expected = (u64::from(to) + u64::from(m) - u64::from(from)) % u64::from(m);
+            assert_eq!(forward_distance(m, from, to), Ok(expected as u32));
+            assert_eq!(
+                forward_gap(m, from, to),
+                Ok(if expected == 0 { m } else { expected as u32 })
+            );
+        }
+    }
+    assert_eq!(
+        forward_distance(m, m, 0),
+        Err(OutOfRange { index: 0, value: m })
+    );
+    assert_eq!(
+        forward_distance(m, 0, m),
+        Err(OutOfRange { index: 1, value: m })
+    );
+}
+
+#[test]
+fn signed_complements_without_narrow_negation() {
+    use music_comp_discrete_maths::cyclic::{forward_distance, translate_with_carry};
+
+    for period in [1, 2, 7, 12, 16, u32::MAX] {
+        for displacement in [i64::MIN, i64::MIN + 1, -17, -1, 0, 1, 17, i64::MAX] {
+            let (_, position) = translate_with_carry(period, 0, displacement).unwrap();
+            let complement = forward_distance(period, position, 0).unwrap();
+            let expected = (-i128::from(displacement)).rem_euclid(i128::from(period));
+            assert_eq!(i128::from(complement), expected);
+            assert_eq!(forward_distance(period, 0, position), Ok(position));
+        }
+    }
+    for byte in 0..=u8::MAX {
+        let displacement = -i64::from(byte);
+        let (_, position) = translate_with_carry(12, 0, displacement).unwrap();
+        let reverse = forward_distance(12, position, 0).unwrap();
+        assert_eq!(reverse, u32::from(byte) % 12);
+    }
+}

@@ -104,6 +104,32 @@ pub fn forward_gap(period: u32, from: u32, to: u32) -> Result<u32, CycleError> {
     Ok(positive_distance(period, from, to))
 }
 
+/// Measure the forward distance between canonical coordinates in `0..period`.
+///
+/// Equal endpoints have distance zero. Use [`forward_gap`] when equal
+/// endpoints represent a complete turn.
+///
+/// # Errors
+///
+/// Returns [`CycleError::ZeroPeriod`] for a zero period, then
+/// [`CycleError::OutOfRange`] for the first invalid coordinate (index 0
+/// for `from`, index 1 for `to`).
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_discrete_maths::cyclic::{forward_distance, forward_gap};
+///
+/// assert_eq!(forward_distance(12, 7, 2)?, 7);
+/// assert_eq!(forward_distance(12, 4, 4)?, 0);
+/// assert_eq!(forward_gap(12, 4, 4)?, 12);
+/// # Ok::<(), music_comp_discrete_maths::cyclic::CycleError>(())
+/// ```
+pub fn forward_distance(period: u32, from: u32, to: u32) -> Result<u32, CycleError> {
+    let gap = forward_gap(period, from, to)?;
+    Ok(if gap == period { 0 } else { gap })
+}
+
 /// Translate a canonical coordinate and return its signed period carry.
 ///
 /// The result `(carry, position)` satisfies
