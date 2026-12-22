@@ -195,6 +195,45 @@ C G | B  F♯    G⟨4 ♯3 ♯4⟩/C     Cmaj7(#11,no3)
 
 The pure stack sits exactly halfway between the two altered ones. This is a proposed listening comparison. The middle row makes no claim about the score.
 
+## Resolution through completion of the generating stack?
+
+Duncan had finished composing before we asked this question. He had deliberately set the mathematics aside to follow his ear. It was the practical business of naming the chords afterwards that put the opening, bar 38 and the ending on the same page.
+
+Continue the opening C⟨5⟩ in perfect fifths until we have seven notes. These are the notes of C Lydian, numbered here in the order in which the stack generates them. The second member is G.
+
+```text
+Position    1   2   3   4   5   6   7
+Pitch       C   G   D   A   E   B   F♯
+```
+
+For a moment, let each dyad turn either way up. Write its two members in stack order so that we can compare the pairs across the movement. At bar 38 the sounding order is still G C ∣ B E.
+
+| Harmony | Lower dyad | Upper dyad | Stack positions |
+|---|---|---|---|
+| Opening | C G | D A | 12 ∣ 34 |
+| Just before bar 38 | C G | A E | 12 ∣ 45 |
+| Bar 38 | C G | E B | 12 ∣ 56 |
+| Ending | C G | B F♯ | 12 ∣ 67 |
+
+Put a finger on C G and slide a second pair of fingers along the written stack. Of the six consecutive pairs, 12 is already occupied and 23 shares G with it. That leaves exactly **34, 45, 56 and 67**. All four occur in the music. At the end, the players sound the **first two and last two members** of the seven-note stack together.
+
+There are two observations here. Taken together, the four examples exhaust the available consecutive pairs disjoint from C G. The closing chord itself spans the two ends of the stack. The table gathers selected moments from the movement. We have already met G⟨4 ♯3 ♯4⟩/C earlier, so the final bar can bring back a familiar sonority. What makes it sound like an arrival *there*?
+
+**Working hypothesis.** Once the music has established C G as a recurring pair and made the succession of fifths audible, hearing B F♯ against C G may give a listener a sense of having reached the far end of that succession. Completion of the generating stack could contribute to the feeling of resolution Duncan describes, even with the third absent from the closing chord. The seven-note boundary matters to this conjecture. Fifths can continue past F♯. What in the music gives a listener reason to stop counting at seven?
+
+### A way to listen for completion
+
+Play two short phrases over the same C G. Read the numbers as upper dyads from the table, with each pair voiced as a fifth.
+
+```text
+A     34   45   34   56   67
+B     34   56   34   56   67
+```
+
+Only the second event changes. Both phrases use the same pitches, begin alike and end with the same three voicings. In B we still hear A in D A and E in E B, but we never hear **A E as a unit**. Only A visits all four pairs.
+
+Keep the register, instruments, rhythm and dynamics fixed. Vary which phrase comes first and ask listeners how settled each ending feels before showing them the table. A consistent preference for A would warrant further trials varying repetition and the approach to the ending. A preference for neither would give us reason to ask how much of the effect in the sextet depends on its particular voicing, orchestration and history of returns. The composition suggested the hypothesis. These listening trials remain to be done.
+
 ## A listening experiment
 
 A concrete next experiment is to sustain C–G and let D♭–A♭, D–A, E♭–B♭, E–B pass above it. The upper pair moves rigidly by semitone. The last step crosses the formal boundary. Can a listener hear that crossing, and what effect does splitting the pairs between instruments have? Compare a second rendering with the same sounding pitches redistributed between players. These are proposed listening experiments. Neither the formal proof nor the anecdote establishes psychological primacy.
