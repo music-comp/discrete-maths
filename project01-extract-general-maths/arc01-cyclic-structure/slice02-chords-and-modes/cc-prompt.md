@@ -1,0 +1,42 @@
+# CC implementation draft · Project 01 / Arc 01 / Slice 02
+
+**Unissued.** Provider identity is pending independent Slice 01 acceptance. Do not execute until CDC records issue and the exact accepted provider in the sibling plan. Initial path `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, no predecessor.
+
+**Outcome.** Adopt the accepted cyclic library through the real ordered chord parser and both canonical OTH step paths. Produce one locally committed adopter candidate, with old outputs and errors preserved and the three production formula bodies removed. This is implementation work after coherent intake, not a readiness-only assignment.
+
+## Authority and source
+
+Duncan authorised Arc 01 Autonomous Mode, including scoped local commits, under the approved project. CDC `/root/cdc` OpenAI Codex GPT-6.1 Sol High reviews CC `/root/cc` OpenAI Codex GPT-6 Luna High. No substitutions. The manager `/root` coordinates and independently reproduces arc composition. Current authority ends at Arc 01; all six provider arcs ultimately target `release/0.1.x`. No external actions, additional agents, pushes, merges, tags or publication.
+
+Work only in the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, clean base `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`. Provider is read-only `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` at the accepted full identity recorded on issue. No source-owner main/index/reset/cleanup actions. The protected main is at `40a54cb` with unrelated dyad edits. CDC alone writes/stages/commits planning. Return a temporary report for integration, without planning edits.
+
+## Required reading and intake
+
+Read before dependent edits, recovering truncation in contiguous bounded ranges. Record text extents separately from complete data-query results and conditional triggers. Put receipts and a source-cited contract readback in the temporary close handoff, then proceed under the issued authority when coherent.
+
+1. **Required-full:** this prompt, sibling `slice-plan.md` and `ledger.md`, parent `arc-plan.md`. They supply authority, engineering route, complete validation/oracles and current-versus-later boundaries.
+2. **Required-section:** project `../../project-plan.md` Scope and authority, Design and extraction rule, Coverage and provenance, Adoption/proof/delivery and Completion/review; project `../../ledger.md` introductory evidence rules. Slice 01 `../slice01-cyclic-gaps/cdc-verification.md` candidate identity/verdict and final findings. These govern package/provenance/review and accepted provider semantics.
+3. **Required-full:** pinned adopter `CLAUDE.md`, `Cargo.toml`, `crates/mt/Cargo.toml`, `docs/skills/library/SKILL.md`; installed collaboration-framework and rust-guidelines entrypoints. Read framework project-management wayfinder and applicable execution/return guidance. **Required-section:** Rust guides and pattern sections named in sibling Engineering route/Guideline application; repo `docs/skills/library/guides/03-core-and-parsing.md` Ordered recognition is not an unordered or registered input, `07-oth-modes-and-functional-views.md` Rotate the scale gaps, not the harmonic stack, `11-cli-and-midi-examples.md` identification/modes/verify specimens and collision policy, `12-maintenance-and-release.md` Native validation from the workspace root (including Check an external consumer separately from the source workspace) and Packages, publication and release identity sections. Inspect current headings before bounded section reads; load necessary definitions.
+4. **Required-section:** at adopter base read full `Chord::from_string`, `Pitch::as_u8`, PcChord constructor/accessor and Serde, ChordScale constructor/Serde, `pc_chord_step_sequence`, `orbit_step_sequence`, OthMode constructor/Serde and `rotate_steps`. Inspect their direct imports/module declarations. Historical H=`20c9f2ad846eb3126106c44b4f8b80bb6873fed3:src/chord/chord.rs:49–63`. Load the accepted provider's public cyclic function/error docs and implementation. Inspect existing affected tests in named files, using the literal/matrix/wire/negative-control tests as complete bounded sections. Read the native Make targets and full CI compiler/platform/feature matrix.
+5. **Required-data:** in both actual worktrees record branch, HEAD, status and worktree inventory. Recreate name-status diff against the pins and inspect every changed path. Inspect complete resolved metadata projection for provider package ID/name/version/manifest/source, direct mt dependency, feature states and full normal dependency tree; inspect complete lock delta. Run all 495 canonical sets and 24 permutations (no sampling). Trace full original/current chord symbols using history, blame and rename-aware log with bounded symbol/path queries; record exact witnesses and authors rather than last-touch alone.
+6. **Conditional:** newly binding instructions or an actual issued correction must be loaded in full. A constructor-invariant conflict or provider bug returns to CDC before dependent changes. Archived research is **reference-only**, never implementation authority.
+
+Readback must explain why equal notes yield 12, why only OTH sets are sorted, why the checked provider can be used by an infallible private adapter, which wire/error boundaries must survive, how the exact provider is resolved, and why a patched development build does not establish registry/package release readiness. Resolve missing/conflicting inputs with CDC. Do not silently invent a public error or fallback.
+
+## Recommended implementation spine
+
+Binding behavior and concrete files/tests are defined in sibling `slice-plan.md` Engineering route, Discriminating tests, Development route and verification; they govern this assignment. Preserve every ledger row.
+
+1. Add the version-only library dependency and deliberate development lock. Create the explicit scratch patch and Make Cargo wrapper, inspect actual resolution; no global overrides or tracked absolute paths.
+2. Delegate only the arithmetic inside `Chord::from_string` to `forward_gap(12,...)`. Keep parse/length/order/root/pattern sequencing. Use checked narrowing and a documented impossible-state assertion under validated Pitch invariants.
+3. Add one private PcChord cyclic-step adapter in `quintal/types.rs`; widen to u32, call `cyclic_gaps`, narrow losslessly with explicit proof. ChordScale validates first, then delegates; the mode helper calls the same adapter. No new public symbol/error, no old canonical difference formula left in production.
+4. Add the exact chord/error and independent finite tests; preserve strict wire tests and the collision control. Do not expose a private helper publicly merely for test access; an inline unit test can exercise the crate-private mode path.
+5. Add `docs/discrete-maths-development.md` with the exact pair and usable temporary patch/native Make recipe. Run every command and specimen in the plan, including actual clean unpatched packaging. Failures other than the explicit unresolved-registry release gate block affected acceptance. Prove source identity, full matrix, coverage, both D-bass forms and all 11880 canonicalisation cases.
+
+Local discretion covers private names, test factoring and English impossible-state diagnostics. Contract-preserving alternative factoring is permitted with source/evidence rationale. Parser behavior, public types/errors, failure order, package route, source scope and acceptance are binding; escalate a proposed change first.
+
+## Return, commit and stop
+
+Self-review and make a local source commit limited to the ten exact permitted paths in the slice plan; do not include temporary config/wrapper, caches, unrelated lock changes or planning. Return full source pair and planning issue identity, intake/readback, commands/exits (failed attempts included), metadata resolution, package limitation, all S01–S12 evidence, operation keys with provenance/use sites, artifact inventory and scope/arc bubble-up in a temporary `/private/tmp` report. CDC integrates it as attributed CC attestation, independently reproduces and accepts. No self-acceptance or later slice advancement.
+
+Missing accepted identity, worktree conflict, unmet required check, public-contract discrepancy or scope ambiguity returns to CDC and manager. Do not run a separate investigation or silently weaken the original contract. Corrections use preserved numbered sibling prompts and the five-refinement-pass limit.
