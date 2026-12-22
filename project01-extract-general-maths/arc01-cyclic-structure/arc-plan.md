@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status — all four slices accepted; provisional arc assembly ready for independent final review.** CDC `/root/cdc` (GPT-6.1 Sol High) independently accepted CC `/root/cc` (GPT-6 Luna High) source at final provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` and adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131`. See the [provisional close](closing-report.md); the manager's final A10 verdict remains pending. Both source worktrees are now read-only for this review. Preserve all issued prompts and the Arc 01-only endpoint; no Arc 02 work starts. Original source pins `9953e60`, `f56c915` and historical `20c9f2a` remain historical witnesses, not current inputs.
+**Status — independently closed 2026-12-22.** All four slices/fifty rows and A01–A10 are accepted at provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` and adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131`. CDC `/root/cdc` (GPT-6.1 Sol High) reviewed CC `/root/cc` (GPT-6 Luna High); the independent manager accepted assembly `66b23b4880e51a8da0895388348980ebb83b30c5` in the [final close](closing-report.md#independent-final-verdict). Both task source worktrees are clean/read-only. Acceptance is local source/staged integration, with actual registry/hosted gates still pending. The Arc 01-only endpoint is reached; no Arc 02 work starts. Original source pins remain historical witnesses in the project plan.
 
 ## Capability
 
@@ -46,7 +46,7 @@ Run the joint staged package and public client checks from the project plan on t
 
 ## Accepted handoff and follow-through
 
-- Slice 01: accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`; [independent review](slice01-cyclic-gaps/cdc-verification.md), [CC close](slice01-cyclic-gaps/closing-report.md), [retrospective](slice01-cyclic-gaps/cdc-retrospective.md). All 13 slice rows reproduced. Adopter remains clean `f56c915` pending Slice 02.
+- Slice 01: accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`; [independent review](slice01-cyclic-gaps/cdc-verification.md), [CC close](slice01-cyclic-gaps/closing-report.md), [retrospective](slice01-cyclic-gaps/cdc-retrospective.md). All 13 slice rows reproduced. At that handoff the adopter was clean at `f56c915`, before Slice 02.
 - Slice 02: accepted adopter `dbd48798122e05040bf69a40ab383f2eb416f09f`; [independent review](slice02-chords-and-modes/cdc-verification.md), [CC close](slice02-chords-and-modes/closing-report.md), [retrospective](slice02-chords-and-modes/cdc-retrospective.md). All twelve rows reproduced after one documentation refinement. Reuse the verified **subshell-scoped disposable CARGO_HOME** for all nested native checks; wrapper-only recipe failed. Unpatched native packaging remains blocked by unpublished provider.
 - Slice 03: accepted provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314`; [independent review](slice03-prefixes-and-rotation/cdc-verification.md), [CC close](slice03-prefixes-and-rotation/closing-report.md), [retrospective](slice03-prefixes-and-rotation/cdc-retrospective.md). Eleven rows reproduced. Slice 01 README watch item is complete, with all four fences externally executed. CI source delivered; hosted runs remain unobserved.
 - Final Slice 04 uses the dynamic prefix API for raw Scale recipes and the existing allocation-free cyclic inverse for validated four-gap OTH modes, with standard slice rotation. This resolves the source-grounded draft tradeoff without changing public musical behavior.
@@ -55,7 +55,7 @@ Run the joint staged package and public client checks from the project plan on t
 
 ## Independent composition probe
 
-The manager `/root` authored [artifacts/parity.rs](artifacts/parity.rs) and requested its verbatim retention for the unique independent complete public-output comparison. It covers all 20736 ordered four-PC inputs, including invalid repetitions; 1728 named triples and eight edge strings; 3240 scale requests; full public mode snapshots and the known collision. Passing slice assertions alone cannot reconstruct this transcript. Compile the unchanged fixture separately against default-feature predecessor and accepted-candidate rlibs using the check-harmony rustc dependency flags; write stdout only to temporary transcripts and compare them. No supporting transcript logs or additional script are retained. Actual manager observations and the final pair/recipe belong in the arc close, with A10 pending the manager's final review.
+The manager `/root` authored [artifacts/parity.rs](artifacts/parity.rs) and requested its verbatim retention for the unique independent complete public-output comparison. It covers all 20736 ordered four-PC inputs, including invalid repetitions; 1728 named triples and eight edge strings; 3240 scale requests; full public mode snapshots and the known collision. Passing slice assertions alone cannot reconstruct this transcript. Compile the unchanged fixture separately against default-feature predecessor and accepted-candidate rlibs using the check-harmony rustc dependency flags; write stdout only to temporary transcripts and compare them. No supporting transcript logs or additional script are retained. Actual manager observations, exact pair/recipe and the accepted A10 verdict are in the arc close.
 
 ## Composition and review
 
@@ -65,6 +65,7 @@ At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs t
 
 ## Version History
 
+- **v1.7 · 2026-12-22.** Independent manager `/root` accepted assembly `66b23b4`, reconciled A01–A04/A09/A10 and independently reproduced A05–A08. Arc 01 closed; P01 bubbles up done, remaining project rows open. Endpoint reached; no later-arc/external action authorised.
 - **v1.6 · 2026-12-22.** Slice 04 independently accepted final pair with all fourteen rows. All four slices/fifty rows are accepted. Arc assembly/retrospective prepared for the manager, with A10 and arc ledger open until explicit final review. No roadmap or authority expansion.
 - **v1.5 · 2026-12-22.** During Slice 04 verification the manager requested retention of the unique independent public-output parity fixture. It is preserved verbatim at arc scale; this adds a reproducible witness, not implementation scope or a pre-emptive A10 verdict.
 - **v1.4 · 2026-12-22.** Slice 03 accepted exact provider with new raw prefixes, standard rotation policy, proven README examples and CI source. Four-slice scope unchanged. Slice 04 issued with the manager-selected fixed-cycle inverse for OTH starts; final staging/arc gate still open.
