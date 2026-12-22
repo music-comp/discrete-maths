@@ -1,8 +1,8 @@
 # Slice 03 · Exclusive prefixes and a standard rotation policy
 
-[Arc](../arc-plan.md) · [Ledger](ledger.md) · [Draft assignment](cc-prompt.md)
+[Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
-**Prepared, unissued.** Slice 02 must be independently accepted before this source assignment opens. Provider base is accepted Slice 01 `cf645966426b5dd5fd81d038263c5b50729db2e5`; the accepted adopter identity will be inserted on issue. This slice adds usable general arithmetic to the existing package and continuing CI source. Slice 04 owns adopter migration and final staged package pairing.
+**Issued 2026-12-22 after independent Slice 02 acceptance.** Provider base is accepted Slice 01 `cf645966426b5dd5fd81d038263c5b50729db2e5`; the accepted read-only adopter identity is `dbd48798122e05040bf69a40ab383f2eb416f09f`. This slice adds usable general arithmetic to the existing package and continuing CI source. Slice 04 owns adopter migration and final staged package pairing.
 
 ## Scope and authority
 
@@ -57,6 +57,10 @@ The continuing CI source is accepted through source review plus equivalent local
 
 ## Assignment history and readiness
 
-CDC inspected the scale recipe constructors/private state and original/current exclusive accumulation, existing standard scale rotations and manual OTH rotation, together with accepted provider exports. The public width, empty/zero/terminal-overflow behavior and error index above are resolved within the approved general-prefix scope; literal and independent finite checks distinguish them. **Readiness remains provisional only for the accepted Slice 02 identity and final source drift check.** No unresolved public choice is delegated to CC.
+CDC inspected the scale recipe constructors/private state and original/current exclusive accumulation, existing standard scale rotations and manual OTH rotation, together with accepted provider exports. The public width, empty/zero/terminal-overflow behavior and error index above are resolved within the approved general-prefix scope; literal and independent finite checks distinguish them. **Author readiness complete.** Slice 02 is independently accepted at `dbd48798122e05040bf69a40ab383f2eb416f09f`; provider remains clean `cf645966426b5dd5fd81d038263c5b50729db2e5`. CDC rechecked exported API, source/lock preservation and coherent final pair. No unresolved public choice is delegated to CC.
 
-**Current assignment — none issued.** `arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md`, prepared 2026-12-21, no predecessor. No refinement pass executed.
+**Current assignment — active.** `arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md`, issued 2026-12-22, no predecessor. No refinement pass executed.
+
+| Issued | Prompt | Predecessor | Reason | Disposition |
+|---|---|---|---|---|
+| 2026-12-22 | `arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md` | none | General raw prefixes and standard rotation policy after first adoption | active |

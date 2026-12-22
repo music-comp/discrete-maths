@@ -2,7 +2,7 @@
 
 [Project](../../project-plan.md) · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
-**Status — Issued 2026-12-21.** Slice 01 provider independently accepted; implementation is authorised under the current assignment below. This slice delivers a reviewable, locally reproducible adopter candidate; no merge or registry integration is promised. The accepted pair and unpatched release gate remain separate.
+**Status — Accepted 2026-12-22 after refinement 01.** Slice 02 source adoption is independently accepted; no CC implementation remains in the current refinement. This slice delivers a reviewable, locally reproducible adopter candidate; no merge or registry integration is promised. The accepted pair and unpatched release gate remain separate.
 
 ## Goal, inputs and ownership
 
@@ -47,10 +47,9 @@ Record before/after metadata and lock diff; no global override or unrelated depe
 
 **Author readiness — complete.** CDC inspected pinned CLAUDE, manifests, Makefile/CI, constructor and wire invariants, original/current chord formulas, both OTH formulas, mode construction and existing literal/matrix tests. The recipe and oracles resolve observable behavior and the Cargo route. CDC independently accepted Slice 01, inspected all cyclic exports/error behavior, verified clean package extraction and external import at the exact provider above. Source, error invariants, metadata/Make route and oracles are coherent with the active approved plan; no held public-design choice remains.
 
-**Current assignment — refinement 01 active.** `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md`, issued 2026-12-21, predecessor `cc-prompt.md`, accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. One refinement pass issued for disposable Cargo-home documentation and verification.
+**Current assignment — refinement 01 accepted.** `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md`, issued 2026-12-21, predecessor `cc-prompt.md`, accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. One refinement pass issued for disposable Cargo-home documentation and verification.
 
 | Issued | Prompt | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
 | 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md` | none | First real adopter migration after independent provider acceptance | returned; implementation preserved |
-
-| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md` | `cc-prompt.md` | Correct nested Cargo inheritance and parent-shell restoration; verify docs/native gates | active |
+| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md` | `cc-prompt.md` | Correct nested Cargo inheritance and parent-shell restoration; verify docs/native gates | accepted at `dbd4879` |

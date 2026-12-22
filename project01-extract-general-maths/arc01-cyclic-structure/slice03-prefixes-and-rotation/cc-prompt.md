@@ -1,12 +1,12 @@
-# CC implementation draft · Project 01 / Arc 01 / Slice 03
+# CC implementation assignment · Project 01 / Arc 01 / Slice 03
 
-**Unissued.** Do not execute before CDC records issue and accepted Slice 02 identity in the sibling plan. Initial path `arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md`, no predecessor. This is a provider implementation assignment when issued.
+**Issued 2026-12-22.** Accepted read-only adopter `dbd48798122e05040bf69a40ab383f2eb416f09f`; this is the active assignment in the sibling plan. Initial path `arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md`, no predecessor. This is a provider implementation assignment when issued.
 
 ## Outcome and authority
 
 Add a usable checked dynamic exclusive-prefix operation, explicit standard-slice rotation delegation, pasteable README examples, provenance and continuing CI source. Preserve all existing cyclic behavior. Duncan's Arc 01-only Autonomous Mode selects CDC `/root/cdc` GPT-6.1 Sol High and CC `/root/cc` GPT-6 Luna High, with no substitutions. Manager `/root` coordinates and reproduces final composition. Provider branch remains `release/0.1.x` for all six arcs; only Arc 01 execution is currently authorised. No additional agents or external actions.
 
-Use only `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, clean base `cf645966426b5dd5fd81d038263c5b50729db2e5`. The accepted adopter is read-only at the full identity inserted on issue. CC owns only the six source/index paths listed in the plan and may commit those exact paths locally. CDC exclusively owns planning and integrates temporary CC reports. Protected main/dyad changes remain untouched. No push, merge, tag, publication or workflow dispatch.
+Use only `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, clean base `cf645966426b5dd5fd81d038263c5b50729db2e5`. The accepted adopter is read-only at `dbd48798122e05040bf69a40ab383f2eb416f09f`. CC owns only the six source/index paths listed in the plan and may commit those exact paths locally. CDC exclusively owns planning and integrates temporary CC reports. Protected main/dyad changes remain untouched. No push, merge, tag, publication or workflow dispatch.
 
 ## Required reading and intake
 

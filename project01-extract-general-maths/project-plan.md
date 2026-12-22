@@ -111,6 +111,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.3 · 2026-12-22.** Arc 01 Slice 02 accepted adopter `dbd4879` with provider `cf645966`; mathematical scope unchanged. Nested Cargo requires a disposable-home subshell rather than wrapper-only CLI config. Normal unpatched package gate reports missing provider; final staging and release gates remain distinct.
 - **v1.2 · 2026-12-21.** Arc 01 Slice 01 accepted provider `cf645966` with no scope change. Slice 02 adopts this exact local package; registry/remote/integration gates remain distinct.
 - **v1.1 · 2026-12-21.** Operator approved the plan and Arc 01 Autonomous Mode, exact role/model choices and local commits. Recorded stable ownership, protected adopter main and all-six-arcs `release/0.1.x` destination. No external action or later-arc execution authorised.
 - **v1.0 · 2026-12-21.** Initial six-arc proposal drawn from the archived research and the inherited and current sources. Arc 01 and its first slice are prepared for review. The package name, initial version, Rust edition and minimum compiler version are approved. Implementation and delivery acceptance remain open.

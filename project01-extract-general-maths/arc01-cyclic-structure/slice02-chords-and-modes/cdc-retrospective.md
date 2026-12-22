@@ -1,0 +1,11 @@
+# CDC retrospective · Slice 02
+
+CDC `/root/cdc`, 2026-12-22; initial 717b519, doc follow-ups 21b2225/dbd4879, accepted pair cf645966 + dbd4879. Inspected the complete actual diff, CC report, failed and successful native checks, independent compiler/feature matrix, CLI comparisons and the final executable documentation. Source-adoption capability delivered; registry release remains explicitly unavailable.
+
+The mathematical extraction required no repair. The private PcChord adapter made the validation/width proof visible once and kept both clients aligned; finite sets/permutations plus public wire tests checked that claim. Slice 01's warning to prove actual adoption was followed: the three original production formulas were removed and real musical/CLI consumers agreed with a separately rebuilt predecessor.
+
+The avoidable difficulty came from CDC's original development recipe. A Cargo wrapper injecting `--config` reached direct commands but Clippy and llvm-cov spawned Cargo using the real toolchain path, losing the patch. Both CC and CDC reproduced the failure. The first self-corrected doc exported its home into the parent shell; the manager correctly identified how that could contaminate an 'unpatched' gate. Refinement 01 provided one scoped subshell and removed the redundant wrapper. Full native checks and exact documentation execution now pass, including parent-state restoration. This was an author preparation gap, not evidence of an implementer model limitation.
+
+Carry forward the verified disposable CARGO_HOME route and test actual nested tools, rather than assuming top-level flags propagate. Keep offline, sandbox-DNS, normal-index missing-provider and successful staged outcomes separately named. The manager's successful stage needs normal index access; forcing offline had a distinct temporary-registry hash failure. Slice 04 will retain that distinction and prove actual extracted paths to avoid the already published mt 0.7.2 shadowing the candidate.
+
+No comparative speed/model or universal framework-effectiveness claim follows from this run. The scoped recommendation is adopted for the remaining Arc 01 slices. At the next close, check that final docs still confine the patch and that every nested native gate runs against the named pair. Scope, evidence floor and Arc 01 endpoint remain unchanged.

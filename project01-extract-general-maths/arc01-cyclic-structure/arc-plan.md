@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is independently accepted at `cf645966`; Slice 02 is issued against that provider. Later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
+**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is independently accepted at `cf645966`; Slice 02 is independently accepted at `dbd4879` against that provider; Slice 03 is now issued. Later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
 
 ## Capability
 
@@ -47,6 +47,7 @@ Run the joint staged package and public client checks from the project plan on t
 ## Accepted handoff and follow-through
 
 - Slice 01: accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`; [independent review](slice01-cyclic-gaps/cdc-verification.md), [CC close](slice01-cyclic-gaps/closing-report.md), [retrospective](slice01-cyclic-gaps/cdc-retrospective.md). All 13 slice rows reproduced. Adopter remains clean `f56c915` pending Slice 02.
+- Slice 02: accepted adopter `dbd48798122e05040bf69a40ab383f2eb416f09f`; [independent review](slice02-chords-and-modes/cdc-verification.md), [CC close](slice02-chords-and-modes/closing-report.md), [retrospective](slice02-chords-and-modes/cdc-retrospective.md). All twelve rows reproduced after one documentation refinement. Reuse the verified **subshell-scoped disposable CARGO_HOME** for all nested native checks; wrapper-only recipe failed. Unpatched native packaging remains blocked by unpublished provider.
 - Slice 03 examples update must make README Rust snippets directly pasteable; rustdoc-hidden `# Ok` lines are for rustdoc only. Manager requested this nonblocking follow-through during Slice 01 review.
 - Slice 02 draft was prepared before acceptance solely to reduce handoff delay; it becomes executable only with the accepted provider pin recorded on issue.
 
@@ -58,6 +59,7 @@ At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs t
 
 ## Version History
 
+- **v1.3 · 2026-12-22.** Slice 02 accepted at exact source pair with two operations adopted at three sites. Corrected the local patch mechanism after real nested-tool failure, preserving failed attempts and registry-only gate. Four-slice capability/sequence unchanged; Slice 03 issued.
 - **v1.2 · 2026-12-21.** Slice 01 independently accepted with the exact provider handoff. No capability, sequence or scope amendment needed; Slice 02 now opens against accepted exports. Recorded Slice 03 README presentation follow-through.
 - **v1.1 · 2026-12-21.** Activated all four slices under Arc 01-only authority. Provider destination is `release/0.1.x`; adopter is the isolated `project01/discrete-maths-arc01` worktree. Fresh arc composition and mandatory retrospectives remain required.
 - **v1.0 · 2026-12-21.** Initial four-slice proposal. Separate provider and consumer changes keep each diff within one repository. The arc owns the evidence that they work together.
