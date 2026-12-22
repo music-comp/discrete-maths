@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status — independently closed 2026-12-22.** All four slices/fifty rows and A01–A10 are accepted at provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` and adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131`. CDC `/root/cdc` (GPT-6.1 Sol High) reviewed CC `/root/cc` (GPT-6 Luna High); the independent manager accepted assembly `66b23b4880e51a8da0895388348980ebb83b30c5` in the [final close](closing-report.md#independent-final-verdict). Both task source worktrees are clean/read-only. Acceptance is local source/staged integration, with actual registry/hosted gates still pending. The Arc 01-only endpoint is reached; no Arc 02 work starts. Original source pins remain historical witnesses in the project plan.
+**Status — independently closed 2026-12-22.** All four slices/fifty rows and A01–A10 are accepted at provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` and adopter `f2e07bba0cd460184f3bd1da4ebb594b2edda131`. CDC `/root/cdc` (GPT-6.1 Sol High) reviewed CC `/root/cc` (GPT-6 Luna High); the independent manager accepted assembly `66b23b4880e51a8da0895388348980ebb83b30c5` in the [final close](closing-report.md#independent-final-verdict). Both task source worktrees are clean/read-only. The [hosted provider check](closing-report.md#hosted-ci-and-formal-closeout) passed after independent acceptance. Registry integration and hosted adopter checks remain separate. Original source pins remain historical witnesses in the project plan.
 
 ## Capability
 
@@ -64,6 +64,8 @@ Each change carries its own tests, public documentation, notice handling and app
 At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs the same client and musical cases against the combined pair and accounts for omitted work. A fresh independent context or Duncan verifies the composition with attribution in `closing-report.md`. The handoff contains accepted revisions, an explicit integration recipe, proof of both inherited adoptions, coverage dispositions and open findings for the project ledger.
 
 ## Version History
+
+- **v1.8 · 2026-12-22.** Recorded both successful hosted provider jobs at the accepted commit and confirmed formal closeout.
 
 - **v1.7 · 2026-12-22.** Independent manager `/root` accepted assembly `66b23b4`, reconciled A01–A04/A09/A10 and independently reproduced A05–A08. Arc 01 closed; P01 bubbles up done, remaining project rows open. Endpoint reached; no later-arc/external action authorised.
 - **v1.6 · 2026-12-22.** Slice 04 independently accepted final pair with all fourteen rows. All four slices/fifty rows are accepted. Arc assembly/retrospective prepared for the manager, with A10 and arc ledger open until explicit final review. No roadmap or authority expansion.

@@ -1,6 +1,6 @@
 # Arc 01 · Cyclic structure — accepted close
 
-**Accepted and closed 2026-12-22.** CDC `/root/cdc` assembled the close; independent manager `/root` accepted the corrected assembly `66b23b4880e51a8da0895388348980ebb83b30c5` and the exact source pair below after reviewing all four closes/reviews, fifty slice rows, implementations/provenance, residual owners and retrospectives. A01–A10 are done. Acceptance covers **local source and staged integration only**; project acceptance and release/hosted gates remain separate. Authorised execution stops at Arc 01.
+**Accepted and closed 2026-12-22.** CDC `/root/cdc` assembled the close; independent manager `/root` accepted the corrected assembly `66b23b4880e51a8da0895388348980ebb83b30c5` and the exact source pair below after reviewing all four closes/reviews, fifty slice rows, implementations/provenance, residual owners and retrospectives. A01–A10 are done. The original verdict covers local source and staged integration. The [hosted follow-up](#hosted-ci-and-formal-closeout) completes the requested GitHub check. Authorised execution stops at Arc 01.
 
 ## Capability and exact pair
 
@@ -128,3 +128,11 @@ The [arc change history](arc-plan.md#version-history) records authority/models/o
 The arc's promised capability is delivered by all four accepted children and the demonstrated pair; no missing Arc 01 work was reassigned to claim completion. P01 is done with the closed arc and attributed verdict; P02–P16 remain open. This is not whole-project maximum extraction or acceptance. The [arc retrospective](cdc-retrospective.md) follows through all four child analyses and is separate from acceptance.
 
 Artifact inventory: one slice-local CC stage helper and one arc-local manager parity specimen, each with its actual need/authorship; no supporting transcript archive or extra scripts retained. Original research is unchanged. The Arc 01 endpoint has been reached; execution stops: no Arc 02 start without fresh authority, all six provider arcs still on release/0.1.x, and project/release gates retained.
+
+## Hosted CI and formal closeout
+
+On 22 December 2026 Duncan authorised the two discrete-maths pushes and the hosted check. Sophie pushed the existing planning close `39d7ddafcee1948bae86d9ed2001f95835a7980d` and the accepted provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314` together, then verified both remote refs. The release branch triggered [GitHub Actions run 50997210438](https://github.com/music-comp/discrete-maths/actions/runs/50997210438). Planning has no workflow.
+
+Sophie checked the push event, branch, full SHA, conclusion and individual steps. Both [stable](https://github.com/music-comp/discrete-maths/actions/runs/50997210438/job/157441457471) and [Rust 1.91.0](https://github.com/music-comp/discrete-maths/actions/runs/50997210438/job/157441457976) succeeded on Ubuntu. Formatting, warnings-denied Clippy, tests, release integration tests, warnings-denied docs, package listing and verified packaging all passed. The run completed at 07:09:33 UTC.
+
+**Arc 01 is formally closed.** This dated result supplements the earlier independent verdict. It supersedes the provider CI status at that review. It does not establish hosted mt-rs results or resolve the registry gate. The adopter remains local at `f2e07bba0cd460184f3bd1da4ebb594b2edda131`. No merge, tag or publication occurred.

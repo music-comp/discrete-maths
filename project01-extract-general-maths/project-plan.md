@@ -16,6 +16,12 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 ## Scope and authority
 
+**Current direction, 22 December 2026.** [Arc 01 is closed](arc01-cyclic-structure/closing-report.md#hosted-ci-and-formal-closeout). Duncan authorised pushing the discrete-maths planning and release branches and verifying provider CI. Both jobs passed. Sophie now owns the planning worktree and index. For each of Arcs 02–06 she personally designs the arc, writes its composition ledger and first slice assignment, verifies readiness and initiates the handoff. CDC reviews the implementation. An arc kickoff does not by itself authorise autonomous execution of every slice.
+
+Migrate mt-rs incrementally on isolated candidate branches. Pin each accepted provider before changing its consumers, test the real callers and carry the verified pair forward. Compare against evolving main before any integration. Keep local development, default-branch integration and releases as separate decisions. All six provider arcs use `release/0.1.x`. No mt-rs push, merge, tag or publication is authorised by this closeout.
+
+### Original Arc 01 authority and execution record
+
 Duncan McGreggor is the Operator. On 21 December 2026 he approved this six-arc plan, including `music-comp-discrete-maths` 0.1.0, edition 2024 and Rust 1.91.0, and explicitly authorised **Autonomous Mode through the end of Arc 01 only**. Arc 02 and later execution require fresh authority. His requirement is that **all six arcs accumulate on discrete-maths `release/0.1.x`**; that delivery destination does not extend the current Arc 01 endpoint. Expedited Mode applies within that endpoint, with all ledger, independent review, composition and retrospective gates retained.
 
 The selected Two-Contributor arrangement assigns CDC to context `/root/cdc`, OpenAI Codex **GPT-6.1 Sol, High**, and CC to `/root/cc`, OpenAI Codex **GPT-6 Luna, High**. These are Duncan's explicit choices relayed by managing context `/root`; no substitutions are authorised. The manager owns dispatch and fresh arc-composition reproduction. Model names here record selected assignments, not independent backend inspection. CDC owns architecture within the approved plan, assignment design, slice review and acceptance, progression, retrospectives and the sole canonical planning index. CC owns source implementation and scoped local source commits. CC returns reports by message or temporary handoff; CDC integrates them with attribution. No CRC or additional agents are selected.
@@ -112,6 +118,8 @@ The [ledger](ledger.md) governs completion. All six capabilities must compose in
 CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
 
 ## Version History
+
+- **v1.8 · 2026-12-22.** Provider CI passed after the authorised pushes. Duncan assigned Sophie the planning and kickoff of every remaining arc and confirmed incremental adoption.
 
 - **v1.7 · 2026-12-22.** Arc 01 independently accepted at `03df7dc` + `f2e07bb`, reviewed assembly `66b23b4`; A01–A10 and P01 done. P02–P16 remain open, source/staged acceptance is not publication, and execution stops at the authorised endpoint. No next arc opened.
 - **v1.6 · 2026-12-22.** Arc 01 Slice 04 accepted final pair `03df7dc` + `f2e07bb`; all four child slices complete with native/music/staged/extracted proof. Provisional arc close is awaiting the manager's final verdict, so P01 and whole-project gates remain open. No scope expansion or later-arc start.
