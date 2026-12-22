@@ -34,9 +34,11 @@ Each implementation needs a scoped ledger, attestation, independent verification
 
 ## Current position
 
-[Slice 01 accepted](slice01-signed-translation/closing-report.md) at `3c874e91f38fc4f2aff3432ed657dc3ce27821ce`. The new authorisation continues with [Slice02](slice02-written-register/slice-plan.md) and the independently accepted Project08 baseline.
+Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). See the [composition report](closing-report.md), [CDC verification](cdc-verification.md) and [retrospective](cdc-retrospective.md). The Autonomous Mode assignment ends here. No Arc03 dispatch or remote action.
 
 ## Version History
+
+- **v1.3 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.
 
 - **v1.2 · 2026-12-22.** Duncan extended autonomous execution to both full arcs. Use the Project08 release candidate for all new work.
 

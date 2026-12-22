@@ -12,9 +12,11 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 **Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
 
-[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Arc 02](arc02-coordinates-and-intervals/arc-plan.md) · [Latest accepted slice](arc02-coordinates-and-intervals/slice01-signed-translation/closing-report.md) · [Research](../artifacts/README.md)
+[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Research](../artifacts/README.md)
 
 ## Scope and authority
+
+Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). [Arc02 close](arc02-coordinates-and-intervals/closing-report.md) · [Independent review](arc02-coordinates-and-intervals/cdc-verification.md). Keep Arcs 03–06 and the final project review open.
 
 **Current direction, 22 December 2026.** [Arc 01 is closed](arc01-cyclic-structure/closing-report.md#hosted-ci-and-formal-closeout). Duncan authorised pushing the discrete-maths planning and release branches and verifying provider CI. Both jobs passed. Sophie now owns the planning worktree and index. For each of Arcs 02–06 she personally designs the arc, writes its composition ledger and first slice assignment, verifies readiness and initiates the handoff. CDC reviews the implementation. An arc kickoff does not by itself authorise autonomous execution of every slice.
 
@@ -122,6 +124,8 @@ The [ledger](ledger.md) governs completion. All six capabilities must compose in
 CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
 
 ## Version History
+
+- **v1.12 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.
 
 - **v1.11 · 2026-12-22.** Both Arc02s authorised through local closure.
 
