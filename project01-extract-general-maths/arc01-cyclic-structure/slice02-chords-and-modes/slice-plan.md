@@ -35,7 +35,7 @@ Rust `guides/02-api-design.md` API-02 SHOULD supports borrowed validated objects
 
 ## Development route and verification
 
-Create a temporary patch file containing `[patch.crates-io]` and `music-comp-discrete-maths = { path = "ABSOLUTE_ACCEPTED_PROVIDER" }`. Invoke Cargo with `cargo --config "$patch" ...` (or `cargo +1.91.0 --config "$patch" ...`). For Make targets, put a temporary executable named `cargo` at the front of PATH that calls the actual rustup Cargo shim with the supplied config, handling a leading `+toolchain` before the global config. Record its contents and actual original cargo path. This makes native Make targets run without a persistent config or tracked machine path. Record the environment and confirm metadata identifies the provider manifest and dependency tree; the source manifest stays version-only. Use independent target roots for baseline, candidate, package and coverage.
+**Correction 2026-12-21 (refinement 01).** Real Clippy/llvm-cov subprocesses did not inherit the original author's command-line-only wrapper patch. Use a disposable `CARGO_HOME/config.toml` with the accepted-provider patch and existing download-cache links, exporting it only inside one complete subshell. The environment then reaches nested Cargo calls while the caller's environment is restored automatically. No wrapper/global config or machine-specific tracked path is needed. The issued refinement supplies exact doc/verification requirements. Original failed attempts remain evidence; no source algorithm or lock changed. Reproduce metadata/tree, native gates and explicit unpatched package failure separately.
 
 Run `cargo fmt --all -- --check`; `make lint`; `make docs`; `make coverage-check` (90% line floor), with patch for Cargo-bearing native checks. Run workspace all-features plus isolated library default, midi, serde, midi+serde tests on selected stable and exact 1.91.0, all `--locked`. Run the four CLI specimens above, diff with base. Inspect the actual candidate diff and `rg` the three previous computation sites. Record actual toolchain identities, command exits and output paths. Installed stable is the selected local toolchain; no claim that it is today's latest. Remote platform matrix is inspected but not executed under current authority.
 
@@ -47,8 +47,10 @@ Record before/after metadata and lock diff; no global override or unrelated depe
 
 **Author readiness — complete.** CDC inspected pinned CLAUDE, manifests, Makefile/CI, constructor and wire invariants, original/current chord formulas, both OTH formulas, mode construction and existing literal/matrix tests. The recipe and oracles resolve observable behavior and the Cargo route. CDC independently accepted Slice 01, inspected all cyclic exports/error behavior, verified clean package extraction and external import at the exact provider above. Source, error invariants, metadata/Make route and oracles are coherent with the active approved plan; no held public-design choice remains.
 
-**Current assignment — active.** `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, issued 2026-12-21, no predecessor, accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. No refinement pass executed.
+**Current assignment — refinement 01 active.** `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md`, issued 2026-12-21, predecessor `cc-prompt.md`, accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. One refinement pass issued for disposable Cargo-home documentation and verification.
 
 | Issued | Prompt | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md` | none | First real adopter migration after independent provider acceptance | active |
+| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md` | none | First real adopter migration after independent provider acceptance | returned; implementation preserved |
+
+| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt-iteration01.md` | `cc-prompt.md` | Correct nested Cargo inheritance and parent-shell restoration; verify docs/native gates | active |
