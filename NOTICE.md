@@ -47,3 +47,31 @@ The inherited interval inversion convention traces to Henry Sloan's
 [2020 change](https://github.com/music-comp/mt-rs/commit/a474afa0c43ff0fb9dc98222c25e971c136c6d21).
 Its musical octave exception remains the caller's policy. The mathematical
 operation returns zero for equal endpoints and has no octave exception.
+
+## Finite circles
+
+The general-purpose implementation is newly written from the mathematical
+behaviour of the pinned mt-rs witnesses. The normal and prime ordering and
+pair-class counting follow Duncan McGreggor's
+[`PitchClassSet`](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/set_class/mod.rs).
+The T/I action and distinct images follow his
+[quintal group operations](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/group.rs).
+Rooted distances generalise the search in
+[`Chord::identify`](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/chord/mod.rs).
+The rotation and translated-template witnesses are his
+[quintal modes](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/modes.rs).
+The [historical 0.7.3 source](https://github.com/music-comp/mt-rs/tree/2439924a2d72de38eea56ecb2ddf2ac9eab7b3ef)
+provides the unmodified comparison. No source code is copied. The mt-rs
+license carries the Ozan Kaşıkçı MIT notice above. The music-comp MIT notice
+for this crate is in LICENSE.
+
+## Fixed-size subsets and exchanges
+
+Duncan McGreggor's
+[`enumerate_all` and `is_adjacent`](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/base_space.rs)
+provide the ordered quartet and unique-exchange witnesses. The
+[`PcChord` constructor](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/types.rs)
+validates the sorted distinct representation. The generic iterator and
+allocation-free merge are newly written. The musical legality and
+semitone-adjacency rules remain with mt-rs. The same Ozan Kaşıkçı and
+music-comp MIT notices apply as recorded above.

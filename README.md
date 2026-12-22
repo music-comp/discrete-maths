@@ -111,3 +111,49 @@ assert_eq!((4 + carry, pc), (3, 11)); // C-flat 4
 ```
 
 The project is distributed under the MIT license. See LICENSE and NOTICE.md for attribution.
+
+## Finite sets on a circle
+
+A set reduces its coordinates, removes duplicates and retains its period.
+Translation moves every point by a signed shift. Reflection maps each point
+to the shift minus that point. Both preserve cardinality.
+
+```rust
+use music_comp_discrete_maths::finite::{CyclicSet, distinct_rotation_indices, rooted_steps};
+
+let rhythm = CyclicSet::new(16, [1, 4, 10, 14]).unwrap();
+assert_eq!(rhythm.translated(-2).points(), [2, 8, 12, 15]);
+assert_eq!(rhythm.reflected(0).points(), [2, 6, 12, 15]);
+
+let template = CyclicSet::new(12, [0, 3, 6, 9]).unwrap();
+let target = CyclicSet::new(12, [1, 7]).unwrap();
+assert_eq!(template.translated_containing(&target).collect::<Vec<_>>(), [1, 4, 7, 10]);
+assert_eq!(distinct_rotation_indices(&[2, 4, 2, 4]), [0, 1]);
+assert_eq!(rooted_steps(12, 10, &[2, 5, 10]).unwrap(), [0, 4, 3]);
+```
+
+`normal_order` returns actual coordinates in cyclic order, minimizing span,
+then all offsets, then the starting coordinate. `prime_form` compares
+zero-based patterns for the set and its reflection. Pair counts fold each
+unordered pair to its shorter distance, counting antipodes once.
+`orbit` returns sorted distinct T/I images. Its enumeration can grow with
+the period. The orbit of the empty set, individual actions and prime forms do not enumerate
+the period. Template search is lazy and retains equivalent roots. Sets with
+different periods cannot contain one another.
+
+## Enumerating and exchanging points
+
+Enumerate fixed-size subsets in lexicographic order without allocating.
+For canonical slices, an exchange identifies the one removed and one added
+point. The slice function requires a common domain and rejects unsorted or
+repeated elements. The set method additionally checks the period.
+
+```rust
+use music_comp_discrete_maths::finite::{combinations, CyclicSet, single_exchange};
+
+assert_eq!(combinations::<4>(12).count(), 495);
+let attacks = CyclicSet::new(16, [1, 4, 10]).unwrap();
+let moved = CyclicSet::new(16, [1, 5, 10]).unwrap();
+assert_eq!(attacks.single_exchange(&moved), Some((4, 5)));
+assert_eq!(single_exchange(&[1, 4, 10], &[1, 5, 10]), Some((4, 5)));
+```
