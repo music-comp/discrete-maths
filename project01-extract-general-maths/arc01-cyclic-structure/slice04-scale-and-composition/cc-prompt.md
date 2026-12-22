@@ -1,0 +1,40 @@
+# CC implementation draft · Project 01 / Arc 01 / Slice 04
+
+**Unissued.** Do not execute before CDC inserts accepted Slice 03/02 identities and records this as current. Initial path `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, no predecessor.
+
+## Outcome and authority
+
+Adopt general prefixes in inherited scales and OTH modes, delegate manual rotation, then prove exact final source/staged packages and outside clients. Deliver a locally committed adopter candidate and attributed evidence; fresh manager reproduction still gates arc closure. Duncan's Arc 01-only Autonomous Mode and exact roles/models remain: CDC `/root/cdc` GPT-6.1 Sol High owns planning and independent slice verification, CC `/root/cc` GPT-6 Luna High implements, manager `/root` owns fresh arc composition. No substitutions, additional agents or later-arc execution. All six provider arcs target `release/0.1.x`, but stop after Arc 01.
+
+Only the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, may be edited, at the accepted full base recorded on issue. Provider `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` is read-only at its accepted full identity. Protected main/dyad work remains untouched. Source commit paths are exactly `crates/mt/src/scale/mod.rs`, `crates/mt/src/quintal/modes.rs`, `crates/mt/tests/scale/test_scale.rs`, `crates/mt/tests/quintal/test_modes.rs`, `docs/discrete-maths-development.md`. CDC alone writes/stages/commits planning. Return reports and stage helper through `/private/tmp`. No push, merge, tag, publication, remote mutation or workflow dispatch. Normal read-only registry access for the actual packaging gate is permitted via sandbox escalation.
+
+## Required reading and coherent intake
+
+Read complete bounded text, recover truncation and distinguish data query coverage. Record extents/queries, triggers and a source-cited readback in the temporary close before dependent edits. Proceed under issued authority when coherent.
+
+1. **Required-full:** this prompt, sibling plan/ledger, parent arc plan and accepted Slice 03 CDC review. **Required-section:** project Scope/authority, Design/extraction, Coverage/provenance, Adoption/proof/delivery and Completion/review; project-ledger introductory evidence rules; accepted Slice 02 current CDC verdict and Cargo route correction. These govern invariants, exact pins, failed attempts and acceptance boundaries.
+2. **Required-full:** applicable repository instructions and installed collaboration-framework/rust-guidelines entrypoints. **Required-section:** Rust guideline sections cited in sibling plan; current adopter development instructions (complete runnable shell block), field manual Scale pattern and register are separate and Rotate the scale gaps, not the harmonic stack; current native Make lint/docs/coverage/package targets and full CI compiler/feature/platform matrix.
+3. **Required-section:** complete original/current Scale::absolute_intervals, Scale::new/private state/Serde, Interval::from_semitone, OthMode constructor/Serde and manual rotate_steps with all direct calls. Full accepted provider exclusive-prefix implementation/docs/error and cyclic exports. Read affected literal/finite/wire tests completely. Historical H=`20c9f2ad846eb3126106c44b4f8b80bb6873fed3:src/scale/scale.rs` constructor and absolute_intervals; current historical witness M=`f56c915b2afe715f7f21c0fb4fca24e4669d2d60`.
+4. **Required-data:** exact worktrees/branches/HEAD/status, complete source diff/normal dependency resolution, full 3240 request and 56 OTH request populations (derive denominators), residual prefix/rotation/step searches over all affected scale/quintal/quartal files and their caller/re-export maps. Trace original/current scale lineage/authors with log/blame/symbol queries. Inspect all staged archive members and exact required input bytes, generated checksums and full extracted metadata/tree, not package names alone.
+5. **Required-full execution specimens:** planning-root `artifacts/reproduce.sh` (predecessor-only guard), `artifacts/check-harmony.rs`, `artifacts/check-orbits.py`, `artifacts/four-returns/transport.rs`, `render.py`, and strict reader `check/src/main.rs` plus manifest/lock. Archived expected walk and MIDI are **required-data**, compared bytewise, never source-edited. These are fixed acceptance probes; do not modify them to pass. Manager's custom parity probe is not an assigned input or replacement for CC evidence.
+6. **Conditional:** newly binding instructions, issued corrections or source drift must be reconciled before affected edits. A provider defect returns to CDC. Other research archives are **reference-only**.
+
+Readback must explain historical ascending prefixes even on descending recipes, emitted output versus closing endpoint, private invariant/error boundaries, mode identity under repeated rotations, why native unpatched and staged packages are distinct, why stage packaging needs normal index access, and how metadata prevents published mt 0.7.2 shadowing.
+
+## Implementation and proof spine
+
+The sibling plan's Recommended implementation, Literal/finite behavior tests and Native/archived/package proof are binding detailed instructions.
+
+1. Replace Scale's running sum with accepted dynamic u32 exclusive prefixes and checked Interval construction; retain public return/error/recipe/spelling/register semantics.
+2. Use the same provider prefix operation for OthMode's four normalized starts, with documented fixed-array invariants and checked narrowing. Delegate manual rotation to standard slice rotate_left(n % 4). Keep validation, wire snapshots and deduplication policy.
+3. Add literal descending/major/MAX-rotation tests and full scale request prefix checks, preserve previous 495-set/11880-permutation and 14-orbit/52-mode/wire/negative-control checks. Update the exact-pair development doc while preserving the scoped Cargo-home route.
+4. Run full native compiler/features/lint/docs/coverage gates, archived probes against the actual candidate, normal-index unpatched package gate and the three-package stage described in the plan. Stage only provider member addition and mt's versioned local path, keeping source lock unchanged; do not fix source manifests to make stage packaging pass.
+5. Return a reusable `stage-packages.sh` helper with explicit source dirs/full revision arguments and owned scratch outputs, implementing the proven stage/archive/extracted client/CLI method. It must record failures and never publish/clean unknown outputs. Include metadata assertions for **both** extracted dependencies and checksums/byte comparisons. CDC integrates and independently runs it from the owning slice's artifacts; it does not replace source review.
+
+Source sketches remain recommended factoring within binding behavior. Escalate any required extra file, public API or acceptance change before acting. No redundant provider rotation wrapper, source-wide maths sweep or hidden default/fallback.
+
+## Return, commit and endpoint
+
+Self-review and commit only the five listed source paths locally. Return this assignment/issue identity, full final pair, intake/readback, S01–S14 attestation, native/archived/staged/extracted outputs with exact commands/exits/toolchains/checksums, operation/provenance/use-site dispositions and source/artifact inventory. Preserve DNS, offline-stage, missing-registry and later successful staging as distinct observations. Submit temporary report/helper to CDC; do not edit planning or claim acceptance.
+
+CDC independently reproduces every affected row, completes slice retrospective and assembles Arc 01 closure for the manager's fresh reproduction. No Arc 02 start follows automatically. Missing accepted input, source conflict, unmet gate, staging mismatch or unresolved scope returns to CDC/manager; no separate investigation or silent weakening. Corrections use preserved numbered siblings and existing five-pass limit.
