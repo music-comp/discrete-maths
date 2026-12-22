@@ -1,0 +1,12 @@
+[package]
+name = "music-comp-discrete-maths"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91.0"
+license = "MIT"
+description = "Discrete mathematical operations for music and other cyclic structures"
+repository = "https://github.com/music-comp/discrete-maths"
+readme = "README.md"
+include = ["Cargo.toml", "Cargo.lock", "src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md"]
+
+[dependencies]
