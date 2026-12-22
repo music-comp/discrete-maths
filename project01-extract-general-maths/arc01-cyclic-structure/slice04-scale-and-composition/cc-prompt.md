@@ -1,12 +1,12 @@
-# CC implementation draft · Project 01 / Arc 01 / Slice 04
+# CC implementation assignment · Project 01 / Arc 01 / Slice 04
 
-**Unissued.** Do not execute before CDC inserts accepted Slice 03/02 identities and records this as current. Initial path `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, no predecessor.
+**Issued 2026-12-22.** This is the active final Arc 01 implementation assignment. Accepted provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314`; accepted adopter base `dbd48798122e05040bf69a40ab383f2eb416f09f`. Initial path `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, no predecessor.
 
 ## Outcome and authority
 
 Adopt general prefixes in inherited scales and OTH modes, delegate manual rotation, then prove exact final source/staged packages and outside clients. Deliver a locally committed adopter candidate and attributed evidence; fresh manager reproduction still gates arc closure. Duncan's Arc 01-only Autonomous Mode and exact roles/models remain: CDC `/root/cdc` GPT-6.1 Sol High owns planning and independent slice verification, CC `/root/cc` GPT-6 Luna High implements, manager `/root` owns fresh arc composition. No substitutions, additional agents or later-arc execution. All six provider arcs target `release/0.1.x`, but stop after Arc 01.
 
-Only the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, may be edited, at the accepted full base recorded on issue. Provider `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` is read-only at its accepted full identity. Protected main/dyad work remains untouched. Source commit paths are exactly `crates/mt/src/scale/mod.rs`, `crates/mt/src/quintal/modes.rs`, `crates/mt/tests/scale/test_scale.rs`, `crates/mt/tests/quintal/test_modes.rs`, `docs/discrete-maths-development.md`. CDC alone writes/stages/commits planning. Return reports and stage helper through `/private/tmp`. No push, merge, tag, publication, remote mutation or workflow dispatch. Normal read-only registry access for the actual packaging gate is permitted via sandbox escalation.
+Only the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, may be edited, at `dbd48798122e05040bf69a40ab383f2eb416f09f`. Provider `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` is read-only at `03df7dc76fb8ae556ae3cf762ad037a73bc01314`. Protected main/dyad work remains untouched. Source commit paths are exactly `crates/mt/src/scale/mod.rs`, `crates/mt/src/quintal/modes.rs`, `crates/mt/tests/scale/test_scale.rs`, `crates/mt/tests/quintal/test_modes.rs`, `docs/discrete-maths-development.md`. CDC alone writes/stages/commits planning. Return reports and stage helper through `/private/tmp`. No push, merge, tag, publication, remote mutation or workflow dispatch. Normal read-only registry access for the actual packaging gate is permitted via sandbox escalation.
 
 ## Required reading and coherent intake
 

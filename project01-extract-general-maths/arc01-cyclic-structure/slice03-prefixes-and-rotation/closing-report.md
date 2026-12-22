@@ -1,0 +1,46 @@
+# CC proposed close — Slice 03
+Assignment issued at planning d03c097e5223ed0d075f2e7f9bc5c070fcf9dc3c, arc01-cyclic-structure/slice03-prefixes-and-rotation/cc-prompt.md. Provider base cf645966426b5dd5fd81d038263c5b50729db2e5; proposed 03df7dc76fb8ae556ae3cf762ad037a73bc01314 on release/0.1.x. Read-only adopter dbd48798122e05040bf69a40ab383f2eb416f09f on project01/discrete-maths-arc01. CDC owns independent acceptance and planning integration. No remote actions or adopter changes.
+ 
+## Intake and evidence
+See intake.md for bounded reading, queries, triggers and contract readback. identity.log records worktrees, branches, HEADs, clean statuses, full diff scope and unchanged cyclic/manifest/lock/LICENSE. gates.log records all native commands, exits and full output. Toolchains rustc 1.95.0 and 1.91.0. archive.log contains all 12 members, byte comparisons and VCS identity. SHA256 5c90f335ac0ff8a2e3c6e331afa0dd645864f20628516917fe3256cf61898523. client.log and client-metadata.json identify the extracted manifest and normal dependency tree. readme.log proves all four complete Rust fences compile and run as external programs. lock.log proves regenerated scratch lock is byte-identical. provenance.log and provenance-operations.log retain rename-aware history, symbol searches and blame. All gate commands and external clients exited 0. No source changes after commit. The initial read-only attempt to read nonexistent plan.md exited 1; the correct slice-plan.md was subsequently read. No required gate failed.
+
+## Row attestations
+| Row | CC evidence |
+|---|---|
+| S01 | identity.log: exact base and proposed pair, clean worktrees, six permitted paths only, diff check succeeds; no protected checkout changes. |
+| S02 | src/sequence.rs exports slice-to-Vec Result and non-exhaustive typed Overflow index, implements Display and Error. External client imports both modules, tests external match and diagnostics. |
+| S03 | tests/sequence.rs literal cases cover empty, singleton MAX, zeros, major and irregular, MAX/0/1 and MAX/1, repeated calls and preserved input. |
+| S04 | Checked addition only for a following output. Literal errors at indices 2 and 4, debug and release integration tests passed. |
+| S05 | Independent u64 sums over each preceding slice for 5461 words of length 0–6 over 0–3, with length assertions. |
+| S06 | Client/test uses std rotate_left, guard empty before modulo, BTreeSet gives 2 distinct for [2,4,2,4], 1 for [3,3,3,3] and 0 for empty. No provider wrapper. |
+| S07 | Four README fences run externally, no hidden lines. Four rustdoc tests pass. Error and terminal-step semantics documented. |
+| S08 | Clean verified package, extracted byte matches and hash above, both modules imported by independent client, original rhythm/chord/error and new prefix/rotation cases pass. Normal tree contains no dependencies. |
+| S09 | fmt, warnings-denied Clippy, all-feature tests including doctests, release cyclic and sequence integration tests, MSRV all-feature tests, warnings-denied docs and explicit doctests all pass. Scratch lock regeneration identical. |
+| S10 | ci.yml has push main/release/0.1.x and pull_request triggers, contents read permission, Ubuntu stable and 1.91.0 matrix, fmt/clippy/test/release/doc/package list and verified package commands. Locally equivalent commands pass. Hosted run remains unobserved and no dispatch authorised. |
+| S11 | NOTICE retains both MIT notices and prior gap credit, adds scale and rotation witnesses. Original running sum body attributed by blame to Tim van Cann 8e35eb6a029009118b9aa44ec9df750a88b8813e, historical 20c9f2a and current f56c915. Current scale maintained by Duncan McGreggor; rotate_steps body Duncan McGreggor 7b1e8ca2. Transfer is newly written checked general code, standard rotation delegation. CDC to independently verify and integrate. |
+
+## Provenance operation row
+Read-only git log --follow for current scale path; git log -S 'pub fn absolute_intervals' over old/current paths; git blame -C -C at both pinned historical and current paths and at quintal/modes.rs rotation. All exit 0. Full command/output in provenance-operations.log, broader original rename history in provenance.log. Scale semantics are n exclusive starts, dynamic recipe lengths, ascending accumulation of the selected recipe. Historical and current witness bodies preserve sum-before-add. The separate musical constructor validates a full period. OTH rotation is delegated to std by the future adopter, with musical deduplication remaining there. No source copied verbatim.
+
+## Inventory and handoff
+Source diff: A .github/workflows/ci.yml, M NOTICE.md, M README.md, M src/lib.rs, A src/sequence.rs, A tests/sequence.rs. No generated artifacts in source. Scratch package, targets, client and logs stay here. Slice04 may use proposed provider only after CDC acceptance; it owns adopter migration and final staged pairing. Retrospective for CDC: direct README execution and isolated package-client checks guard against documentation-only examples and source-ancestry false positives. No binding behavior changes proposed. This is CC attestation only.
+
+## CC intake integrated by CDC
+
+# Slice 03 intake — CC /root/cc
+Issued planning d03c097e5223ed0d075f2e7f9bc5c070fcf9dc3c, slice03-prefixes-and-rotation/cc-prompt.md. Provider cf645966426b5dd5fd81d038263c5b50729db2e5 on release/0.1.x; accepted read-only adopter dbd48798122e05040bf69a40ab383f2eb416f09f. Only six assigned paths. No remote actions or planning writes.
+Readback: The slice returns n exclusive starts for n steps, empty gives empty and zero repeats starts. The final step has no corresponding later output, so [MAX,1] succeeds and [MAX,1,0] fails at output index 2. Raw prefixes need not close a period; the cyclic inverse separately validates a full lap. Slice rotation uses the standard rotate_left with an empty guard before modulo, and repeated rotations may deduplicate (two distinct for [2,4,2,4], one for [3,3,3,3]). CI source establishes continuing checks, not a hosted pass. Scale::absolute_intervals at f56c915 and historical 20c9f2a is the behavioral witness; provenance follows rename, symbol and blame rather than license attribution.
+Intake coverage: full issued prompt, slice plan/ledger and arc plan; project scoped sections and ledger evidence rules; accepted prior CDC verdicts; full installed collaboration-framework and rust-guidelines entrypoints, required guideline sections API-02/EH-01/04/13/PS-11/12/DC-05 and work-verification evidence rules; full provider manifest/README/NOTICE and applicable instructions, lib/cyclic and tests. Full historical/current scale constructor, private state, Serde, absolute_intervals, OTH rotation/constructor/call sites and literal tests. Queries include full branch/head/status/worktree inventory, git log --follow, git log -S and git blame -C -C for scale lineage, plus full provider diff, tree/metadata, 5461 words, all README Rust fences and all archive members at gates. Conditional triggers are source drift, invariant/API conflict or new binding instructions, which return to CDC. No conditional trigger found.
+
+## CDC integration and bubble-up
+
+Integrated by CDC `/root/cdc` on 2026-12-22; original CC return/intake above preserved. Temporary log names in the CC sections refer to `/private/tmp/discrete-maths-cc-s03-2jgKSvBU`. [CDC independent acceptance](cdc-verification.md) and [retrospective](cdc-retrospective.md) are separate records.
+
+All eleven rows were independently reproduced at provider `03df7dc76fb8ae556ae3cf762ad037a73bc01314`, with adopter `dbd48798122e05040bf69a40ab383f2eb416f09f` unchanged. Six-file scope delivered with no API/semantic omission. The original cyclic implementation/tests/manifest/lock/licences remain unchanged. README presentation follow-through from Slice 01 is complete: all four fences compile/run externally, without rustdoc-only hidden lines. CI source is delivered; hosted jobs remain unrun and are not claimed.
+
+| Operation key | Historical/current source | Disposition, law, destination and caller state |
+|---|---|---|
+| SQ-PREFIX | Tim van Cann `8e35eb6a029009118b9aa44ec9df750a88b8813e`, Scale::absolute_intervals; H `20c9f2a:src/scale/scale.rs`, M `f56c915:crates/mt/src/scale/mod.rs` | Newly implemented checked general n exclusive starts, `sequence::exclusive_prefix_sums` in provider. Raw/zero/empty/overflow semantics independently proved. Production Scale adoption remains assigned to Slice 04; no early adoption claim. |
+| SQ-ROTATE | Duncan McGreggor `7b1e8ca2`, M `quintal/modes.rs::rotate_steps`; existing Scale standard rotations | Delegate to std slice rotate_left, demonstrated for repeated/empty recipes. No redundant provider wrapper. Production manual OTH loop removal remains Slice 04, with musical deduplication retained there. |
+
+No arc scope or sequence change is needed. The next slice consumes the accepted prefix API for raw Scale recipes and the already accepted fixed-array cyclic inverse for positive closed OTH mode steps. That stronger-law distinction, selected with the manager before issue, keeps the OTH path allocation-free. Final staged pairing, original musical replay, fresh arc composition and release-gate reconciliation remain explicit obligations.

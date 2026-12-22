@@ -1,14 +1,14 @@
 # Slice 04 · Adopt prefixes, delegate rotations and prove the pair
 
-[Arc](../arc-plan.md) · [Ledger](ledger.md) · [Draft assignment](cc-prompt.md)
+[Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
-**Prepared, unissued.** Accepted Slice 03 provider and final Slice 02 adopter identities will be inserted after independent acceptance. This is the last implementation slice of authorised Arc 01; it does not authorise Arc 02 or a release.
+**Issued 2026-12-22.** Slice 03 provider and Slice 02 adopter independently accepted. This is the last implementation slice of authorised Arc 01; it does not authorise Arc 02 or a release.
 
 ## Goal, ownership and source scope
 
 Move inherited scale accumulation and residual OTH prefix/rotation loops to the accepted provider or standard library, preserve musical results, and deliver one reconstructible source pair plus faithfully staged packages. Duncan's selected models remain CDC `/root/cdc` GPT-6.1 Sol High and CC `/root/cc` GPT-6 Luna High, no substitutions. CDC solely owns planning/index/review. When issued CC owns only the reserved adopter source/index and local commits. Provider is read-only; all six project arcs target its `release/0.1.x`, while present execution ends at Arc 01. Protected owner main/dyad work remains untouched. No additional agents, pushes, merges, tags, publication, remote mutations or workflow dispatch.
 
-Provider: `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, accepted Slice 03 identity **pending**. Adopter: `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, accepted Slice 02 identity **pending**. Revalidate HEAD, branch, cleanliness and exclusive ownership on issue and intake. A change in provider source requires reopening its owning review; do not silently fix it here.
+Provider: `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, accepted Slice 03 identity `03df7dc76fb8ae556ae3cf762ad037a73bc01314`. Adopter: `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, accepted Slice 02 identity `dbd48798122e05040bf69a40ab383f2eb416f09f`. Revalidate HEAD, branch, cleanliness and exclusive ownership on issue and intake. A change in provider source requires reopening its owning review; do not silently fix it here.
 
 Permitted source/commit paths: `crates/mt/src/scale/mod.rs`, `crates/mt/src/quintal/modes.rs`, `crates/mt/tests/scale/test_scale.rs`, `crates/mt/tests/quintal/test_modes.rs`, `docs/discrete-maths-development.md`. No algorithm in other modules, package version/edition/feature change or unrelated lock refresh. The same 0.1.0 provider and candidate lock route remain valid as accepted source evolves; do not touch the lock unless a real resolution delta is needed and CDC approves that additional path. CC returns proposed close/intake and evidence helper by `/private/tmp`; CDC integrates planning with attribution.
 
@@ -48,6 +48,10 @@ Inspect all three `.crate` archives and normalized manifests, licences/notices/R
 
 ## Readiness and assignment history
 
-CDC inspected original/current scale accumulation, stored-recipe/descending policy, manual OTH prefix and rotation, including the manager-selected fixed-array inverse equivalence, existing literal/wire/matrix tests and the manager's successfully exercised two-manifest-delta staging method. Final readiness is held for accepted Slice 03 implementation and final Slice 02 source identity/export drift checks. No public musical contract change is proposed. The helper is a reproducibility aid, not a substitute for independent artifact inspection.
+CDC inspected original/current scale accumulation, stored-recipe/descending policy, manual OTH prefix and rotation, including the manager-selected fixed-array inverse equivalence, existing literal/wire/matrix tests and the manager's successfully exercised two-manifest-delta staging method. Author readiness is complete: Slice 03 implementation/archives/exports accepted; final Slice 02 identity, Interval conversion domain, Scale constructor/default/wire invariants and current OthMode/rotation bodies rechecked by CDC. The tested stage method is specified above; no consequential choice remains unresolved. No public musical contract change is proposed. The helper is a reproducibility aid, not a substitute for independent artifact inspection.
 
-**Current assignment — none issued.** Initial draft `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, no predecessor, prepared 2026-12-22. No refinement pass executed. Arc closure/fresh manager composition and CDC retrospective remain after this slice; stop at Arc 01 thereafter.
+**Current assignment — active.** `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md`, issued 2026-12-22, no predecessor. No refinement pass executed. Arc closure/fresh manager composition and CDC retrospective remain after this slice; stop at Arc 01 thereafter.
+
+| Issued | Prompt | Predecessor | Reason | Disposition |
+|---|---|---|---|---|
+| 2026-12-22 | `arc01-cyclic-structure/slice04-scale-and-composition/cc-prompt.md` | none | Final musical adoption and joint source/package proof after provider acceptance | active |
