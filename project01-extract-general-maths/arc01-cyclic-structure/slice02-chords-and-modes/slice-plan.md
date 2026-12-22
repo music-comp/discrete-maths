@@ -1,14 +1,14 @@
 # Slice 02 · Adopt shared chord gaps and OTH steps
 
-[Project](../../project-plan.md) · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Draft assignment](cc-prompt.md)
+[Project](../../project-plan.md) · [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Issued assignment](cc-prompt.md)
 
-**Status — Prepared, unissued.** Provider identity is provisional until Slice 01 independent acceptance. Do not execute this draft. This slice delivers a reviewable, locally reproducible adopter candidate; no merge or registry integration is promised. The accepted pair and unpatched release gate remain separate.
+**Status — Issued 2026-12-21.** Slice 01 provider independently accepted; implementation is authorised under the current assignment below. This slice delivers a reviewable, locally reproducible adopter candidate; no merge or registry integration is promised. The accepted pair and unpatched release gate remain separate.
 
 ## Goal, inputs and ownership
 
 Replace the inherited ordered-positive-gap computation in `Chord::from_string` and the duplicate canonical step computations in `ChordScale::new` and `pc_chord_step_sequence` with the accepted dependency. Preserve observable musical behavior, wire validation and all infallible public interfaces on validated objects. The manager's approved Arc 01 Autonomous Mode applies: CDC `/root/cdc` GPT-6.1 Sol High owns planning and independent slice acceptance; CC `/root/cc` GPT-6 Luna High owns source writes and scoped local commits. No substitutions, additional agents or external actions.
 
-Provider: the accepted Slice 01 commit **pending** on `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, `release/0.1.x`. Adopter: `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, `project01/discrete-maths-arc01`, base `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`. Revalidate clean source identities and ownership before issue and execution. Owner main at `40a54cb` and unrelated dyad work are protected. All six provider arcs target `release/0.1.x`; current authority stops at Arc 01.
+Provider: the accepted Slice 01 commit `cf645966426b5dd5fd81d038263c5b50729db2e5` on `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x`, `release/0.1.x`. Adopter: `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, `project01/discrete-maths-arc01`, base `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`. Revalidate clean source identities and ownership before issue and execution. Owner main at `40a54cb` and unrelated dyad work are protected. All six provider arcs target `release/0.1.x`; current authority stops at Arc 01.
 
 Permitted source/commit paths: `crates/mt/Cargo.toml`, `Cargo.lock`, `crates/mt/src/chord/mod.rs`, `crates/mt/src/quintal/types.rs`, `crates/mt/src/quintal/fiber.rs`, `crates/mt/src/quintal/modes.rs`, `crates/mt/tests/chord/test_identify.rs`, `crates/mt/tests/quintal/test_fiber.rs`, `crates/mt/tests/quintal/test_modes.rs`, `docs/discrete-maths-development.md`. No provider edits, public API/error changes, parser redesign, changes to CI/Makefile, feature policy or package versions. Do not migrate scale prefixes or rotations yet (Slices 03–04), signed coordinates (Arc 02), normal forms (Arc 03), stack/duality selection (Arc 04), graph work (Arc 05), or assignment/path work (Arc 06).
 
@@ -45,6 +45,10 @@ Record before/after metadata and lock diff; no global override or unrelated depe
 
 ## Exit and assignment history
 
-**Author readiness — provisional.** CDC inspected pinned CLAUDE, manifests, Makefile/CI, constructor and wire invariants, original/current chord formulas, both OTH formulas, mode construction and existing literal/matrix tests. The recipe and oracles resolve observable behavior and the Cargo route. Final readiness requires independent Slice 01 acceptance, inserting the exact provider identity and rechecking its exports/package. No source edit is authorised by this draft.
+**Author readiness — complete.** CDC inspected pinned CLAUDE, manifests, Makefile/CI, constructor and wire invariants, original/current chord formulas, both OTH formulas, mode construction and existing literal/matrix tests. The recipe and oracles resolve observable behavior and the Cargo route. CDC independently accepted Slice 01, inspected all cyclic exports/error behavior, verified clean package extraction and external import at the exact provider above. Source, error invariants, metadata/Make route and oracles are coherent with the active approved plan; no held public-design choice remains.
 
-**Current assignment — none issued.** Initial draft `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, no predecessor, 2026-12-21. No refinement passes.
+**Current assignment — active.** `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, issued 2026-12-21, no predecessor, accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. No refinement pass executed.
+
+| Issued | Prompt | Predecessor | Reason | Disposition |
+|---|---|---|---|---|
+| 2026-12-21 | `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md` | none | First real adopter migration after independent provider acceptance | active |

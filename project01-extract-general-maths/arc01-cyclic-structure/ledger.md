@@ -4,7 +4,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Gap library and archive accepted | Check Slice 01 ledger, closing report, CDC review, accepted commit and all unresolved findings. | serious | Slice 01 | open |  |  |
+| A01 | Gap library and archive accepted | Check Slice 01 ledger, closing report, CDC review, accepted commit and all unresolved findings. | serious | Slice 01 | open | [Accepted slice review](slice01-cyclic-gaps/cdc-verification.md), reproduced at slice scale | Awaiting fresh arc-scale closure review. |
 | A02 | Chord and OTH adoption accepted | Check Slice 02 ledger, closing report, CDC review, accepted commit and all unresolved findings. | serious | Slice 02 | open |  |  |
 | A03 | General prefixes, rotation policy and provider CI checks accepted | Check Slice 03 ledger, closing report, CDC review, accepted commit and all unresolved findings. | serious | Slice 03 | open |  |  |
 | A04 | Scale and rotation adoption accepted | Check Slice 04 ledger, closing report, CDC review, accepted commit and all unresolved findings. | serious | Slice 04 | open |  |  |

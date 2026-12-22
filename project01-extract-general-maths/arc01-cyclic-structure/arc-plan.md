@@ -2,7 +2,7 @@
 
 [Project 01](../project-plan.md) · [Arc ledger](ledger.md) · [First slice](slice01-cyclic-gaps/slice-plan.md)
 
-**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is issued; later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
+**Status** — Active under Duncan's Arc 01 Autonomous Mode authority. CDC `/root/cdc` (GPT-6.1 Sol High) prepares, reviews and closes all four slices; CC `/root/cc` (GPT-6 Luna High) implements, with no model substitutions. See the project Scope and authority for exact worktrees, exclusive ownership and external-action prohibition. Slice 01 is independently accepted at `cf645966`; Slice 02 is issued against that provider. Later slices remain gated on accepted inputs. The source inputs are discrete-maths `9953e60` and mt-rs `f56c915`, with `20c9f2a` for original-fork provenance and the full pins in the project plan.
 
 ## Capability
 
@@ -44,6 +44,12 @@ Update the adopter to the accepted Slice 03 provider. Replace the exclusive runn
 
 Run the joint staged package and public client checks from the project plan on the same pair. Include live examples for cyclic gaps, chord strings, scales and OTH identification. Leave enough evidence for Arc 02 to take the exact accepted provider/adopter pair forward. Source pairing can be validated before registry publication. Record actual unpatched packaging status independently.
 
+## Accepted handoff and follow-through
+
+- Slice 01: accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`; [independent review](slice01-cyclic-gaps/cdc-verification.md), [CC close](slice01-cyclic-gaps/closing-report.md), [retrospective](slice01-cyclic-gaps/cdc-retrospective.md). All 13 slice rows reproduced. Adopter remains clean `f56c915` pending Slice 02.
+- Slice 03 examples update must make README Rust snippets directly pasteable; rustdoc-hidden `# Ok` lines are for rustdoc only. Manager requested this nonblocking follow-through during Slice 01 review.
+- Slice 02 draft was prepared before acceptance solely to reduce handoff delay; it becomes executable only with the accepted provider pin recorded on issue.
+
 ## Composition and review
 
 Each change carries its own tests, public documentation, notice handling and applicable package checks. The project [adoption and evidence rules](../project-plan.md#adoption-proof-and-delivery) apply. Store evidence in the owning slice, preserving failed attempts and the input pair. No later slice may rely on an unaccepted interface. If a consumer exposes a flaw in a proposed generalisation, return it to the owning scope with the regression case. Re-run affected checks when the provider changes.
@@ -52,5 +58,6 @@ At arc close CDC checks the [ledger](ledger.md), reviews all four closes, runs t
 
 ## Version History
 
+- **v1.2 · 2026-12-21.** Slice 01 independently accepted with the exact provider handoff. No capability, sequence or scope amendment needed; Slice 02 now opens against accepted exports. Recorded Slice 03 README presentation follow-through.
 - **v1.1 · 2026-12-21.** Activated all four slices under Arc 01-only authority. Provider destination is `release/0.1.x`; adopter is the isolated `project01/discrete-maths-arc01` worktree. Fresh arc composition and mandatory retrospectives remain required.
 - **v1.0 · 2026-12-21.** Initial four-slice proposal. Separate provider and consumer changes keep each diff within one repository. The arc owns the evidence that they work together.

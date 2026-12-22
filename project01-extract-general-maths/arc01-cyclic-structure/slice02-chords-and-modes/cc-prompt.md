@@ -1,6 +1,6 @@
-# CC implementation draft · Project 01 / Arc 01 / Slice 02
+# CC implementation assignment · Project 01 / Arc 01 / Slice 02
 
-**Unissued.** Provider identity is pending independent Slice 01 acceptance. Do not execute until CDC records issue and the exact accepted provider in the sibling plan. Initial path `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, no predecessor.
+**Issued 2026-12-21.** Slice 01 independently accepted provider `cf645966426b5dd5fd81d038263c5b50729db2e5`; this is the active implementation assignment in the sibling plan. Initial path `arc01-cyclic-structure/slice02-chords-and-modes/cc-prompt.md`, no predecessor.
 
 **Outcome.** Adopt the accepted cyclic library through the real ordered chord parser and both canonical OTH step paths. Produce one locally committed adopter candidate, with old outputs and errors preserved and the three production formula bodies removed. This is implementation work after coherent intake, not a readiness-only assignment.
 
@@ -8,7 +8,7 @@
 
 Duncan authorised Arc 01 Autonomous Mode, including scoped local commits, under the approved project. CDC `/root/cdc` OpenAI Codex GPT-6.1 Sol High reviews CC `/root/cc` OpenAI Codex GPT-6 Luna High. No substitutions. The manager `/root` coordinates and independently reproduces arc composition. Current authority ends at Arc 01; all six provider arcs ultimately target `release/0.1.x`. No external actions, additional agents, pushes, merges, tags or publication.
 
-Work only in the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, clean base `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`. Provider is read-only `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` at the accepted full identity recorded on issue. No source-owner main/index/reset/cleanup actions. The protected main is at `40a54cb` with unrelated dyad edits. CDC alone writes/stages/commits planning. Return a temporary report for integration, without planning edits.
+Work only in the reserved adopter `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/discrete-maths-arc01`, branch `project01/discrete-maths-arc01`, clean base `f56c915b2afe715f7f21c0fb4fca24e4669d2d60`. Provider is read-only `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x` at `cf645966426b5dd5fd81d038263c5b50729db2e5`. No source-owner main/index/reset/cleanup actions. The protected main is at `40a54cb` with unrelated dyad edits. CDC alone writes/stages/commits planning. Return a temporary report for integration, without planning edits.
 
 ## Required reading and intake
 

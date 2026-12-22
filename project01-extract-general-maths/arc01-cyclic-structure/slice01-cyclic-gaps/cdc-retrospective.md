@@ -1,0 +1,9 @@
+# CDC retrospective · Slice 01
+
+CDC `/root/cdc`, 2026-12-21, initial assignment `b599f06`, provider `cf645966426b5dd5fd81d038263c5b50729db2e5`. The intended first usable provider and independently tested archive were delivered. Inspected the actual seven-file candidate, CC return and separate CDC gate/client run; this is methodology analysis, not another independent acceptance record.
+
+The full-turn equality and complete-total requirements were easy places for a plausible modular shortcut to fail. Literal boundary cases and the step-by-step finite oracle made these distinctions explicit before implementation. The checked budget avoids invalid-sum overflow and the 64-bit reconstruction sum handles the maximum seam. No implementation correction was required; this alone does not establish model or prompting superiority.
+
+Provenance review identified Reece McMillin's original chord formula, Ozan Kaşıkçı's later error handling and Duncan's current OTH implementations. Keeping licence ownership distinct from function authorship avoided an incomplete credit claim. The initial approved seven-file scope was retained. One mistaken optional research path and one recovered oversized read were reported by CC; CDC also had to recover oversized guidance output. Smaller complete section reads are the immediate recommendation for both contexts.
+
+The manager identified README rustdoc-hidden lines as awkward on GitHub. Follow-through is assigned to Slice 03's next provider examples update: directly pasteable fixed-input README snippets, retaining runnable rustdoc independently. This is presentation polish and does not change the accepted mathematics. Slice 02 must demonstrate the actual provider path and remove both OTH copies; acceptance of an unused provider does not yet prove extraction/adoption. CDC owns that next review. No wider framework change or comparative performance claim is proposed.
