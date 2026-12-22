@@ -40,3 +40,5 @@ Return exact identities, intake, applied guides, tests and attempts, scope diff,
 ## Assignment history and readiness
 
 Sophie reviewed the pinned APIs, error precedence, private validators, old tests, CI, pitch and written-register callers, previous notices and licence. Rust guidelines API-02 informs owned scalar results, EH-01 requires typed recoverable errors, DC-01 requires documented semantics, errors and examples. Oracle, arithmetic bounds, allowed files and delegation are resolved. Initial assignment `arc02-coordinates-and-intervals/slice01-signed-translation/cc-prompt.md`, issued 2026-12-22, no predecessor. Preserve issued text. Corrections use numbered siblings up to the project limit.
+
+**Closed 22 December 2026.** [Accepted on initial issue](closing-report.md). Eight rows independently resolved. No later assignment issued.

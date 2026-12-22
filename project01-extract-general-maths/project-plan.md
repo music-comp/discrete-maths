@@ -12,7 +12,7 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 **Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
 
-[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Arc 02](arc02-coordinates-and-intervals/arc-plan.md) · [Current assignment](arc02-coordinates-and-intervals/slice01-signed-translation/cc-prompt.md) · [Research](../artifacts/README.md)
+[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Arc 02](arc02-coordinates-and-intervals/arc-plan.md) · [Latest accepted slice](arc02-coordinates-and-intervals/slice01-signed-translation/closing-report.md) · [Research](../artifacts/README.md)
 
 ## Scope and authority
 
@@ -120,6 +120,8 @@ The [ledger](ledger.md) governs completion. All six capabilities must compose in
 CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
 
 ## Version History
+
+- **v1.10 · 2026-12-22.** Arc 02 Slice 01 independently accepted at `3c874e9`. The signed operation is ready for Project08. Further execution awaits a new handoff.
 
 - **v1.9 · 2026-12-22.** Sophie opened Arc 02, issued only its first slice and linked the separate mt-rs migration project.
 

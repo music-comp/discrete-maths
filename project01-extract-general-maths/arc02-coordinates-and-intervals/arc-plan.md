@@ -26,6 +26,12 @@ Keep one accumulating provider branch `release/0.1.x`. Coordinate with the mt-rs
 
 Each implementation needs a scoped ledger, attestation, independent verification, failures and dispositions. Follow [project proof requirements](../project-plan.md#adoption-proof-and-delivery). Accept composition only with matching provider and consumer commits, a fresh independent check and a project update. No approval to change a musical convention is implied. Record disagreements in the owning close and return to Sophie before a dependent dispatch. Stop at Slice 01 review for the present assignment.
 
+## Current position
+
+[Slice 01 accepted](slice01-signed-translation/closing-report.md) at `3c874e91f38fc4f2aff3432ed657dc3ce27821ce`. Authorised execution ended here. Slice 02 is unissued. Coordinate its source baseline with mt-rs Project08 before opening.
+
 ## Version History
+
+- **v1.1 · 2026-12-22.** Signed carry and residue accepted with no API correction. The cross-check with all representable written notes supports the planned adoption. No consumer change in this slice.
 
 - **v1.0 · 2026-12-22.** Sophie opened the arc and designed its first slice after the two successful hosted Arc 01 jobs. Incremental adoption is coordinated with mt-rs Project08.

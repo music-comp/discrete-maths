@@ -4,7 +4,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| A01 | Signed translation works outside the provider | Reproduce the reviewed package and two-domain client. Inspect its revision and residual findings. | serious | Slice 01 | open |  |  |
+| A01 | Signed translation works outside the provider | Reproduce the reviewed package and two-domain client. Inspect its revision and residual findings. | serious | Slice 01 | open | [Accepted provider slice](slice01-signed-translation/closing-report.md) | Recheck the final pair at arc close. |
 | A02 | Written pitch and absolute sound stay distinct | Compare the accepted pair with the prior reference over all letters and accidentals plus register and MIDI seams. Confirm source use. | serious | Slice 02 | open |  |  |
 | A03 | Zero displacement and full turns coexist | Check independent residue and positive gap oracles for all pairs and inspect the provider versus std decision. | serious | Slice 03 | open |  |  |
 | A04 | Inversion and spelling retain musical policy | Check every raw byte, the octave exception, key offsets, both directions and typed failure precedence. | serious | Slice 04 | open |  |  |
