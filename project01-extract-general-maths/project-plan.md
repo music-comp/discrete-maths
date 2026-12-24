@@ -12,9 +12,13 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 **Outcome.** Deliver a reusable Rust library in `music-comp/discrete-maths` and migrate `music-comp/mt-rs` to use it for as much general mathematics as can be separated, **including inherited implementations**. Give the mathematical questions a home independent of OTH. Keep the existing musical answers observable through the library and the `mt` command.
 
-[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Closed Arc 03](arc03-finite-sets-and-transformations/closing-report.md) · [Closed Arc 04](arc04-ordered-stacks-and-voicings/closing-report.md) · [Research](../artifacts/README.md)
+[Project ledger](ledger.md) · [Closed Arc 01](arc01-cyclic-structure/arc-plan.md) · [Closed Arc 02](arc02-coordinates-and-intervals/closing-report.md) · [Closed Arc 03](arc03-finite-sets-and-transformations/closing-report.md) · [Closed Arc 04](arc04-ordered-stacks-and-voicings/closing-report.md) · [Closed Arc 05](arc05-graphs-of-musical-relationships/closing-report.md) · [Research](../artifacts/README.md)
 
 ## Scope and authority
+
+**Engineering responsibilities, 24 December 2026.** Duncan, as CTO, sets direction and decides changes to scope or public commitments. Sophie (Astra), VP of Engineering, owns programme coordination across the two repositories, project and arc planning, the first handoff and oversight of every slice. CDC (Sol), Director of Engineering, owns project execution and slice design and advises on project and arc plans. CC (Luna) leads implementation and proposes refinements. CDC and Sophie both review the work and assess feedback. Anyone can raise concerns directly, and decisions and their reasons go back to the person who raised them. For example, CDC and Sophie reviewed the order of tied paths with CC before accepting the provider. These responsibilities continue across the paired plans. Each autonomous run still has its own scope.
+
+**Arc05 closed locally, 24 December 2026.** [Results](arc05-graphs-of-musical-relationships/closing-report.md) · [Independent review](arc05-graphs-of-musical-relationships/cdc-verification.md). The integrated pair `8e6cd52` and `24226d8` preserved every ordered graph path against both references. Hosted CI and publication remain separate.
 
 [Arc05](arc05-graphs-of-musical-relationships/arc-plan.md) · On 24 December 2026 Duncan authorised both complete Arc05s locally in Autonomous Mode. The CTO sets technical direction and resolves scope or public-contract changes. Sophie (Astra), VP of Engineering, owns programme and project direction, these arc plans, first handoffs, slice oversight, integration decisions and all repository mutations. CDC (GPT-6.1 Sol High), Director of Engineering, advises on arc design, owns slice planning and project coordination, independently verifies CC's work and the assembled results, and supplies verification and retrospectives. CC (GPT-6 Luna High) implements in isolated exports and can challenge the design directly. Each role can initiate feedback. CDC and Sophie both evaluate proposed changes, recording decisions with the evidence. Preserve issued prompts and allow up to five numbered corrections per slice. Independent acceptance precedes dependent integration. No further contexts, push, publication, tag, merge, version change, project-wide acceptance or Arc06.
 
@@ -30,7 +34,7 @@ The CTO requires petgraph wherever applicable, including compositions for operat
 
 Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). [Arc02 close](arc02-coordinates-and-intervals/closing-report.md) · [Independent review](arc02-coordinates-and-intervals/cdc-verification.md). The paired Arc03 plan follows this baseline.
 
-**Current direction, 22 December 2026.** [Arc 01 is closed](arc01-cyclic-structure/closing-report.md#hosted-ci-and-formal-closeout). Duncan authorised pushing the discrete-maths planning and release branches and verifying provider CI. Both jobs passed. Sophie now owns the planning worktree and index. For each of Arcs 02–06 she personally designs the arc, writes its composition ledger and first slice assignment, verifies readiness and initiates the handoff. CDC reviews the implementation. An arc kickoff does not by itself authorise autonomous execution of every slice.
+**Direction recorded 22 December 2026, refined above on 24 December.** [Arc 01 is closed](arc01-cyclic-structure/closing-report.md#hosted-ci-and-formal-closeout). Duncan authorised pushing the discrete-maths planning and release branches and verifying provider CI. Both jobs passed. Sophie now owns the planning worktree and index. For each of Arcs 02–06 she personally designs the arc, writes its composition ledger and first slice assignment, verifies readiness and initiates the handoff. CDC reviews the implementation. An arc kickoff does not by itself authorise autonomous execution of every slice.
 
 Migrate mt-rs incrementally on isolated candidate branches. Pin each accepted provider before changing its consumers, test the real callers and carry the verified pair forward. Compare against evolving main before any integration. Keep local development, default-branch integration and releases as separate decisions. All six provider arcs use `release/0.1.x`. No mt-rs push, merge, tag or publication is authorised by this closeout.
 
@@ -137,6 +141,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.18 · 2026-12-24.** Closed Arc05 locally and accepted P05 after independent review of the petgraph migration.
 - **v1.17 · 2026-12-24.** Opened Arc05 with petgraph required wherever applicable.
 - **v1.16 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
 - **v1.15 · 2026-12-22.** Opened [Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) after both Arc03 release workflows passed.

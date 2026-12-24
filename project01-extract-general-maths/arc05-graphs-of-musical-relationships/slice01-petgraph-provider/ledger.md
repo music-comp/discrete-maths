@@ -1,6 +1,6 @@
 # Project01 Arc05 Slice01 · Evidence ledger
 
-Issued v1.0, 24 December 2026. All rows open; CC claims are proposed-done until independent CDC review of actual pins.
+Issued 24 December 2026. All five rows closed after [independent verification](cdc-verification.md) of the committed provider.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
