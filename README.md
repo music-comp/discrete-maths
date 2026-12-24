@@ -1,8 +1,8 @@
 # The Discrete Mathematics of Music
 
-**Next priority** · [Full fixes pass across discrete-maths and mt-rs](project01-extract-general-maths/backlog.md)
+**[Paired fixes completed locally](project01-extract-general-maths/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project01-extract-general-maths/backlog.md)
 
-All six arcs are complete locally. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). Project acceptance and registry delivery remain open.
+The six extraction arcs and the full fixes pass are complete locally. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). Project acceptance and registry delivery remain open.
 
 This is the independent `planning` branch of [music-comp/discrete-maths](https://github.com/music-comp/discrete-maths). Its first collection is [**The Algebra and Geometry of Harmony**](artifacts/README.md), including the original woodwind miniature [*Four Returns*](artifacts/four-returns/Four-returns.mid).
 

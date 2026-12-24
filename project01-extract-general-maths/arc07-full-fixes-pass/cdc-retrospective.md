@@ -1,0 +1,11 @@
+# Project01 · Arc07 · CDC retrospective
+
+The paired repair capability composes from the one installed child at planning `d38eae15…` and `5cbf8ded…`, using the unchanged final source pair `2f32bf25…` and `e0481968…`. The composition review confirmed the child records, retained evidence, distinct arc criteria and honest transfer to the project. It reused the independently sealed gates rather than rebuilding identical inputs.
+
+The main cross-cutting lesson is that temporary Cargo state and coverage provenance belong to the delivered development route. Private unpack directories remove shared writers, but a private directory can still carry the wrong override between source and extracted clients. The retained helper now confines the source override to its command and reopens the extracted client with a locked release build and metadata comparison. The archive-versus-linked coverage experiment likewise advances the explanation without treating a denominator difference as a mathematical defect. These findings and the recovered attempts remain distinguishable.
+
+Earlier recommendations received concrete follow-through: semantic link checking exposed missed targets; the documented setup names exact provider and toolchain prerequisites; mathematical ownership and inherited credit remain visible; the counterexample and registry boundary survived. Source/package checks and the preserved performances reinforce one another without claiming a perceptual result or whole-project completeness.
+
+The only assembly correction was recording the existing correction-prompt path and sequence in both slice plans. Preserving the issued path while recording the discrepancy followed the historical-record rule; relocating it merely for tidy naming would have weakened provenance. The new planning deltas contain that clarification alone.
+
+For a later paired pass, retain command-local override checks and compare matched coverage settings before interpreting a changed percentage. Keep historical operation counts under their original counting rules. These are scoped recommendations for the project owners, not new framework requirements. Hosted verification, registry distribution, retired timing scope and explicit project acceptance remain with their existing owners. No next arc is opened.
