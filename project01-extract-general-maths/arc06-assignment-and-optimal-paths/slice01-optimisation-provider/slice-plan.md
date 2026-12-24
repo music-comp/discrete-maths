@@ -15,3 +15,5 @@ Use a weighted incoming petgraph star per destination or equivalent bounded petg
 ## Assignment history
 
 - v1.0 · 2026-12-24. CDC design accepted, initial provider work issued by Sophie. Independent acceptance required before consumer migration.
+
+- v1.1 · 2026-12-24. Closed locally after [independent verification](cdc-verification.md).
