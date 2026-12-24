@@ -77,3 +77,5 @@ Rust API-01 SHOULD: hide CSR/DiGraph parameters behind Graph; API-02 SHOULD and 
 ### Assignment history
 
 - v1.0 · 2026-12-24. Sophie approved CDC's design with two additions. Expose degree through CSR out_degree with bounds checking and reduce it into a sorted degree histogram, including isolates. Extend the existing CI release test command with --test graph. [First assignment](cc-prompt.md) · [Ledger](ledger.md).
+
+- v1.1 · 2026-12-24. Closed locally after independent review. See the [evidence](closing-report.md) and [review](cdc-verification.md).
