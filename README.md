@@ -199,3 +199,31 @@ Its public interface uses stable integer positions. Unit-cost Dijkstra supplies
 distance labels, breadth-first traversal determines predecessor order, and a
 temporary directed acyclic graph supports shortest-path enumeration and
 counting. Enumeration can produce exponentially many paths.
+
+## Assignment and ranked routes
+
+The same integer operations can pair sensor readings or rank routes through
+successive stations. Positional distance keeps the supplied order, while rank
+assignment minimises absolute distance over all pairings. Routes retain candidate
+indices, including equal-valued choices.
+
+```rust
+use music_comp_discrete_maths::optimisation::{
+    positional_l1, rank_assignment, top_k_layered_paths,
+};
+
+assert_eq!(positional_l1(&[0, 10], &[9, 1]).unwrap(), 18);
+let assignment = rank_assignment(&[0, 10], &[9, 1]).unwrap();
+assert_eq!(assignment.target_indices(), &[1, 0]);
+assert_eq!(assignment.total_cost(), 2);
+
+let routes = top_k_layered_paths(&[2, 2, 1], 2, |_, from, to| {
+    Some(from.abs_diff(to) as u64)
+}).unwrap();
+assert_eq!(routes[0].indices(), &[0, 0, 0]);
+assert_eq!(routes[1].indices(), &[1, 0, 0]);
+```
+
+Costs are checked as `u64`, including extensions that do not survive pruning.
+Equal-cost routes are ordered by candidate indices read from the last layer
+backwards. The callback may omit an edge by returning `None`.

@@ -105,3 +105,12 @@ updated in 87f3d08 and ed3680f. These graph modules postdate the historical
 fork recorded above. Musical adjacency, labels and presentation remain in mt-rs.
 The existing MIT notices remain applicable. Petgraph is used under its
 published crate license.
+
+## Assignment and layered optimisation
+
+The independently written rank pairing and positional distance generalise
+Duncan McGreggor's [voice assignment](https://github.com/music-comp/mt-rs/blob/24226d8cda266404ed5bc38cf1ba947bc31a769c/crates/mt/src/voice_leading/mod.rs)
+and [positional chord movement](https://github.com/music-comp/mt-rs/blob/24226d8cda266404ed5bc38cf1ba947bc31a769c/crates/mt/src/quintal/fiber.rs).
+The checked ranked-path operation generalises his
+[harmonization Viterbi](https://github.com/music-comp/mt-rs/blob/24226d8cda266404ed5bc38cf1ba947bc31a769c/crates/mt/src/harmonize/viterbi.rs).
+The musical witnesses remain in mt-rs and retain the MIT notices above.
