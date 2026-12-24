@@ -16,6 +16,8 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 ## Scope and authority
 
+[Arc06](arc06-assignment-and-optimal-paths/arc-plan.md) · On 24 December 2026 Duncan authorised both local Arc06s in Autonomous Mode with the same roles as Arc05. Sophie (Astra, /root) owns the programme, arc plans, first handoff, slice oversight, integration and all repository writes and Git indexes. CDC (/root/director5, selected GPT-6.1 Sol High) owns slice design and project coordination and independently verifies CC and the assembled arcs. CC (/root/coder5, selected GPT-6 Luna High) implements in private exports. Feedback flows both ways, with Sophie and CDC assessing proposed changes. Duncan retains CTO decisions. Preserve prompts and up to five numbered corrections per slice. Authority includes local commits, reviews and arc closure. No new push, merge, version change, publication or project acceptance. The [full fixes pass](backlog.md) is first after integration.
+
 **Engineering responsibilities, 24 December 2026.** Duncan, as CTO, sets direction and decides changes to scope or public commitments. Sophie (Astra), VP of Engineering, owns programme coordination across the two repositories, project and arc planning, the first handoff and oversight of every slice. CDC (Sol), Director of Engineering, owns project execution and slice design and advises on project and arc plans. CC (Luna) leads implementation and proposes refinements. CDC and Sophie both review the work and assess feedback. Anyone can raise concerns directly, and decisions and their reasons go back to the person who raised them. For example, CDC and Sophie reviewed the order of tied paths with CC before accepting the provider. These responsibilities continue across the paired plans. Each autonomous run still has its own scope.
 
 **Arc05 closed locally, 24 December 2026.** [Results](arc05-graphs-of-musical-relationships/closing-report.md) · [Independent review](arc05-graphs-of-musical-relationships/cdc-verification.md). The integrated pair `8e6cd52` and `24226d8` preserved every ordered graph path against both references. Hosted CI and publication remain separate.
@@ -141,6 +143,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.19 · 2026-12-24.** Opened the final extraction arc. The next priority is the [full fixes pass](backlog.md) across both libraries after integration.
 - **v1.18 · 2026-12-24.** Closed Arc05 locally and accepted P05 after independent review of the petgraph migration.
 - **v1.17 · 2026-12-24.** Opened Arc05 with petgraph required wherever applicable.
 - **v1.16 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
