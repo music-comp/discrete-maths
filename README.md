@@ -1,5 +1,7 @@
 # The Discrete Mathematics of Music
 
+**First after the migration** · [Full fixes pass across discrete-maths and mt-rs](project01-extract-general-maths/backlog.md)
+
 This is the independent `planning` branch of [music-comp/discrete-maths](https://github.com/music-comp/discrete-maths). Its first collection is [**The Algebra and Geometry of Harmony**](artifacts/README.md), including the original woodwind miniature [*Four Returns*](artifacts/four-returns/Four-returns.mid).
 
 ## Project plans
