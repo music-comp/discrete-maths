@@ -170,3 +170,32 @@ assert_eq!(walk(16, 10, [4, 3, 3, 6]).unwrap(), [14, 1, 4, 10]);
 // A free walk can cross several turns.
 assert_eq!(walk(12, 0, [7, 7, 7]).unwrap(), [7, 2, 9]);
 ```
+
+## Indexed graphs
+
+An undirected graph can model stations connected by direct routes. Vertex
+indices stay fixed, including stations with no routes. Repeated edges and their
+reversals count once. Neighbours are borrowed in ascending order.
+
+```rust
+use music_comp_discrete_maths::graph::Graph;
+
+let routes = Graph::new(5, &[(0, 1), (0, 2), (1, 3), (2, 3)]).unwrap();
+assert_eq!(routes.neighbors(0), Some([1, 2].as_slice()));
+assert_eq!(routes.distance(0, 3).unwrap(), Some(2));
+assert_eq!(routes.distance(0, 4).unwrap(), None);
+assert_eq!(routes.distances_and_counts_from(0).unwrap().counts, [1, 1, 1, 2, 0]);
+assert_eq!(routes.shortest_paths(0, 3).unwrap(), [vec![0, 1, 3], vec![0, 2, 3]]);
+assert_eq!(routes.passing_points(0, 3).unwrap(), [1, 2]);
+```
+
+Distances and paths remain available when a path count exceeds `u64`.
+Counting and betweenness return an error on overflow. Eccentricity and diameter
+use the largest finite distance, and the center minimizes finite eccentricity.
+Betweenness excludes endpoints and uses the full vertex count for normalization.
+
+The graph stores adjacency in petgraph's compressed sparse row representation.
+Its public interface uses stable integer positions. Unit-cost Dijkstra supplies
+distance labels, breadth-first traversal determines predecessor order, and a
+temporary directed acyclic graph supports shortest-path enumeration and
+counting. Enumeration can produce exponentially many paths.

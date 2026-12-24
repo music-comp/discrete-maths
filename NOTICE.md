@@ -88,3 +88,20 @@ The historical [fork](https://github.com/music-comp/mt-rs/tree/20c9f2ad846eb3126
 predates these later stack operations. Musical legality, spelling and
 physical voicing policy remain with the caller. The existing Ozan Kaşıkçı
 MIT notice and the music-comp MIT license in LICENSE remain applicable.
+
+## Indexed graph analysis
+
+The independently written graph interface generalises Duncan McGreggor's
+[base space](https://github.com/music-comp/mt-rs/blob/974b11e5bac1a1e2dd4ea4e0e192449bad2aae9c/crates/mt/src/quintal/base_space.rs),
+[distance metrics](https://github.com/music-comp/mt-rs/blob/974b11e5bac1a1e2dd4ea4e0e192449bad2aae9c/crates/mt/src/quintal/distance.rs),
+[geodesics](https://github.com/music-comp/mt-rs/blob/974b11e5bac1a1e2dd4ea4e0e192449bad2aae9c/crates/mt/src/quintal/geodesics.rs)
+and [betweenness](https://github.com/music-comp/mt-rs/blob/974b11e5bac1a1e2dd4ea4e0e192449bad2aae9c/crates/mt/src/quintal/centrality.rs)
+witnesses. The original base space, distance, geodesics and Brandes
+implementations appeared in commits ae7796a, 1ab8433, 57fab14 and 7ec728e
+respectively. The profile was added in 073c5a3 and refactored in d2ce453.
+Centrality was renamed in 17870a9 and its normalization corrected in 2e8cf1f.
+The source moved in cc84e27 and later validation and finite operations were
+updated in 87f3d08 and ed3680f. These graph modules postdate the historical
+fork recorded above. Musical adjacency, labels and presentation remain in mt-rs.
+The existing MIT notices remain applicable. Petgraph is used under its
+published crate license.

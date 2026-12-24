@@ -10,3 +10,4 @@ readme = "README.md"
 include = ["Cargo.toml", "Cargo.lock", "src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md"]
 
 [dependencies]
+petgraph = { version = "0.8.3", default-features = false, features = ["std"] }
