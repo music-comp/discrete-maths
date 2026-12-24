@@ -1,0 +1,13 @@
+# Project01 · Arc06 · Slice01 · CC assignment
+
+Implement the [approved design](slice-plan.md) and [ledger](ledger.md) in a private clean git archive of discrete-maths `8e6cd5266a6b7bc0298403eef1754bc609b44ad7` at /Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.1.x. Musical witness mt-rs `24226d8cda266404ed5bc38cf1ba947bc31a769c` in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.8.x. The [arc](../arc-plan.md) sets scope. Sophie owns all live Git writes and dispatch. CDC independently verifies. Duncan selected CC Luna High and CDC Sol High. Use isolated Cargo configuration. No shared mutation, additional contributors, version changes or remote actions.
+
+## Required reading and intake
+
+Before editing, record pins, actual reading extents, resolved gaps and contract readback per row in intake.md. Read all three sibling assignment records, both paired Arc06 plans and ledgers and the project sections on source, attribution, proof and authority. Read provider Cargo.toml, lib.rs, README, NOTICE and CI. Check petgraph graph and edge iteration contracts. Read the musical production implementations and affected tests under voice_leading, quintal/fiber.rs L1 and harmonize/viterbi.rs and harmonize/mod.rs construction, ranking and overflow. Trace authors with git log --follow, blame and the inherited tree. Use collaboration-framework, engineering-methods intake and iteration sections and Rust guidelines API-01/02/06, EH-01/02/04, AP-01/02/06. Keep backend private, inputs borrowed, outputs owned with Debug, typed errors and rustdoc.
+
+## Implementation and proof
+
+Confine changes to module, crate export, tests/optimisation.rs, README, NOTICE and CI release test list. Preserve the existing petgraph dependency and package boundary. Test unsorted duplicate and signed arrays against an exhaustive permutation oracle, length and overflow controls, missing edges, empty layers, K greater than population including usize::MAX, repeated candidates, equal-cost ranking and all ordered paths in small weighted Cartesian products. Include overflow even for losing extensions. Document a nonmusical runnable example.
+
+Run stable and Rust 1.91.0 fmt, denied Clippy on all targets/features, locked tests and doctests, release optimisation tests, warnings-denied docs, verified packaging and nonmusical extracted client. A full-component 1.91.0 toolchain exists under /private/tmp/discrete-arc01.xXAbB7/rustup. Report proposed provider.patch and hash as soon as focused checks pass. Return intake.md and close.md with commands, exits, populations, failures, provenance, file list and proposed dispositions S01–S05. Escalate any material issue before dependent work. Stop at proposed delivery. Up to five preserved corrections.
