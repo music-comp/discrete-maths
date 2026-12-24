@@ -1,12 +1,14 @@
 # The Discrete Mathematics of Music
 
-**First after the migration** · [Full fixes pass across discrete-maths and mt-rs](project01-extract-general-maths/backlog.md)
+**Next priority** · [Full fixes pass across discrete-maths and mt-rs](project01-extract-general-maths/backlog.md)
+
+All six arcs are complete locally. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). Project acceptance and registry delivery remain open.
 
 This is the independent `planning` branch of [music-comp/discrete-maths](https://github.com/music-comp/discrete-maths). Its first collection is [**The Algebra and Geometry of Harmony**](artifacts/README.md), including the original woodwind miniature [*Four Returns*](artifacts/four-returns/Four-returns.mid).
 
 ## Project plans
 
-[Project 01 · Extract the general mathematics of music](project01-extract-general-maths/project-plan.md) is the proposed roadmap for a standalone Rust library and its adoption in mt-rs, including the inherited code. [Arc 01](project01-extract-general-maths/arc01-cyclic-structure/arc-plan.md) begins with the different ways a sequence of notes or pulses can describe a circle.
+[Project 01 · Extract the general mathematics of music](project01-extract-general-maths/project-plan.md) records the extraction of a standalone Rust library and its adoption in mt-rs, including the inherited code. [Arc 01](project01-extract-general-maths/arc01-cyclic-structure/arc-plan.md) begins with the different ways a sequence of notes or pulses can describe a circle.
 
 ## Where the records live
 
