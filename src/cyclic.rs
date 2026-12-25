@@ -273,3 +273,41 @@ pub fn points_from_gaps<const N: usize>(
     }
     Ok(points)
 }
+
+/// Partition `0..len` into orbits under addition of `step` modulo `len`.
+///
+/// Each orbit starts at its smallest member, and the orbits are ordered by
+/// that member. The closing position is not repeated. Empty domains have no
+/// orbits. Time and space are both O(len).
+///
+/// ```
+/// use music_comp_discrete_maths::cyclic::index_orbits;
+/// assert_eq!(index_orbits(6, 2), [vec![0, 2, 4], vec![1, 3, 5]]);
+/// ```
+#[must_use]
+pub fn index_orbits(len: usize, step: usize) -> Vec<Vec<usize>> {
+    if len == 0 {
+        return Vec::new();
+    }
+    let step = step % len;
+    let mut visited = vec![false; len];
+    let mut orbits = Vec::new();
+    for start in 0..len {
+        if visited[start] {
+            continue;
+        }
+        let mut orbit = Vec::new();
+        let mut current = start;
+        while !visited[current] {
+            visited[current] = true;
+            orbit.push(current);
+            current = if current >= len - step {
+                current - (len - step)
+            } else {
+                current + step
+            };
+        }
+        orbits.push(orbit);
+    }
+    orbits
+}

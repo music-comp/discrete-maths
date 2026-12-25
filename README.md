@@ -246,3 +246,20 @@ assert_eq!(routes[1].indices(), &[1, 0, 0]);
 Costs are checked as `u64`, including extensions that do not survive pruning.
 Equal-cost routes are ordered by candidate indices read from the last layer
 backwards. The callback may omit an edge by returning `None`.
+
+## Finite frames and cyclic positions
+
+An offset leaves a prefix of ungrouped positions, followed by complete groups and a possible trailing remainder. Cyclic orbits instead visit each position once and omit the repeated closing position.
+
+```rust
+use music_comp_discrete_maths::{cyclic::index_orbits, sequence::finite_groups};
+use std::num::NonZeroUsize;
+
+fn main() {
+    let frame = finite_groups(7, NonZeroUsize::new(2).unwrap(), 1);
+    assert_eq!(frame.leading, 0..1);
+    assert_eq!(frame.groups, [1..3, 3..5, 5..7]);
+    assert_eq!(frame.trailing, 7..7);
+    assert_eq!(index_orbits(6, 2), [vec![0, 2, 4], vec![1, 3, 5]]);
+}
+```

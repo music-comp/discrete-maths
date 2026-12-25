@@ -72,3 +72,62 @@ fn standard_rotations_respect_repetition_and_empty_input() {
     assert_eq!(rotations(&[3, 3, 3, 3]).len(), 1);
     assert!(rotations(&[]).is_empty());
 }
+
+#[test]
+fn finite_frames_and_pairs_match_direct_enumeration() {
+    use music_comp_discrete_maths::sequence::{finite_groups, pairs_within, strided_pairs};
+    use std::num::NonZeroUsize;
+    for len in 0..=12 {
+        for width in (1..=15).chain([usize::MAX]) {
+            let width = NonZeroUsize::new(width).unwrap();
+            for offset in (0..=15).chain([usize::MAX]) {
+                let f = finite_groups(len, width, offset);
+                let start = offset.min(len);
+                let expected: Vec<_> = (start..len)
+                    .step_by(width.get())
+                    .filter(|&i| len - i >= width.get())
+                    .map(|i| i..i + width.get())
+                    .collect();
+                assert_eq!(f.leading, 0..start);
+                assert_eq!(f.groups, expected);
+                let end = expected.last().map_or(start, |r| r.end);
+                assert_eq!(f.trailing, end..len);
+                let covered: Vec<_> = f
+                    .leading
+                    .chain(f.groups.into_iter().flatten())
+                    .chain(f.trailing)
+                    .collect();
+                assert_eq!(covered, (0..len).collect::<Vec<_>>());
+            }
+            let expected: Vec<_> = (0..len)
+                .flat_map(|i| {
+                    (i + 1..len)
+                        .filter(move |&j| j - i == width.get())
+                        .map(move |j| [i, j])
+                })
+                .collect();
+            assert_eq!(strided_pairs(len, width).collect::<Vec<_>>(), expected);
+        }
+        for gap in (0..=15).chain([usize::MAX]) {
+            let expected: Vec<_> = (0..len)
+                .flat_map(|i| {
+                    (i + 1..len)
+                        .filter(move |&j| j - i <= gap)
+                        .map(move |j| [i, j])
+                })
+                .collect();
+            assert_eq!(pairs_within(len, gap).collect::<Vec<_>>(), expected);
+        }
+    }
+    assert!(pairs_within(usize::MAX, 0).next().is_none());
+    assert_eq!(
+        pairs_within(usize::MAX, usize::MAX)
+            .take(2)
+            .collect::<Vec<_>>(),
+        [[0, 1], [0, 2]]
+    );
+    assert_eq!(
+        strided_pairs(usize::MAX, NonZeroUsize::new(usize::MAX - 1).unwrap()).collect::<Vec<_>>(),
+        [[0, usize::MAX - 1]]
+    );
+}

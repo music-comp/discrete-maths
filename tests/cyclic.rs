@@ -370,3 +370,35 @@ fn signed_complements_without_narrow_negation() {
         assert_eq!(reverse, u32::from(byte) % 12);
     }
 }
+
+#[test]
+fn translation_orbits_match_wide_reference() {
+    use music_comp_discrete_maths::cyclic::index_orbits;
+    fn gcd(a: usize, b: usize) -> usize {
+        if b == 0 { a } else { gcd(b, a % b) }
+    }
+    for len in 0..=40 {
+        for step in (0..=50).chain([usize::MAX, usize::MAX - 1]) {
+            let orbits = index_orbits(len, step);
+            if len == 0 {
+                assert!(orbits.is_empty());
+                continue;
+            }
+            let count = gcd(len, step);
+            assert_eq!(orbits.len(), count);
+            let mut covered = Vec::new();
+            for (start, orbit) in orbits.iter().enumerate() {
+                assert_eq!(orbit.len(), len / count);
+                assert_eq!(orbit[0], start);
+                assert_eq!(orbit.iter().min(), Some(&start));
+                for (i, &position) in orbit.iter().enumerate() {
+                    let next = ((position as u128 + step as u128) % len as u128) as usize;
+                    assert_eq!(orbit[(i + 1) % orbit.len()], next);
+                    covered.push(position);
+                }
+            }
+            covered.sort_unstable();
+            assert_eq!(covered, (0..len).collect::<Vec<_>>());
+        }
+    }
+}
