@@ -1,0 +1,10 @@
+228 dyad edges, 3294 pairs of edges sharing a dyad, 600 chord edges, 600 both
+vertices 30 edges 228 degree {13: 12, 16: 12, 18: 6}
+E B | C G via [2, 9] -> D⟨5⟩ and C⟨5⟩ pure 2
+E B | C G via [1, 8] -> C♯⟨5 ♯3 ♯4⟩ and C⟨5 ♭3 ♭4⟩ pure 0
+E B | C G via [1, 9] -> C♯⟨5 ♯2 ♯3 ♯4⟩ and C⟨5 ♭3⟩ pure 0
+E B | C G via [2, 8] -> D⟨5 ♭2⟩ and C⟨5 ♭4⟩ pure 0
+E B | C G via [2, 10] -> D⟨5 ♯2⟩ and C⟨5 ♯4⟩ pure 0
+E B | C G via [3, 9] -> D♯⟨5 ♭2 ♭3 ♭4⟩ and C⟨5 ♯3⟩ pure 0
+E B | C G via [3, 10] -> D♯⟨5 ♭3 ♭4⟩ and C⟨5 ♯3 ♯4⟩ pure 0
+pairs 630, lineages 4260, no common neighbours 0
