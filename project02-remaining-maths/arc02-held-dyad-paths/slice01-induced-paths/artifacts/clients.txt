@@ -1,0 +1,28 @@
+Verification directory /var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T//dyad-check.MU0afKDb
+Independent checks in /var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T//independent-dyads.IOsVqkfw
+TOTAL oriented dyads 72 pairs 3648 lineages 26256
+TOTAL oriented dyads 72 pairs 3648 lineages 26256
+PASS 1100 simple graphs, 52725 endpoint queries with noisy duplicate/reversed edges
+PASS 65,536 constructor inputs; 900 ordered graph pairs; 72 oriented parents; partition [228, 48, 39]; 630 disjoint queries and 4260 exact ranked lineages
+C–G / E–B: 7 connectors; D–A uniquely supplies C⟨5⟩ and D⟨5⟩.
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
+7044 ordered queries, 169056 T/I comparisons
+1872 have internal separators, 2208 have additional shortest-only vertices
+C–G held from D–A, illustrative shortest-only case Some((PcDyad([4, 9]), [[PcDyad([2, 9]), PcDyad([3, 9]), PcDyad([4, 9])]], {PcDyad([3, 9])}))
+generic: graphs=1100 subsets=33867 parent_pairs=26705 induced_pairs=251085 error_checks=172634
+C-G D-A to F#-B ordered routes: [[[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]], [[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [6, 10], [6, 11]]]
+music: chords=228 held_views=30 vertex_occurrences=456 edges=600 ordered_pairs=7044 wrap_edges=50 unreachable_pairs=0 error_checks=40356
+Arc02 replay passed

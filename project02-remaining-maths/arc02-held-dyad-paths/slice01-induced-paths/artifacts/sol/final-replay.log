@@ -1,0 +1,32 @@
+d289b5e39af572d84fdafc9ba6f81d337f7ff028
+a14d71d15e627f5c074773c4616fb349b5ec3640
+     Locking 24 packages to latest Rust 1.95.0 compatible versions
+   Compiling held-arc02-independent-oracle v0.0.0 (/private/tmp/held02.GRHCv0YT/sol/review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/client)
+    Finished `release` profile [optimized] target(s) in 0.82s
+     Running `review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/target/release/held-arc02-independent-oracle`
+generic: graphs=1100 subsets=33867 parent_pairs=26705 induced_pairs=251085 error_checks=172634
+C-G D-A to F#-B ordered routes: [[[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]], [[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [6, 10], [6, 11]]]
+music: chords=228 held_views=30 vertex_occurrences=456 edges=600 ordered_pairs=7044 wrap_edges=50 unreachable_pairs=0 error_checks=40356
+   Compiling held-arc02-independent-oracle v0.0.0 (/private/tmp/held02.GRHCv0YT/sol/review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/client)
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running `review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/target/release/provider-readme`
+   Compiling held-arc02-independent-oracle v0.0.0 (/private/tmp/held02.GRHCv0YT/sol/review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/client)
+    Finished `release` profile [optimized] target(s) in 0.24s
+     Running `review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/target/release/held-readme`
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
+   Compiling held-arc02-independent-oracle v0.0.0 (/private/tmp/held02.GRHCv0YT/sol/review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/client)
+    Finished `release` profile [optimized] target(s) in 0.22s
+     Running `review/d289b5e39af572d84fdafc9ba6f81d337f7ff028_a14d71d15e627f5c074773c4616fb349b5ec3640/target/release/held-guide`
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
