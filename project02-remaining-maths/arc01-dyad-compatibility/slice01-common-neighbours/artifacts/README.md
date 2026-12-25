@@ -33,3 +33,5 @@ The preparation above defaults to ordinary dependency fetching. For the offline 
 - [diagnostics.py](diagnostics.py) inspects the retained profile with its matching LLVM tools. The script lists affected functions so coverage warnings can be distinguished from failed tests or missing application measurements.
 
 These programmes belong to Project02 and its paired Project09. The original research files and earlier project gates retain their original pins. No project-wide acceptance follows from this replay.
+
+The arc reviewer supplied [compose.rs](compose.rs) as a separate test of the integrated pair. It reconstructs a provider graph from public chord edges, checks all 900 intersections, then reconciles parent families and ranked lineages. The independent script runs it last.

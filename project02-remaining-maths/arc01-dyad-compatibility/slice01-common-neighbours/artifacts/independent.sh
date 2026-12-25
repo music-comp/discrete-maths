@@ -19,3 +19,4 @@ probe "$2" legacy-baseline after
 cmp "$out/before.txt" "$out/after.txt"
 probe "$2" graph-check graphs
 probe "$2" public-check catalogue
+probe "$2" compose composition

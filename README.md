@@ -1,5 +1,7 @@
 # The Discrete Mathematics of Music
 
+**[Project02 · Extract the remaining mathematics](project02-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, closed locally](project02-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Ledger](project02-remaining-maths/ledger.md)
+
 **[Paired fixes completed locally](project01-extract-general-maths/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project01-extract-general-maths/backlog.md)
 
 The six extraction arcs and the full fixes pass are complete locally. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). Project acceptance and registry delivery remain open.

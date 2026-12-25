@@ -26,7 +26,11 @@ Apple silicon, Bash, locked Cargo workspaces, separate homes, targets and copied
 
 Both compilers passed formatting, denied-warning lint and rustdoc, including the six mt lint configurations. Each ran both changed README examples and the library guide example, and checked 67 line links including 41 named targets. No manifest or lockfile changes. Cargo metadata, normal tree and all four provider references in three tracked files agree.
 
-Stable provider line coverage was 844/887 (95.15%). The eight LLVM profile hash messages referred to petgraph, hashbrown and foldhash. The native mt-rs coverage gate is still running.
+Stable provider line coverage reached 844/887 (95.15%). Eight LLVM profile hash diagnostics named petgraph, hashbrown and foldhash functions. The integrated mt-rs coverage gate passed at 8,694/9,024 (96.34%) including **86/86 executable lines** in dyad_space.rs. The five integrated diagnostics named memchr count_raw. Neither dump identified a function in either library.
+
+A complete second make coverage-check used the actual local provider, a clean export of the same mt-rs commit, CARGO_INCREMENTAL=0, CARGO_PROFILE_TEST_DEBUG=0 and RUST_TEST_THREADS=2 in a private build. It reported 8,694/9,025 (96.33%) with no hash diagnostics. Both builds exceed the native 90% gate. Single-thread LLVM JSON exports show 234 covered graph lines in both, with 257 versus 258 measured. Only the second export includes the unexecuted i < j filter region at graph.rs line 169, columns 37–42. This matches the [earlier measurement finding](../../../../project01-extract-general-maths/backlog.md#dm-03--verify-coverage-accounting). No test was skipped to obtain the second measurement.
+
+The normal replay exited zero on both compilers. The coordinator compared all 20 provider and 198 adopter tracked files on both integrated branches byte for byte with each tested source export.
 
 ## Output comparisons
 
