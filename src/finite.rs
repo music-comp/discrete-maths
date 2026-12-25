@@ -374,3 +374,6 @@ mod tests {
         assert_eq!(combinations.next(), None);
     }
 }
+
+mod actions;
+pub use actions::{ChainError, OrbitIndex, try_chain};

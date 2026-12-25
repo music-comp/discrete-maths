@@ -263,3 +263,23 @@ fn main() {
     assert_eq!(index_orbits(6, 2), [vec![0, 2, 4], vec![1, 3, 5]]);
 }
 ```
+
+## Signed distances and finite actions
+
+A half-turn has two equally short directions. Choose its sign explicitly.
+An index stores the distinct images supplied for each label, and a chain
+stops as soon as a partial operation fails.
+
+```rust
+use music_comp_discrete_maths::cyclic::{centred_distance, HalfTurn};
+use music_comp_discrete_maths::finite::{try_chain, OrbitIndex};
+
+fn main() {
+    assert_eq!(centred_distance(12, 0, 6, HalfTurn::Negative), Ok(-6));
+    let index = OrbitIndex::new([("even", 0), ("odd", 1)], |&n| [n, n + 2, n + 4]);
+    assert_eq!(index.lookup(&4), Some(&"even"));
+    assert_eq!(index.invariant(&"odd", |n| n % 2), Some(1));
+    let trace = try_chain(1_i32, [2, 3], |s, n| s.checked_add(n).ok_or("overflow")).unwrap();
+    assert_eq!(trace, [1, 3, 6]);
+}
+```

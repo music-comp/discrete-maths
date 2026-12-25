@@ -311,3 +311,41 @@ pub fn index_orbits(len: usize, step: usize) -> Vec<Vec<usize>> {
     }
     orbits
 }
+
+/// Choose the sign of an exact half-turn on an even circle.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HalfTurn {
+    /// Return the negative half-period.
+    Negative,
+    /// Return the positive half-period.
+    Positive,
+}
+
+/// Measure the shortest signed displacement from `from` to `to`.
+///
+/// An exact half-turn follows `tie`. Equal endpoints return zero. The
+/// calculation takes constant time and accepts the full `u32` period range.
+///
+/// # Errors
+/// Returns the same validation errors, in the same order, as
+/// [`forward_distance`].
+///
+/// # Examples
+/// ```
+/// use music_comp_discrete_maths::cyclic::{centred_distance, HalfTurn};
+/// assert_eq!(centred_distance(12, 0, 6, HalfTurn::Negative)?, -6);
+/// assert_eq!(centred_distance(12, 0, 6, HalfTurn::Positive)?, 6);
+/// assert_eq!(centred_distance(12, 11, 1, HalfTurn::Negative)?, 2);
+/// # Ok::<(), music_comp_discrete_maths::cyclic::CycleError>(())
+/// ```
+pub fn centred_distance(period: u32, from: u32, to: u32, tie: HalfTurn) -> Result<i64, CycleError> {
+    let forward = forward_distance(period, from, to)?;
+    let backward = period - forward;
+    Ok(
+        if forward < backward || (forward == backward && tie == HalfTurn::Positive) {
+            i64::from(forward)
+        } else {
+            -i64::from(backward)
+        },
+    )
+}
