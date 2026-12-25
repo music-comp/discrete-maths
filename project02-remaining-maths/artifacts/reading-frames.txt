@@ -1,0 +1,8 @@
+Step 7: 12 roots, two disjoint cycles of six per root, 12 distinct pure edges
+Step 5: 12 roots, two disjoint cycles of six per root, 12 distinct pure edges
+Pure window starting at 0: [0, 7] + [2, 9]
+Pure window starting at 7: [2, 7] + [4, 9]
+Pure window starting at 2: [2, 9] + [4, 11]
+Pure window starting at 9: [4, 9] + [6, 11]
+Sextet, formal pairings against C G: ["pure", "altered", "outside", "altered"]
+Exercise, all pure event pairs: [(1, 6), (2, 3), (3, 5), (4, 6)]

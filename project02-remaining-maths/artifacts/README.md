@@ -4,6 +4,14 @@
 
 [What remains in mt-rs](remaining-maths.md) · [Rust verifier](dyad-graph.rs) · [Replay](replay.sh) · [Expected output](expected.txt) · [Earlier dyad study](../../artifacts/02-dyads-and-symmetry.md)
 
+## Read the dyad studies
+
+1. [Dyadic reading frames in Open Tone Harmony](dyadic-reading-frames.md) develops the three agreed propositions, the overlap bound, harmony across time, two pure hexagons and the vertical and horizontal readings of Duncan’s woodwind sextet.
+2. [DyadSpace as a first-class representation](dyad-space.md) describes the proposed mt-rs API and the decomposition of 600 moves into 30 fixed-dyad graphs. [Rust experiment](fixed-dyad.rs) · [All eight paths and connectivity test](fixed-dyad.txt).
+3. [How long can a harmony take to come into existence?](how-long.md) gives the compositional exercise, a six-bar duet and two listening studies. [Rust check of frames, landmarks and event pairs](reading-frames.rs) · [Output](reading-frames.txt).
+
+## Two fifths and a missing pair
+
 Play **C G D A**, then **D A E B**. You can leave D and A sounding throughout. The first chord contributes C G, the second contributes E B. Put those two outside pairs together and you have the two fifths that anchored Duncan McGreggor’s woodwind sextet.
 
 Now ask two different questions.
@@ -122,3 +130,5 @@ REPLAY_CACHE="$HOME/.cargo" RUSTUP_TOOLCHAIN=stable bash replay.sh "$dm" "$mt"
 | [mt-rs](https://github.com/music-comp/mt-rs/tree/e0481968d9b093d381e169a0305c89e002a05259) | e0481968d9b093d381e169a0305c89e002a05259 |
 
 On 25 December 2026, Rust 1.95.0 stable with a copied offline cache and Rust 1.91.0 with a fresh home both reproduced the full transcript. This is a local research replay. No library API or production code changed.
+
+The same replay now compiles all three probes with warnings treated as errors. It compares each transcript byte for byte and stops on any disagreement. [fixed-dyad.rs](fixed-dyad.rs) preserves the original fixed-pair exploration formatted with rustfmt. Its [output](fixed-dyad.txt) lists sorted pitch classes with C = 0 and includes the endpoints in the isolation test. [reading-frames.rs](reading-frames.rs) checks the new examples against the same pinned catalogue. Its [output](reading-frames.txt) numbers the six musical events from 1. The extended replay passed locally with Rust 1.91.0 using a private offline cache.

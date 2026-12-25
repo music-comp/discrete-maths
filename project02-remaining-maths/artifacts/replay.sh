@@ -35,10 +35,16 @@ cargo build --manifest-path mt/Cargo.toml --locked --lib -p music-comp-mt
 deps="$CARGO_TARGET_DIR/debug/deps"
 maths=("$deps"/libmusic_comp_discrete_maths-*.rlib)
 [[ ${#maths[@]} == 1 && -f "${maths[0]}" ]]
-rustc --edition 2021 -D warnings -L "dependency=$deps" \
-    --extern "music_comp_mt=$CARGO_TARGET_DIR/debug/libmusic_comp_mt.rlib" \
-    --extern "music_comp_discrete_maths=${maths[0]}" \
-    "$here/dyad-graph.rs" -o check
-./check | tee observed.txt
-diff -u "$here/expected.txt" observed.txt
-echo "PASS. All ordered lineage comparisons and the complete transcript agree." >&2
+for probe in dyad-graph fixed-dyad reading-frames; do
+    case "$probe" in
+        dyad-graph) expected=expected.txt; observed=observed.txt ;;
+        *) expected="$probe.txt"; observed="$probe-observed.txt" ;;
+    esac
+    rustc --edition 2021 -D warnings -L "dependency=$deps" \
+        --extern "music_comp_mt=$CARGO_TARGET_DIR/debug/libmusic_comp_mt.rlib" \
+        --extern "music_comp_discrete_maths=${maths[0]}" \
+        "$here/$probe.rs" -o "$probe"
+    "./$probe" | tee "$observed"
+    diff -u "$here/$expected" "$observed"
+    echo "PASS. $probe agrees with $expected." >&2
+done
