@@ -83,7 +83,7 @@ pub struct IndexFrame {
 #[must_use]
 pub fn finite_groups(len: usize, width: NonZeroUsize, offset: usize) -> IndexFrame {
     let start = offset.min(len);
-    let count = (len - start) / width.get();
+    let count = (len - start) / width;
     let end = start + count * width.get();
     let groups = (0..count)
         .map(|i| {
