@@ -1,0 +1,8 @@
+# Arc03 ledger
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+|---|---|---|---|---|---|---|---|
+| DA01 | Slice01 verified | Review the four child rows and bound commits, evidence, failures and follow-through. | correctness-grade | Slice01 | open | | |
+| DA02 | Cross-library composition | Run fresh consumer on exact integrated pair. Check the 24 generators, windows, landmarks, exercise and provenance. | correctness-grade | Project DP03 | open | | |
+| DA03 | Local delivery | Review actual dependency and gate evidence, CLI and regression fixtures, coverage and staged packages. Separate registry limits. | correctness-grade | Project gates | open | | |
+| DA04 | Completeness | Account for scope, decisions and corrections. Carry findings to the project with independent verification and retrospective. | correctness-grade | Framework | open | | |
