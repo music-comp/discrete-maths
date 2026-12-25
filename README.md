@@ -190,6 +190,21 @@ assert_eq!(routes.shortest_paths(0, 3).unwrap(), [vec![0, 1, 3], vec![0, 2, 3]])
 assert_eq!(routes.passing_points(0, 3).unwrap(), [1, 2]);
 ```
 
+Restrict a route map to selected stations. Local indices follow sorted parent
+indices, including isolated stations.
+
+```rust
+use music_comp_discrete_maths::graph::Graph;
+
+let routes = Graph::new(5, &[(0, 1), (1, 3), (0, 2), (2, 3)]).unwrap();
+let subset = routes.induced_subgraph(&[3, 1, 0, 4, 1]).unwrap();
+assert_eq!(subset.parent_vertices(), [0, 1, 3, 4]);
+assert_eq!(subset.local_index(3), Some(2));
+assert_eq!(subset.graph().shortest_paths(0, 2).unwrap(), [vec![0, 1, 2]]);
+assert_eq!(routes.separators_between(0, 3).unwrap(), Some(vec![]));
+assert_eq!(subset.graph().separators_between(0, 2).unwrap(), Some(vec![1]));
+```
+
 Distances and paths remain available when a path count exceeds `u64`.
 Counting and betweenness return an error on overflow. Eccentricity and diameter
 use the largest finite distance, and the center minimizes finite eccentricity.

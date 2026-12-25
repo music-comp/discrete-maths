@@ -6,10 +6,10 @@
 
 use petgraph::{
     Undirected,
-    algo::{all_simple_paths, connected_components, dijkstra},
+    algo::{all_simple_paths, astar, connected_components, dijkstra, has_path_connecting},
     csr::Csr,
     graph::{DiGraph, NodeIndex},
-    visit::Bfs,
+    visit::{Bfs, NodeFiltered},
 };
 use std::{
     collections::{BTreeMap, hash_map::RandomState},
@@ -75,6 +75,30 @@ pub struct Graph {
     csr: Csr<(), (), Undirected, usize>,
 }
 
+/// A compact induced graph with a reversible mapping to its parent indices.
+#[derive(Debug, Clone)]
+pub struct InducedGraph {
+    graph: Graph,
+    parent_vertices: Vec<usize>,
+}
+
+impl InducedGraph {
+    /// Parent indices in ascending order, indexed by local vertex.
+    pub fn parent_vertices(&self) -> &[usize] {
+        &self.parent_vertices
+    }
+
+    /// Local index of a selected parent vertex, or `None` when absent.
+    pub fn local_index(&self, parent: usize) -> Option<usize> {
+        self.parent_vertices.binary_search(&parent).ok()
+    }
+
+    /// The compact graph, including selected isolates.
+    pub fn graph(&self) -> &Graph {
+        &self.graph
+    }
+}
+
 impl Graph {
     /// Build a graph with all `vertex_count` positions, including isolates.
     /// Duplicate edges in either orientation are ignored.
@@ -111,6 +135,74 @@ impl Graph {
             }
         }
         Self { csr }
+    }
+
+    /// Restrict the graph to the supplied vertices, retaining all edges between them.
+    ///
+    /// Repeated vertices are ignored. Local indices follow ascending parent order.
+    ///
+    /// # Errors
+    /// Returns the first invalid vertex in input order.
+    pub fn induced_subgraph(&self, vertices: &[usize]) -> Result<InducedGraph, GraphError> {
+        for &vertex in vertices {
+            self.validate(vertex)?;
+        }
+        let mut parent_vertices = vertices.to_vec();
+        parent_vertices.sort_unstable();
+        parent_vertices.dedup();
+        let mut csr = Csr::with_nodes(parent_vertices.len());
+        for (local, &parent) in parent_vertices.iter().enumerate() {
+            for &neighbour in self.csr.neighbors_slice(parent) {
+                if let Ok(other) = parent_vertices.binary_search(&neighbour)
+                    && local < other
+                {
+                    csr.add_edge(local, other, ());
+                }
+            }
+        }
+        Ok(InducedGraph {
+            graph: Graph { csr },
+            parent_vertices,
+        })
+    }
+
+    /// Individually unavoidable internal vertices, in ascending order.
+    ///
+    /// Returns `None` for disconnected endpoints and an empty list for identical
+    /// endpoints or when no single internal vertex separates them. Longer
+    /// bypasses count. A single petgraph witness path limits the candidates,
+    /// since every separator must lie on that path. Each candidate is tested
+    /// by filtered reachability. This uses at most path-length reachability
+    /// searches, each O(V + E), in addition to the witness search.
+    ///
+    /// # Errors
+    /// Returns an error for an invalid source or target, in that order.
+    pub fn separators_between(
+        &self,
+        source: usize,
+        target: usize,
+    ) -> Result<Option<Vec<usize>>, GraphError> {
+        self.validate(source)?;
+        self.validate(target)?;
+        if source == target {
+            return Ok(Some(Vec::new()));
+        }
+        let Some((_, path)) = astar(&self.csr, source, |v| v == target, |_| 1usize, |_| 0usize)
+        else {
+            return Ok(None);
+        };
+        let mut separators = Vec::new();
+        for vertex in path {
+            if vertex == source || vertex == target {
+                continue;
+            }
+            let filtered = NodeFiltered::from_fn(&self.csr, |v: usize| v != vertex);
+            if !has_path_connecting(&filtered, source, target, None) {
+                separators.push(vertex);
+            }
+        }
+        separators.sort_unstable();
+        Ok(Some(separators))
     }
 
     /// Number of vertices, including isolates.
