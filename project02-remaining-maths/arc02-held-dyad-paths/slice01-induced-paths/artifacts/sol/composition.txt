@@ -1,0 +1,44 @@
+     Locking 24 packages to latest Rust 1.95.0 compatible versions
+Real adopter dependency: /private/tmp/held02.GRHCv0YT/arc-review/mt/crates/mt/Cargo.toml -> /private/tmp/held02.GRHCv0YT/arc-review/dm/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 4.44s
+     Running `target/release/held-arc02-composition-review`
+generic: graphs=1100 subsets=33867 parent_pairs=26705 induced_pairs=251085 error_checks=172634
+C-G D-A to F#-B ordered routes: [[[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [5, 11], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]], [[2, 9], [2, 10], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [3, 10], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [4, 10], [5, 10], [6, 10], [6, 11]], [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [6, 10], [6, 11]]]
+music: chords=228 held_views=30 vertex_occurrences=456 edges=600 ordered_pairs=7044 wrap_edges=50 unreachable_pairs=0 error_checks=40356
+     Running `target/release/held`
+Route [[2, 9], [3, 9], [4, 9]]
+Route [[2, 9], [2, 10], [3, 10], [4, 10], [4, 9]]
+Route [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]]
+Eight routes over C–G. F–B♭ alone separates D–A from B–F♯.
+    Finished `release` profile [optimized] target(s) in 0.35s
+     Running `target/release/symmetry`
+7044 ordered queries, 169056 T/I comparisons
+1872 have internal separators, 2208 have additional shortest-only vertices
+C–G held from D–A, illustrative shortest-only case Some((PcDyad([4, 9]), [[PcDyad([2, 9]), PcDyad([3, 9]), PcDyad([4, 9])]], {PcDyad([3, 9])}))
+   Compiling held-arc02-composition-review v0.0.0 (/private/tmp/held02.GRHCv0YT/arc-review/client)
+    Finished `release` profile [optimized] target(s) in 0.13s
+     Running `target/release/provider-readme`
+   Compiling held-arc02-composition-review v0.0.0 (/private/tmp/held02.GRHCv0YT/arc-review/client)
+    Finished `release` profile [optimized] target(s) in 0.21s
+     Running `target/release/held-readme`
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
+   Compiling held-arc02-composition-review v0.0.0 (/private/tmp/held02.GRHCv0YT/arc-review/client)
+    Finished `release` profile [optimized] target(s) in 0.21s
+     Running `target/release/held-guide`
+[48, 55, 62, 69]
+[48, 55, 63, 69]
+[48, 55, 64, 69]
+[48, 55, 65, 69]
+[48, 55, 65, 70]
+[48, 55, 65, 71]
+[48, 55, 66, 71]
+15 voicings, 3 sustained C–G spans, 24 beats, 18 seconds
+15 voicings, 3 sustained C–G spans, 24 beats, 18 seconds
+865526731919c8badba331129053246302ac1efb013710ba8f93d6988d79206d  study.mid
+Fresh Arc02 integrated composition passed

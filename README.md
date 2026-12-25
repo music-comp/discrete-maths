@@ -1,6 +1,6 @@
 # The Discrete Mathematics of Music
 
-**[Project02 · Extract the remaining mathematics](project02-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, closed locally](project02-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Ledger](project02-remaining-maths/ledger.md)
+**[Project02 · Extract the remaining mathematics](project02-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, pushed](project02-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Arc02 · Held dyad paths, closed locally](project02-remaining-maths/arc02-held-dyad-paths/closing-report.md) · [Ledger](project02-remaining-maths/ledger.md)
 
 **[Paired fixes completed locally](project01-extract-general-maths/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project01-extract-general-maths/backlog.md)
 
