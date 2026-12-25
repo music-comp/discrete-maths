@@ -84,4 +84,5 @@ if [[ "${COVERAGE:-}" == yes ]]; then
     python3 "$prior/diagnostics.py" "$coverage_dir/target/llvm-cov-target"
 fi
 python3 "$here/study.py" package.log study.mid
-python3 "$here/check-study.py" study.midecho "Arc02 replay passed"
+python3 "$here/check-study.py" study.mid
+echo "Arc02 replay passed"
