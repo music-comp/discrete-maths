@@ -16,3 +16,5 @@ pub mod traversal;
 pub mod graph;
 
 pub mod optimisation;
+
+pub mod geometry;

@@ -1,7 +1,8 @@
 //! Ordered, fixed-size traversals and their signed displacements.
 //!
 //! Order and repeated coordinates are retained. The operations use fixed arrays
-//! and allocate no heap memory.
+//! and use no heap memory for fixed-array operations. Directed paths use
+//! a graph and allocate during path search.
 
 use crate::cyclic::{CycleError, cyclic_gaps, translate_with_carry};
 
@@ -179,4 +180,65 @@ pub fn uniform_shift(before: &[i64], after: &[i64]) -> Option<i64> {
         .zip(after)
         .all(|(&a, &b)| a.checked_add(shift) == Some(b))
         .then_some(shift)
+}
+
+/// A directed graph on indexed positions, with lazy lexical full-visit paths.
+///
+/// Edges are evaluated once at construction, using O(N²) space and time
+/// in the worst case. Enumerating paths can take factorial time. Self-edges
+/// are unnecessary because a path visits each position exactly once.
+#[derive(Debug)]
+pub struct DirectedPaths<const N: usize> {
+    graph: petgraph::graph::DiGraph<(), (), usize>,
+    source: petgraph::graph::NodeIndex<usize>,
+    sink: petgraph::graph::NodeIndex<usize>,
+}
+
+impl<const N: usize> DirectedPaths<N> {
+    /// Build the graph using the directed predicate on distinct positions.
+    pub fn new(mut edge: impl FnMut(usize, usize) -> bool) -> Self {
+        use petgraph::graph::DiGraph;
+        let mut graph = DiGraph::<(), (), usize>::default();
+        let nodes: Vec<_> = (0..N).map(|_| graph.add_node(())).collect();
+        let source = graph.add_node(());
+        let sink = graph.add_node(());
+        // Petgraph visits outgoing edges in reverse insertion order.
+        for i in (0..N).rev() {
+            graph.add_edge(source, nodes[i], ());
+        }
+        if N == 0 {
+            graph.add_edge(source, sink, ());
+        }
+        for i in 0..N {
+            graph.add_edge(nodes[i], sink, ());
+            for j in (0..N).rev() {
+                if i != j && edge(i, j) {
+                    graph.add_edge(nodes[i], nodes[j], ());
+                }
+            }
+        }
+        Self {
+            graph,
+            source,
+            sink,
+        }
+    }
+
+    /// Iterate over full-visit paths in lexical index order.
+    pub fn paths(&self) -> impl Iterator<Item = [usize; N]> + '_ {
+        use std::collections::hash_map::RandomState;
+        petgraph::algo::all_simple_paths::<Vec<_>, _, RandomState>(
+            &self.graph,
+            self.source,
+            self.sink,
+            N,
+            Some(N),
+        )
+        .map(|path| std::array::from_fn(|i| path[i + 1].index()))
+    }
+
+    /// Return the first full-visit path without generating later paths.
+    pub fn first(&self) -> Option<[usize; N]> {
+        self.paths().next()
+    }
 }

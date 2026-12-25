@@ -171,6 +171,32 @@ assert_eq!(walk(16, 10, [4, 3, 3, 6]).unwrap(), [14, 1, 4, 10]);
 assert_eq!(walk(12, 0, [7, 7, 7]).unwrap(), [7, 2, 9]);
 ```
 
+### Directed full visits and ordered lifts
+
+The graph enumerates admissible paths in index order. The first path is
+available without storing the other paths.
+
+```rust
+use music_comp_discrete_maths::traversal::DirectedPaths;
+
+let ascending_routes = DirectedPaths::<3>::new(|a, b| b == a + 1);
+assert_eq!(ascending_routes.first(), Some([0, 1, 2]));
+assert_eq!(ascending_routes.paths().count(), 1);
+```
+
+Projection preserves the order and multiplicity of coordinates. A complete
+cycle of four strict lifts moves each of four distinct residues by a period.
+
+```rust
+use music_comp_discrete_maths::geometry::{lift_steps, project};
+use music_comp_discrete_maths::traversal::Direction;
+
+let forward_trace = lift_steps(12, [7, 0, 9, 2], Direction::Forward, -24..=48, 4).unwrap();
+assert_eq!(forward_trace[1], [9, 2, 12, 7]);
+assert_eq!(forward_trace[4], [19, 12, 21, 14]);
+assert_eq!(project(12, forward_trace[1]).unwrap(), [9, 2, 0, 7]);
+```
+
 ## Indexed graphs
 
 An undirected graph can model stations connected by direct routes. Vertex
