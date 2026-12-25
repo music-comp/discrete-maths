@@ -182,6 +182,7 @@ use music_comp_discrete_maths::graph::Graph;
 
 let routes = Graph::new(5, &[(0, 1), (0, 2), (1, 3), (2, 3)]).unwrap();
 assert_eq!(routes.neighbors(0), Some([1, 2].as_slice()));
+assert_eq!(routes.common_neighbors(1, 2), Some(vec![0, 3]));
 assert_eq!(routes.distance(0, 3).unwrap(), Some(2));
 assert_eq!(routes.distance(0, 4).unwrap(), None);
 assert_eq!(routes.distances_and_counts_from(0).unwrap().counts, [1, 1, 1, 2, 0]);
@@ -195,7 +196,10 @@ use the largest finite distance, and the center minimizes finite eccentricity.
 Betweenness excludes endpoints and uses the full vertex count for normalization.
 
 The graph stores adjacency in petgraph's compressed sparse row representation.
-Its public interface uses stable integer positions. Unit-cost Dijkstra supplies
+Its public interface uses stable integer positions. Common-neighbour queries
+intersect two borrowed sorted slices in O(deg(a)+deg(b)) time and allocate only
+the result. Invalid indices return None, and equal indices return their own
+neighbours. Unit-cost Dijkstra supplies
 distance labels, breadth-first traversal determines predecessor order, and a
 temporary directed acyclic graph supports shortest-path enumeration and
 counting. Enumeration can produce exponentially many paths.

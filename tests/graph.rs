@@ -250,6 +250,14 @@ fn exhaustive_simple_graphs_through_five() {
                 let counts = g.distances_and_counts_from(s).unwrap();
                 assert_eq!(counts.distances, dist[s]);
                 for (t, &target_distance) in dist[s].iter().enumerate() {
+                    let common: Vec<_> = (0..n)
+                        .filter(|&v| adj[s].contains(&v) && adj[t].contains(&v))
+                        .collect();
+                    assert_eq!(
+                        g.common_neighbors(s, t),
+                        Some(common),
+                        "n={n} mask={mask} {s},{t}"
+                    );
                     let expected = independent_paths(&adj, s, t);
                     let paths = g.shortest_paths(s, t).unwrap();
                     assert_eq!(
@@ -347,4 +355,17 @@ fn empty_singleton_and_disconnected_conventions() {
         disconnected.betweenness_centrality().unwrap(),
         [0.0, 1.0 / 3.0, 0.0, 0.0]
     );
+}
+
+#[test]
+fn common_neighbors_invalid_and_repeated_edges() {
+    let g = Graph::new(5, &[(0, 1), (1, 0), (0, 2), (2, 3), (1, 3), (3, 1)]).unwrap();
+    assert_eq!(g.common_neighbors(0, 3), Some(vec![1, 2]));
+    assert_eq!(g.common_neighbors(3, 0), Some(vec![1, 2]));
+    assert_eq!(g.common_neighbors(0, 0), Some(vec![1, 2]));
+    assert_eq!(g.common_neighbors(4, 4), Some(vec![]));
+    assert_eq!(g.common_neighbors(0, 4), Some(vec![]));
+    assert_eq!(g.common_neighbors(5, 0), None);
+    assert_eq!(g.common_neighbors(0, usize::MAX), None);
+    assert_eq!(Graph::new(0, &[]).unwrap().common_neighbors(0, 0), None);
 }

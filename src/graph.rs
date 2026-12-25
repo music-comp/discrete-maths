@@ -142,6 +142,28 @@ impl Graph {
         (vertex < self.vertex_count()).then(|| self.csr.neighbors_slice(vertex))
     }
 
+    /// Return the ascending common neighbours of two vertices.
+    ///
+    /// Returns `None` if either index is invalid. Equal vertices return their
+    /// own neighbours. Intersects the borrowed CSR slices in O(deg(a)+deg(b))
+    /// time, allocating only the result.
+    pub fn common_neighbors(&self, a: usize, b: usize) -> Option<Vec<usize>> {
+        let (mut left, mut right) = (self.neighbors(a)?, self.neighbors(b)?);
+        let mut common = Vec::new();
+        while let (Some(&x), Some(&y)) = (left.first(), right.first()) {
+            match x.cmp(&y) {
+                std::cmp::Ordering::Less => left = &left[1..],
+                std::cmp::Ordering::Greater => right = &right[1..],
+                std::cmp::Ordering::Equal => {
+                    common.push(x);
+                    left = &left[1..];
+                    right = &right[1..];
+                }
+            }
+        }
+        Some(common)
+    }
+
     /// Iterate unique edges `(i, j)`, with `i < j`, in lexicographic order.
     pub fn edges(&self) -> impl Iterator<Item = (usize, usize)> + '_ {
         self.arcs().filter(|(i, j)| i < j)
