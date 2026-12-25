@@ -1,5 +1,7 @@
 # Slice01 retrospective · discrete-maths
 
+> **Archive note from the coordinator.** The review below uses the original temporary workspace names. The paths under sol and final, including relative paths to logs, refer to that run. The name slice-verify.md denotes [the verification record](cdc-verification.md). See [results](artifacts/results.md) and [tested replay instructions](artifacts/README.md) for the durable evidence and the independent clients.
+
 Sol, 25 December 2026. The cutoff covers provider `1bfa7ed4e06366917add1433532d7e6c285614d9`, adopter `20208ff39f0d3c8e5981d9ac38ea552891f9ca47`. Independent focused verification is complete. The final delivery matrix has been inspected and reconciled. This is analysis of the observed slice, not evidence that this contributor arrangement is generally more effective.
 
 The intended result was a reusable centred cyclic displacement, caller-supplied image index and fallible chain with real musical adoption. The reviewed pair supplies those capabilities. The retained oracle reproduces arithmetic extremes, index edge cases, error preservation and actual musical graph use. DS01–04 now have reproduced or reconciled evidence in `slice-verify.md`. Arc composition and canonical local delivery have not been accepted by this context.

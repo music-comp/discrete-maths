@@ -1,5 +1,7 @@
 # Slice01 independent verification · discrete-maths
 
+> **Archive note from the coordinator.** The review below uses the original temporary workspace names. The paths under sol and final, including relative paths to logs, refer to that run. The name slice-verify.md denotes the present cdc-verification.md. See [results](artifacts/results.md) and [tested replay instructions](artifacts/README.md) for the durable evidence and the independent clients.
+
 Sol, 25 December 2026. **Slice implementation and local delivery review pass. All four rows are done with reproduced or reconciled evidence.** This is slice review, not the integrated Arc04 gate or acceptance of later work.
 
 Reviewed provider `1bfa7ed4e06366917add1433532d7e6c285614d9` against `5be77b7b7c152044044c8aa820a12455f922ac6e`, paired with adopter `20208ff39f0d3c8e5981d9ac38ea552891f9ca47`. Read both projects' arc and slice contracts/ledgers, all initial and iteration01/02 prompts, changed provider source/tests/README and adopter source/docs diffs, and relevant callers. No implementation or canonical edits by this reviewer.
