@@ -3,6 +3,22 @@ The Discrete Mathematics of Music
 
 A small Rust library for positive forward distances and single-turn cyclic traversals. Its coordinates can describe pitch classes, rhythmic pulses or any equally spaced positions on a circle.
 
+## Finite choices and tied maxima
+
+Repeated rows retain their source positions, while a repeated key within
+one row contributes only one incidence. Maxima retain every tying position.
+
+```rust
+// choice-incidence-example
+use music_comp_discrete_maths::choice::{max_positions, IncidenceIndex};
+
+let index = IncidenceIndex::new([vec![0, 7, 2, 9, 0], vec![0, 5, 10, 3]]);
+assert_eq!(index.row_count(), 2);
+assert_eq!(index.positions(&0), [0, 1]);
+assert_eq!(index.positions(&7), [0]);
+assert_eq!(max_positions(&[7, 2, 7]), [0, 2]);
+```
+
 ## Notes in order and as a set
 
 C G D A has pitch classes 0, 7, 2, 9. Reading the notes in their supplied order gives three forward gaps of 7. Equal endpoints make a full turn, so a repeated pitch class gives 12.

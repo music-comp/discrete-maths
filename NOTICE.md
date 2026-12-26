@@ -114,3 +114,14 @@ and [positional chord movement](https://github.com/music-comp/mt-rs/blob/24226d8
 The checked ranked-path operation generalises his
 [harmonization Viterbi](https://github.com/music-comp/mt-rs/blob/24226d8cda266404ed5bc38cf1ba947bc31a769c/crates/mt/src/harmonize/viterbi.rs).
 The musical witnesses remain in mt-rs and retain the MIT notices above.
+
+## Finite choice and tied extrema
+
+The independently written incidence index and tied maxima generalise the
+ordered candidate selection, distance buckets and orbit maxima in Duncan
+McGreggor's [harmonization candidates](https://github.com/music-comp/mt-rs/blob/3f873eb2b849ec1ae3678ae3febfdf7c19613aef/crates/mt/src/harmonize/candidates.rs),
+[geodesic distribution](https://github.com/music-comp/mt-rs/blob/3f873eb2b849ec1ae3678ae3febfdf7c19613aef/crates/mt/src/quintal/geodesics.rs)
+and [quartal centrality](https://github.com/music-comp/mt-rs/blob/3f873eb2b849ec1ae3678ae3febfdf7c19613aef/crates/mt/src/quartal/centrality.rs).
+The [pivot chord join](https://github.com/music-comp/mt-rs/blob/3f873eb2b849ec1ae3678ae3febfdf7c19613aef/crates/mt/src/harmony/pivot.rs)
+supplies an additional equality-join witness. Musical ordering and chord
+construction remain with mt-rs. The MIT notices above remain applicable.

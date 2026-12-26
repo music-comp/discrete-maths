@@ -18,3 +18,5 @@ pub mod graph;
 pub mod optimisation;
 
 pub mod geometry;
+
+pub mod choice;
