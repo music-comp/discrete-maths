@@ -1,0 +1,10 @@
+C–G / E–B: 7 connectors; D–A alone gives two pure stacks
+Hold C–G: 8 shortest routes of 6 moves; F–B♭ separates endpoints
+One route: [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]]
+Timed C–G / E–B has no chord or overlap; D–A is inferred before its attack
+Two finite frames from seven fifth-chain notes; 2 stride-two readings
+I9 reverses the stack, exchanging open duals. First legal path [0, 7, 2, 9]; four lifts return one octave higher
+Harmonisation 1: movement 34, voices [[44, 49, 58, 62], [46, 51, 61, 69], [46, 51, 60, 64], [48, 53, 63, 71]]
+Harmonisation 2: movement 35, voices [[44, 48, 58, 62], [46, 51, 61, 69], [46, 51, 60, 64], [48, 53, 63, 71]]
+Harmonisation 3: movement 35, voices [[43, 49, 58, 62], [46, 51, 61, 69], [46, 51, 60, 64], [48, 53, 63, 71]]
+PASS
