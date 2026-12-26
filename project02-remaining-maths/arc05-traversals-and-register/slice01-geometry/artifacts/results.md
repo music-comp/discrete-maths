@@ -63,3 +63,31 @@ On Rust 1.95 the provider measured 94.01% line and 93.82% region coverage. The a
 The initial replay on 1.91 and 1.95 rebuilt identical MIDI but the separate MIDI reader inherited the unused workspace patch. Cargo would have recorded this in its lockfile. The corrected script isolates the reader's Cargo home. Both runs resumed from MIDI generation on the same exports with the original reader lock intact, followed by the optimised exhaustive scan.
 
 Both earlier toolchains checked extracted packages for music-comp-discrete-maths 0.1.0 and music-comp-mt 0.7.3, including the external composition and diagnostic consumers. Toolchain 1.101.0 independently checked the native workspace, packaged the provider and ran geometry, oracle and comparison clients. A fresh export of the final mt-rs revision with an empty Cargo home and no patch failed make package-check with Make exit 2 and Cargo 101 because the crates.io index had no matching music-comp-discrete-maths. Registry-only delivery remains open until publication. No version was changed or published.
+
+## Why a transposed set can pick a different stack
+
+Take C, D♭, F♯ and G. Choose the lexically first legal quintal stack and reverse it. Compare that with choosing the lexically first legal quartal stack directly. Then repeat the calculation after moving the set up five semitones.
+
+| Set | First quintal | Its reverse | First quartal |
+|---|---|---|---|
+| {0, 1, 6, 7} | 0 6 1 7 | 7 1 6 0 | 1 7 0 6 |
+| {0, 5, 6, 11} | 5 11 6 0 | 0 6 11 5 | 0 6 11 5 |
+
+The first quartal word in the top row transposes to **6 0 5 11**. It remains legal. The lookup on the transposed set picks **0 6 11 5** instead. The interval test commutes with transposition, but the ordering of integers starting at C changes when notes wrap around the octave.
+
+There is a stronger obstruction for this particular set. Transposition by six semitones exchanges C with F♯ and D♭ with G. It fixes the unordered set S. Suppose a function f selecting one ordered traversal from each set satisfied f(T₆ S) = T₆ f(S). The left side equals f(S), so every position of the chosen word would have to be fixed by T₆. No pitch class is. This rules out a single such selector on the whole domain. It leaves us free to carry the composer's chosen stack along with the transposition or to keep all legal readings.
+
+[choices.py](choices.py) enumerates permutations independently and compares the two musical rules against all 495 sets in [the transcript](compare.rs). The 13 differences are distributed across three transposition classes. Representatives are the least sorted tuples under transposition. Denominators count distinct sets.
+
+| Representative | Different selections | Class size |
+|---|---:|---:|
+| 0 1 6 7 | 5 | 6 |
+| 0 2 4 8 | 4 | 12 |
+| 0 2 6 8 | 4 | 6 |
+
+This check passed against the original release pair and all three new toolchain transcripts. After replay.sh, use the `record` directory from the [replay instructions](README.md).
+
+```bash
+after=$(awk 'NR==1 {print $3}' "$record/clients.log")
+python3 "$a/choices.py" "$after/compare.out"
+```

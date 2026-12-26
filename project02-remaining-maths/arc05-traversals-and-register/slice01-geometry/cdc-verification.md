@@ -49,6 +49,6 @@ The unpatched empty-Cargo-home package check on the final adopter fails with Mak
 
 ## Completeness and bubble-up
 
-All four opening criteria remain accounted for. The slice delivers the directed traversal and ordered register operations promised by Arc05, with final delivery evidence reconciled below. General graph and geometry work stays in the provider. The musical catalogue is a bounded consumer policy and does not move musical choices into the provider.
+All four opening criteria remain accounted for. The slice delivers the directed traversal and ordered register operations promised by Arc05, with final delivery evidence reconciled above. General graph and geometry work stays in the provider. The musical catalogue is a bounded consumer policy and does not move musical choices into the provider.
 
 No new slice, sequencing change or scope amendment is required by the findings. Carry allocation costs, exact pin discipline, the distinction between ordered and unordered projection, and the four-state cutoff into the arc review. Root owns canonical integration and close records. The fresh arc reviewer must test integrated composition independently. Unpatched registry behaviour and publication remain separate gates.
