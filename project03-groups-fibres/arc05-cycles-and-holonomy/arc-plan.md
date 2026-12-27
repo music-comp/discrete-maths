@@ -23,6 +23,11 @@ Duncan authorised OpenAI Codex Autonomous Mode through local Arc05 acceptance, e
 
 Apply collaboration-framework 3.2.0, rust-guidelines 2.0.0 and both AGENTS.md files. All custom programs and automation use Rust, including scratch checks. Use Rust 2024 with stable 1.101.0 and 1.91.0. Compile packaged examples through Cargo on the committed pin and check noncommuting order with independent pointwise oracles, following the [Arc04 retrospective](../arc04-edge-transport/cdc-retrospective.md).
 
+## slice01-cycle-basis disposition
+
+[Slice close](slice01-cycle-basis/closing-report.md) · [Review](slice01-cycle-basis/cdc-verification.md) · [Retrospective](slice01-cycle-basis/cdc-retrospective.md) · [Reproduction](slice01-cycle-basis/artifacts/README.md)
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open after successful Arc04 push and CI. Confirm two sequential slices and the graph boundary.
+- 1.1 · 27 December 2026 · Accept the reviewed slice01-cycle-basis slice at 9650d59 after both package matrices and independent public clients.
