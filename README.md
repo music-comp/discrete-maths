@@ -522,3 +522,58 @@ from that origin, ask for `relative(origin, state)`. A projection can also
 have empty or unequal fibres. Only a nonempty fibre with a free transitive
 action admits a torsor. The action's local indices follow the ascending
 global IDs returned by `Projection::fibre`.
+
+## Two routes to G major
+
+Start on C3 E3 G3. Go directly to G major, or visit F major first.
+The connection specifies which registered voicing travels along each edge.
+Here the direct route keeps the rank and the F-to-G edge exchanges ranks
+zero and one. These are chosen maps for this example, with no claim that
+they minimise voice motion. Each chord's list defines its rank order.
+
+Global state IDs are positions in the projection input. The example groups
+them by chord, although IDs may also be interleaved. Include both directions
+of each edge with inverse maps. Destinations omit the starting chord.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::Projection, graph::Graph, group::Permutation, transport::Connection,
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let c = [[48, 52, 55], [52, 55, 60], [55, 60, 64]];
+    let f = [[48, 53, 57], [53, 57, 60], [57, 60, 65]];
+    let g = [[47, 55, 62], [50, 55, 59], [55, 59, 62]];
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+    let projection = Projection::new(3, vec![0, 0, 0, 1, 1, 1, 2, 2, 2])?;
+    let id = Permutation::identity(3);
+    let swap = Permutation::new(vec![1, 0, 2])?;
+    let connection = Connection::new(&graph, &projection, [
+        (0, 1, id.clone()), (1, 0, id.clone()),
+        (1, 2, swap.clone()), (2, 1, swap),
+        (0, 2, id.clone()), (2, 0, id),
+    ])?;
+    let indirect = connection.lift(0, &[1, 2])?;
+    let direct = connection.lift(0, &[2])?;
+    assert_eq!(indirect, [0, 3, 7]);
+    assert_eq!(direct, [0, 6]);
+    println!("{:?} -> {:?} -> {:?}", c[0], f[indirect[1] - 3], g[indirect[2] - 6]);
+    println!("{:?} -> {:?}", c[0], g[direct[1] - 6]);
+    assert_eq!(g[indirect[2] - 6], [50, 55, 59]);
+    assert_eq!(g[direct[1] - 6], [47, 55, 62]);
+
+    // Compare arrivals in G's coordinates, taking direct to indirect.
+    let comparison = connection.compare(0, &[1, 2], &[2])?;
+    assert_eq!(comparison.images(), [1, 0, 2]);
+    let joined = connection.join(0, &[1], 1, &[2])?;
+    assert_eq!(joined, connection.walk(0, &[1, 2])?);
+    assert_eq!(connection.walk(0, &[1, 0])?, Permutation::identity(3));
+    Ok(())
+}
+```
+
+The comparison sends the direct arrival's rank to the indirect arrival's
+rank for every starting voicing. An empty walk is the identity on its
+starting fibre. A walk may revisit vertices. An invalid step or join returns
+an error without a partial lift. Fibre sizes must agree across an edge,
+including when both are zero. Different components may have different sizes.
