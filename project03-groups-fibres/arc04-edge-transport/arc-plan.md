@@ -20,6 +20,11 @@ Duncan authorised the same OpenAI Codex Autonomous Mode through local Arc04 clos
 
 Use collaboration-framework 3.2.0 and rust-guidelines 2.0.0. Both canonical trees live in /Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/. Isolate implementations and probes in /private/tmp/dmtransport.tAAzzX0r. All scripts and custom checks must be Rust. Apply the Arc03 recommendation to run warning-denied Clippy on both compilers before the initial handoff and use an independently computed noncommuting oracle.
 
+## Slice disposition
+
+[Slice close](slice01-checked-connections/closing-report.md) · [Review](slice01-checked-connections/cdc-verification.md) · [Retrospective](slice01-checked-connections/cdc-retrospective.md) · [Reproduction](slice01-checked-connections/artifacts/README.md)
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open after Arc03 publication to the two branches and successful CI.
+- 1.1 · 27 December 2026 · Accept the reviewed slice at 9bcd2ff with complete packaged replay and the Two Doors quartet.
