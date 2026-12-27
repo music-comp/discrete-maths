@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.12'
+version: '1.13'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -86,7 +86,7 @@ A fresh client using the packaged candidate follows the entire musical argument 
 
 ## Authority and next decision
 
-Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc06. See the [arc preflight](arc06-lifted-search/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc05 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52153877260) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
+Duncan authorised Autonomous Mode for the local Project03 acceptance run using the same OpenAI Codex configuration. The coordinator owns the handoff, integration, musical checks and final records. GPT-6 Luna High implements a fresh public composition client. GPT-6.1 Sol High directs and independently reviews that work and the full ledger. A fresh GPT-6.1 Sol High reviewer separately tests the assembled candidate and all six child closes to avoid relying on the client author or the coordinator. Follow the [acceptance assignment](artifacts/acceptance/assignment.md) and preserve attributed verification and retrospective records. Stop at Duncan’s explicit decision on GF16.
 
 Default Two-Contributor Workflow. Duncan is Operator and co-designer. This coordinating chat owns programme direction, arc planning and the first handoff with Duncan. At kickoff the designated CDC context contributes to arc design, prepares slices, reviews CC’s work independently and coordinates acceptance. A separate CC context implements, tests and reports proposed completion. Keep feedback flowing both ways. Escalate changes to the mathematical contract, scope, dependencies, cross-repository work or acceptance criteria to Duncan before proceeding.
 
@@ -107,3 +107,5 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.10 · 27 December 2026** — Close Arc05 locally at b898130. [The Hinge](arc05-cycles-and-holonomy/slice02-holonomy-and-frames/artifacts/README.md) separates additive counts from ordered returns. Keep GF07–09 open for project replay. Arc06 remains unstarted.
 - **1.11 · 27 December 2026** — Open Arc06 after hosted CI on b898130. Isolate planning writes during parallel acoustics work. Project03 retains release/0.2.x.
 - **1.12 · 27 December 2026** — Close Arc06 locally at 9c5ac78 with both [performance and counting checks](arc06-lifted-search/slice02-four-returns/artifacts/README.md). All six arcs have local closes. Project acceptance is pending.
+
+- **1.13 · 27 December 2026** — Begin the final-candidate replay after [Arc06 CI](https://github.com/music-comp/discrete-maths/actions/runs/52160392400). Preserve the concurrent acoustics work.
