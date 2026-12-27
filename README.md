@@ -392,3 +392,72 @@ degrees, insufficient closure limits and invalid action laws return
 distinct elements including identity; it does not cap attempted products or
 callback work. Degrees and carrier sizes must be materialisable in memory.
 Action construction checks every pair of group elements.
+
+## Chromatic and scalar motion
+
+A chromatic T₁ raises each player by one semitone. A scalar t₁ moves
+each player to the next member of the supplied collection. The distances
+can differ between players. The order below is the order of the players,
+while the collection stores its residues in ascending order.
+
+```rust
+use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+
+let collection = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
+let scale = PeriodicScale::new(&collection, 48).unwrap();
+let opening = [48, 55, 62, 69];
+assert_eq!(opening.map(|x| x + 1), [49, 56, 63, 70]); // T₁
+let step = scale.map_voices(scale, &opening, 1, Some(0..=127)).unwrap();
+assert_eq!(step.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [50, 57, 67, 72]);
+assert_eq!(step.iter().map(|m| m.carry).collect::<Vec<_>>(), [0, 0, 0, 1]);
+assert_eq!(scale.map_voices(scale, &opening, 4, None).unwrap()
+    .iter().map(|m| m.coordinate).collect::<Vec<_>>(), [60, 67, 74, 81]);
+```
+
+## Choosing an alignment
+
+In *Four Returns*, two routes from C3 G3 D4 A4 meet the same pitch-class
+collection with different sounding voices. Align C3 with C3 in the target
+collection to obtain C3 A♭3 F4 B4. Align that same source C3 with B2
+instead to obtain B2 F3 C4 A♭4. One target degree takes the latter to the
+former. Raising only the target origin by an octave raises every destination
+by an octave. Raising only the source origin lowers every destination by an octave.
+
+```rust
+use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+
+let a = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
+let b = CyclicSet::new(12, [0, 5, 8, 11]).unwrap();
+let source = PeriodicScale::new(&a, 48).unwrap();
+let at_c = PeriodicScale::new(&b, 48).unwrap();
+let at_b = PeriodicScale::new(&b, 47).unwrap();
+let opening = [48, 55, 62, 69];
+let up = source.map_voices(at_c, &opening, 0, None).unwrap();
+let down = source.map_voices(at_b, &opening, 0, None).unwrap();
+assert_eq!(up.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [48, 56, 65, 71]);
+assert_eq!(down.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [47, 53, 60, 68]);
+assert_eq!(down.iter().map(|m| m.carry).collect::<Vec<_>>(), [-1, 0, 0, 0]);
+let lower = down.iter().map(|m| m.coordinate).collect::<Vec<_>>();
+let next = at_b.map_voices(at_b, &lower, 1, None).unwrap();
+assert_eq!(next.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [48, 56, 65, 71]);
+assert_eq!(next.iter().map(|m| m.carry).collect::<Vec<_>>(), [1, 0, 0, 0]);
+```
+
+On a period of eight, the last member 5 steps forward to 8 and crosses
+one period boundary. The reverse step crosses back.
+
+```rust
+use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+
+let set = CyclicSet::new(8, [0, 3, 5]).unwrap();
+let scale = PeriodicScale::new(&set, 0).unwrap();
+let forward = scale.shift(5, 1).unwrap();
+let backward = scale.shift(forward.coordinate, -1).unwrap();
+assert_eq!((forward.coordinate, forward.carry), (8, 1));
+assert_eq!((backward.coordinate, backward.carry), (5, -1));
+```
+
+Carries count changes in ambient period number, including when source and
+target collections differ. Voice bounds, when supplied, include both
+endpoints and apply to inputs and outputs. A failed voice mapping returns
+its first failing index and no partial result.

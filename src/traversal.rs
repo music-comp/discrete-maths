@@ -242,3 +242,6 @@ impl<const N: usize> DirectedPaths<N> {
         self.paths().next()
     }
 }
+
+mod transposition;
+pub use transposition::{PeriodicScale, RegisteredMove, ScaleError, VoiceError};
