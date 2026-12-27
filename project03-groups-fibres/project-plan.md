@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.1'
+version: '1.2'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/arc-plan.md) is the first usable increment and is active. Arcs02–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). Arcs02–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -96,3 +96,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 
 - **1.0 · 27 December 2026** — Initial six-arc roadmap following Project02. Duncan chose the short directory name. The two routes through *Four Returns* connect the action on a single collection to the choice of transport between collections.
 - **1.1 · 27 December 2026** — Open Arc01 with a dedicated worktree and independent action-law and package checks.
+- **1.2 · 27 December 2026** — Arc01 closed locally after independent review of the packaged finite action API and mt-rs compatibility. Preserve the distinction between source elements and induced maps. Arcs02–06 retain their original boundaries. The next unstarted capability is generalised transposition.

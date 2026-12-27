@@ -28,3 +28,9 @@ cargo --config "patch.crates-io.music-comp-discrete-maths.path='/path/to/discret
 ```
 
 On stable 1.101.0, all 1,131 tests passed across 11 test summaries with zero ignored. This demonstrates compatibility of the local candidate. It leaves the published dependency and mt-rs sources untouched.
+
+## Fresh composition check
+
+[arc-probe.rs](arc-probe.rs) comes from the independent arc reviewer. It generates T/I with two reflections and models a pairing as an involution with no fixed point. A relabelling acts by conjugation. For every reachable chord it applies the returned witness to the original pitch classes and checks the actual target. The coordinator formatted the retained copy and added a separate count and assertion for successful queries to disambiguate the original summary. Both toolchains passed this copy.
+
+After the matrix run, place it at `client/src/bin/arc-probe.rs` in that run’s output directory. From `client` run `cargo run --offline --locked --bin arc-probe`. Repeating the original client from that directory now requires `--bin actual-catalogue`. Of 51,984 ordered queries, 4,392 are reachable, counting self-pairs. The sum of squared orbit sizes gives the same total, 2 × 6² + 6 × 12² + 6 × 24².

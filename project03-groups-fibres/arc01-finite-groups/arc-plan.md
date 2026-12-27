@@ -18,7 +18,12 @@ Verified planning 851191faad720a7690230118fc416bc8ca7f2223 on origin after the a
 
 [Slice01](slice01-actions/closing-report.md) delivered the checked finite action on release/0.2.x at `0a452fe`. The [verification](slice01-actions/cdc-verification.md) and [retrospective](slice01-actions/cdc-retrospective.md) are recorded. The [composition client](slice01-actions/artifacts/catalogue.rs) connects the slot and pitch actions via I₉.
 
+## Local close
+
+[Composition](closing-report.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Autonomous authority ends here.
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the first musical symmetry capability and one implementation slice.
 - 1.1 · 27 December 2026 · Slice01 integrated. The package check now uses Cargo for README examples across compiler layouts. No scope change.
+- 1.2 · 27 December 2026 · Close Arc01 after independent composition. Retain the separate reachable-pair count in the reviewer’s probe.
