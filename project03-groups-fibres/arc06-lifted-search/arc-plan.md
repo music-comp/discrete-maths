@@ -21,6 +21,11 @@ The canonical root is `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees`
 
 Follow both AGENTS files, collaboration-framework 3.2.0 and rust-guidelines 2.0.0. Use only Rust for custom checks. Both compilers must pass fmt, Clippy and docs with warnings denied, debug/release tests, packaging, unpacked builds and external README clients. Compare against mt-rs 0.8.0 at `99dfc2d3467dce4cdadc79dd3065912e9bc434d5` and the preserved score. No reverse dependency. See the [graph survey](../../artifacts/05-rust-library-survey.md) and [ledger](ledger.md).
 
+## slice01-lifted-search disposition
+
+[Delivery](slice01-lifted-search/closing-report.md) · [Verification](slice01-lifted-search/cdc-verification.md) · [Retrospective](slice01-lifted-search/cdc-retrospective.md) · [Replay](slice01-lifted-search/artifacts/README.md)
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open after Arc05 hosted checks. Distinguish finite and registered search and separate the shortest-walk witness from literal replay.
+- 1.1 · 27 December 2026 · Accept [slice01-lifted-search](slice01-lifted-search/closing-report.md) at 6dc7766 with dual-compiler package evidence and independent review.
