@@ -24,7 +24,12 @@ Use collaboration-framework 3.2.0 and rust-guidelines 2.0.0. Both canonical tree
 
 [Slice close](slice01-checked-connections/closing-report.md) · [Review](slice01-checked-connections/cdc-verification.md) · [Retrospective](slice01-checked-connections/cdc-retrospective.md) · [Reproduction](slice01-checked-connections/artifacts/README.md)
 
+## Local close
+
+[Composition](closing-report.md) · [Independent gate](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Autonomous authority ends here.
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open after Arc03 publication to the two branches and successful CI.
 - 1.1 · 27 December 2026 · Accept the reviewed slice at 9bcd2ff with complete packaged replay and the Two Doors quartet.
+- 1.2 · 27 December 2026 · Close Arc04 after independent package and composition review. Both rules and all registered score rows reproduced.
