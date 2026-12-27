@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.6'
+version: '1.7'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. Arcs04–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/arc-plan.md) is active. Arcs05–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -86,7 +86,7 @@ A fresh client using the packaged candidate follows the entire musical argument 
 
 ## Authority and next decision
 
-Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc03. See the [arc preflight](arc03-finite-fibres/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc02 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52140812200) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
+Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc04. See the [arc preflight](arc04-edge-transport/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc03 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52143545244) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
 
 Default Two-Contributor Workflow. Duncan is Operator and co-designer. This coordinating chat owns programme direction, arc planning and the first handoff with Duncan. At kickoff the designated CDC context contributes to arc design, prepares slices, reviews CC’s work independently and coordinates acceptance. A separate CC context implements, tests and reports proposed completion. Keep feedback flowing both ways. Escalate changes to the mathematical contract, scope, dependencies, cross-repository work or acceptance criteria to Duncan before proceeding.
 
@@ -101,3 +101,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.4 · 27 December 2026** — Close Arc02 locally at e1fee0f. [Two Ways Home](arc02-generalised-transposition/slice01-aligned-scales/artifacts/README.md) demonstrates registered alignment. GF03 remains a final-candidate check. Arc03 is unstarted.
 - **1.5 · 27 December 2026** — Open Arc03 after CI on e1fee0f. Check separate family projections and the coarser pitch-set projection.
 - **1.6 · 27 December 2026** — Close Arc03 locally at 1e9b57e. [Where Is One?](arc03-finite-fibres/slice01-projections-and-torsors/artifacts/README.md) separates choices of origin from family changes. Replay GF04 on the final project candidate. Arc04 is unstarted.
+- **1.7 · 27 December 2026** — Open Arc04 after CI on 1e9b57e. Compare common-tone and index-preserving connections along the two routes.
