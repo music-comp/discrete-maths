@@ -1,7 +1,9 @@
 # discrete-maths
 The Discrete Mathematics of Music
 
-A small Rust library for positive forward distances and single-turn cyclic traversals. Its coordinates can describe pitch classes, rhythmic pulses or any equally spaced positions on a circle.
+A Rust library for cyclic coordinates, finite actions, scalar motion, fibres,
+graph transport and bounded lifted search. The [Four Returns study](#four-returns)
+shows how these ideas connect in a registered musical example.
 
 ## Finite choices and tied maxima
 
@@ -661,24 +663,26 @@ use music_comp_discrete_maths::{
     fibre::Projection, graph::Graph, group::Permutation, transport::Connection,
 };
 
-let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
-let projection = Projection::new(3, vec![0, 1, 2])?;
-let connection = Connection::new(&graph, &projection,
-    graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))))?;
-assert_eq!(connection.shortest_lift(0, 2, 3)?, Some(vec![0, 2]));
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+    let projection = Projection::new(3, vec![0, 1, 2])?;
+    let connection = Connection::new(&graph, &projection,
+        graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))))?;
+    assert_eq!(connection.shortest_lift(0, 2, 3)?, Some(vec![0, 2]));
 
-// A directional policy makes a lap increase a caller-defined register.
-let path = connection.shortest_lift_by(
-    (0, 0u8), (0, 1u8), 4,
-    |_, register| *register <= 1,
-    |from, register, to| match (from, to) {
-        (0, 1) | (1, 2) => Some(*register),
-        (2, 0) => register.checked_add(1),
-        _ => None,
-    },
-)?;
-assert_eq!(path, Some(vec![(0, 0), (1, 0), (2, 0), (0, 1)]));
-# Ok::<(), Box<dyn std::error::Error>>(())
+    // A directional policy makes a lap increase a caller-defined register.
+    let path = connection.shortest_lift_by(
+        (0, 0u8), (0, 1u8), 4,
+        |_, register| *register <= 1,
+        |from, register, to| match (from, to) {
+            (0, 1) | (1, 2) => Some(*register),
+            (2, 0) => register.checked_add(1),
+            _ => None,
+        },
+    )?;
+    assert_eq!(path, Some(vec![(0, 0), (1, 0), (2, 0), (0, 1)]));
+    Ok(())
+}
 ```
 
 The transition receives the source global ID, its register and the transported
@@ -688,3 +692,71 @@ deterministic. The complete pair identifies a state, so a lap can return to
 the same global ID at a different register. Base neighbours are considered in
 ascending order, with first discovery breaking ties. The limit is a ceiling
 on distinct valid discoveries and does not preallocate storage.
+
+## Four Returns
+
+Run the complete study from the crate directory.
+
+```text
+cargo run --locked --example four_returns
+```
+
+[Listen to Four Returns](examples/four_returns/Four-returns.mid) and follow
+the [annotated transcript](examples/four_returns/walk.txt). The example uses
+the included [catalogue](examples/four_returns/catalogue.txt).
+*Four Returns* comes from Duncan McGreggor and Sofie's OTH investigation.
+The supplied catalogue was extracted from mt-rs 0.8.0 at
+`99dfc2d3467dce4cdadc79dd3065912e9bc434d5`. The transcript and MIDI preserve
+the original composition. The example does not regenerate OTH spellings or MIDI.
+
+### From the opening to a return
+
+1. **Classify the opening.** The twelve transpositions and twelve inversions
+   act on the 228 pitch-class sets. The opening `{0, 2, 7, 9}` has an orbit
+   of 12 and a stabiliser of 2 in the order-24 group. The example applies
+   a witness from the least catalogue representative to recover the opening.
+   This pitch-class action differs from the slot action on dyad pairings above.
+2. **Choose the voices.** A fibre contains the states over one pitch set.
+   A section selects one state in each fibre. The quintal and quartal seeds
+   give separate four-state families. A successor moves every player to the
+   next member of the period-12 collection. The four states identify tuples
+   differing by a *common* octave only. Voice slots remain in instrument order.
+   The opening section is C3 G3 D4 A4, or `[48,55,62,69]`.
+   Its successor is D3 A3 G4 C5, or `[50,57,67,72]`. The cyclic
+   action is free and transitive on each family, so its torsor gives a unique
+   relative move from the selected origin.
+3. **Carry the voices.** Two sets are neighbours when three classes stay
+   fixed and the remaining class moves one semitone. Across each edge the
+   moving player keeps their slot. The full graph has 228 chords and 600 edges.
+   Both directions and all eight representatives give 9,600 checks.
+   Following the first half of the recorded lap gives `[48,56,65,71]`.
+   Starting again and following the last half backwards gives
+   `[47,53,60,68]`. One scalar successor takes the latter to the former.
+4. **Examine the return.** A frame is the naming of local ranks at a chord.
+   A spanning tree uses 227 edges. Each of the 373 remaining edges closes
+   one fundamental cycle with the tree.
+   Holonomy is the group of rank changes on closed walks. Common-tone
+   transport gives order 4; keeping each local index fixed gives order 1.
+   The signed semitone sum divided by 12 predicts the successor offset
+   modulo four on every fundamental walk. Relabelling the tree frames makes
+   its edge maps identities and preserves the return group at the root.
+5. **Ask for the registered target `[50,57,67,72]`.** The base distance is zero because
+   both voicings lie over the same chord. The full voices must move by
+   `2 + 2 + 5 + 3 = 12` semitones. Each permitted move raises one voice
+   one semitone, so the returned 12-move route attains the lower bound.
+   Search retains the full tuple, checks MIDI bounds 0–127 and ordered
+   distinct voices, and uses a discovery ceiling of 1,000,000 states.
+   A limit error leaves reachability undecided. Another shortest route
+   would be equally valid.
+6. **Play the chosen composition.** The example separately repeats the
+   archived first lap's base destinations four times, carrying the voices
+   and comparing all 49 tuples to the transcript. Bass returns are C D G A C.
+   Each lap advances one scalar successor. Four laps recover the finite rank
+   one octave higher, at `[60,67,74,81]`. The MIDI study assigns the
+   physical lines to bassoon, clarinet, oboe and flute. The original uses
+   sustained common tones and a wait before each return. Instrument
+   transposition for written parts is separate from these sounding pitches.
+
+The search demonstrates a shortest ascent. The archived base route specifies
+the composition. Use the command above to reproduce both computations with
+the packaged inputs.
