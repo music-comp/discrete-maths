@@ -13,6 +13,8 @@ pub mod finite;
 
 pub mod group;
 
+pub mod fibre;
+
 pub mod traversal;
 
 pub mod graph;

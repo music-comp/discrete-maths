@@ -461,3 +461,64 @@ Carries count changes in ambient period number, including when source and
 target collections differ. Voice bounds, when supplied, include both
 endpoints and apply to inputs and outputs. A failed voice mapping returns
 its first failing index and no partial result.
+
+## Choosing an origin above a chord
+
+In *Four Returns*, the two routes to the midpoint give B2 F3 C4 A♭4
+and C3 A♭3 F4 B4. One successor step takes the first voicing to the
+second. Number the four quintal voicings in successor order, identifying
+voicings that differ by a common octave. Each family has four selected states
+under this equivalence. At the opening, the quintal seed is C3 G3 D4 A4
+and the quartal seed is A2 D3 G3 C4. The quartal family is counted
+in predecessor order in its usual naming. Changing the direction alone does
+not turn one seed into the other. Their union need not be transitive under
+the scalar action.
+
+The example uses positions in the voicing list as global state IDs. The
+projection forgets the voicing and keeps the pitch set. A section chooses
+one state over each base point. Its choice can serve as the origin for
+relative coordinates. Choosing a different origin changes the labels.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::{Projection, Torsor},
+    group::{FiniteAction, Permutation, PermutationGroup},
+    finite::CyclicSet,
+    traversal::PeriodicScale,
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let chord = CyclicSet::new(12, [0, 5, 8, 11])?;
+    let scale = PeriodicScale::new(&chord, 47)?;
+    let down = [47, 53, 60, 68];
+    let up = down.map(|v| scale.shift(v, 1).unwrap().coordinate);
+    assert_eq!(up, [48, 56, 65, 71]);
+
+    let mut voicings = vec![down];
+    for _ in 1..4 {
+        let previous = *voicings.last().unwrap();
+        voicings.push(previous.map(|v| scale.shift(v, 1).unwrap().coordinate));
+    }
+    assert_eq!(voicings[1], up);
+    let projection = Projection::new(1, vec![0; voicings.len()])?;
+    let section = projection.section(&[1])?;
+    let cycle = Permutation::new(vec![1, 2, 3, 0])?;
+    let group = PermutationGroup::new(4, &[cycle], 4)?;
+    let action = FiniteAction::new(&group, 4, Clone::clone)?;
+    let torsor = Torsor::new(&projection, 0, &action)?;
+    let motion = torsor.relative(section.states()[0], 3)?;
+    assert_eq!(torsor.apply(1, motion)?, 3);
+    assert_eq!(motion.images()[1], 3);
+    assert_eq!(torsor.relative(0, 3)?.images()[0], 3);
+    assert_eq!(motion.images()[0], 2);
+    assert_eq!(voicings[torsor.apply(1, motion)?], voicings[3]);
+    Ok(())
+}
+```
+
+The element returned by `relative` belongs to the source group. Applying it
+to the chosen origin reconstructs the destination. To describe another state
+from that origin, ask for `relative(origin, state)`. A projection can also
+have empty or unequal fibres. Only a nonempty fibre with a free transitive
+action admits a torsor. The action's local indices follow the ascending
+global IDs returned by `Projection::fibre`.
