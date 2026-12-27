@@ -322,7 +322,7 @@ fn four_returns_families_and_common_octaves() {
     let opening_quartal = cycle_voices(source, [45, 50, 55, 60]);
     for x in &opening_quintal {
         for y in &opening_quartal {
-            assert!(!uniform_shift(x, y).is_some_and(|d| d % 12 == 0));
+            assert!(uniform_shift(x, y).is_none_or(|d| d % 12 != 0));
         }
     }
     let down = coordinates(source.map_voices(target, &opening, 0, None).unwrap());
@@ -356,7 +356,7 @@ fn four_returns_families_and_common_octaves() {
     }
     for x in &quintal {
         for y in &fourths {
-            assert!(!uniform_shift(x, y).is_some_and(|d| d % 12 == 0));
+            assert!(uniform_shift(x, y).is_none_or(|d| d % 12 != 0));
         }
     }
     // The client selects two families above the same pitch-class base.
