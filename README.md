@@ -325,3 +325,29 @@ fn main() {
     assert_eq!(trace, [1, 3, 6]);
 }
 ```
+
+## Positive multiples and exact ratios
+
+The multiples iterator calculates each floating-point product directly.
+An octave reduction retains both the exact fraction and the number of
+octaves removed.
+
+```rust
+use music_comp_discrete_maths::ratio::{multiples, PositiveRatio, RatioError};
+use std::num::NonZeroU32;
+
+fn main() -> Result<(), RatioError> {
+    let terms: Vec<_> = multiples(110.0, 3)?.collect();
+    assert_eq!(terms, [(1, 110.0), (2, 220.0), (3, 330.0)]);
+    let seventh = PositiveRatio::octave(NonZeroU32::new(7).unwrap());
+    assert_eq!(seventh.ratio(), PositiveRatio::new(7, 4)?);
+    assert_eq!(seventh.periods(), 2);
+    let below = PositiveRatio::new(3, 4)?.reduce(PositiveRatio::new(2, 1)?)?;
+    assert_eq!((below.ratio(), below.periods()), (PositiveRatio::new(3, 2)?, -1));
+    Ok(())
+}
+```
+
+General reduction supports any positive rational period greater than one.
+Exact intermediate components must fit in `u64`; an overflow is reported.
+Floating products may round, while ratio reduction uses integer arithmetic.

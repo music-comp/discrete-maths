@@ -9,6 +9,8 @@ pub mod cyclic;
 
 pub mod sequence;
 
+pub mod ratio;
+
 pub mod finite;
 
 pub mod traversal;
