@@ -606,3 +606,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The boundary is incoming minus outgoing at each vertex. A closed walk has
 zero boundary. Its chord coefficients determine its edge counts uniquely.
+
+## Relabelling a return
+
+A frame names the voicing ranks at one chord. A spanning tree connects the
+chords without a cycle. Holonomy is the group of rank permutations obtained
+by returning to a chosen chord along closed walks. Here the edge maps are
+chosen for illustration. Each chord has two voicing ranks, and a return swaps them.
+Changing their names preserves the lengths of the permutation's cycles.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::Projection, graph::{CycleBasis, Graph},
+    group::Permutation, transport::Connection,
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let graph = Graph::new(3, &[(0, 1), (0, 2), (1, 2)])?; // C, F, G
+    let projection = Projection::new(3, vec![0, 0, 1, 1, 2, 2])?;
+    let id = Permutation::identity(2);
+    let swap = Permutation::new(vec![1, 0])?;
+    let connection = Connection::new(&graph, &projection, [
+        (0, 1, swap.clone()), (1, 0, swap),
+        (0, 2, id.clone()), (2, 0, id),
+        (1, 2, Permutation::identity(2)), (2, 1, Permutation::identity(2)),
+    ])?;
+    let basis = CycleBasis::new(&graph, Some(0))?;
+    let frames = connection.tree_frames(&basis)?;
+    assert_eq!(frames[1].images(), [1, 0]); // Relabel F by exchanging its ranks.
+    let flat = connection.reframe(&frames)?;
+    let walk = basis.walk(0)?; // C, F, G, C
+    let returned = flat.loop_map(walk[0], &walk[1..])?;
+    assert_eq!(returned.images(), [1, 0]);
+    assert_eq!(connection.holonomy(&basis, 0, 2)?.order(), 2);
+    assert_eq!(flat.holonomy(&basis, 0, 2)?.order(), 2);
+    Ok(())
+}
+```
+
+The tree frames keep the root's labels and make tree edges identities.
+The return still exchanges two ranks. The ranks are the supplied ordering
+of voicings, with no inherent musical meaning.

@@ -41,8 +41,8 @@ use std::{collections::BTreeMap, error::Error, fmt};
 
 use crate::{
     fibre::{FibreError, Projection},
-    graph::Graph,
-    group::{GroupError, Permutation},
+    graph::{CycleBasis, CycleError, Graph},
+    group::{GroupError, Permutation, PermutationGroup},
 };
 
 /// Invalid connection data or a query outside its checked domain.
@@ -79,6 +79,22 @@ pub enum TransportError {
     InconsistentInverse { from: usize, to: usize },
     /// Two walks do not meet at the required vertex.
     JoinMismatch { expected: usize, actual: usize },
+    /// The number of local frames differs from the graph vertex count.
+    FrameCount { expected: usize, actual: usize },
+    /// A local frame has the wrong fibre degree.
+    FrameDegree {
+        vertex: usize,
+        expected: usize,
+        actual: usize,
+    },
+    /// The cycle basis borrows a different graph object.
+    GraphMismatch,
+    /// A valid walk does not return to its starting vertex.
+    OpenWalk { start: usize, end: usize },
+    /// The requested vertex is not a root of this basis.
+    NotRoot { vertex: usize },
+    /// A cycle-basis operation failed.
+    Cycle(CycleError),
     /// An invalid global state or projection operation.
     Fibre(FibreError),
     /// A permutation operation failed.
@@ -122,6 +138,18 @@ impl fmt::Display for TransportError {
             Self::JoinMismatch { expected, actual } => {
                 write!(f, "expected endpoint {expected}, got {actual}")
             }
+            Self::FrameCount { expected, actual } => {
+                write!(f, "expected {expected} frames, got {actual}")
+            }
+            Self::FrameDegree {
+                vertex,
+                expected,
+                actual,
+            } => write!(f, "frame at {vertex} needs degree {expected}, got {actual}"),
+            Self::GraphMismatch => f.write_str("cycle basis belongs to a different graph"),
+            Self::OpenWalk { start, end } => write!(f, "walk from {start} ends at {end}"),
+            Self::NotRoot { vertex } => write!(f, "vertex {vertex} is not a basis root"),
+            Self::Cycle(e) => e.fmt(f),
             Self::Fibre(e) => e.fmt(f),
             Self::Group(e) => e.fmt(f),
         }
@@ -131,6 +159,7 @@ impl fmt::Display for TransportError {
 impl Error for TransportError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
+            Self::Cycle(e) => Some(e),
             Self::Fibre(e) => Some(e),
             Self::Group(e) => Some(e),
             _ => None,
@@ -138,6 +167,11 @@ impl Error for TransportError {
     }
 }
 
+impl From<CycleError> for TransportError {
+    fn from(error: CycleError) -> Self {
+        Self::Cycle(error)
+    }
+}
 impl From<FibreError> for TransportError {
     fn from(error: FibreError) -> Self {
         Self::Fibre(error)
@@ -394,5 +428,148 @@ impl<'a> Connection<'a> {
             });
         }
         Ok(a.compose(&b.inverse())?)
+    }
+}
+
+impl Connection<'_> {
+    fn check_basis(&self, basis: &CycleBasis<'_>) -> Result<(), TransportError> {
+        if std::ptr::eq(self.graph, basis.graph()) {
+            Ok(())
+        } else {
+            Err(TransportError::GraphMismatch)
+        }
+    }
+
+    /// Relabel each fibre from old ranks to new ranks using its supplied frame.
+    /// An edge becomes `g_y P_xy g_x^-1`. The result borrows the same graph
+    /// and projection. The input connection and frames remain unchanged.
+    /// Frame validation takes O(V log(k + 1)) time for k occupied fibres,
+    /// followed by permutation work on each arc and the usual `Connection::new`
+    /// validation. Storage includes the new maps and inverse frames.
+    ///
+    /// ```
+    /// use music_comp_discrete_maths::{fibre::Projection, graph::{CycleBasis, Graph},
+    ///     group::Permutation, transport::Connection};
+    /// let graph = Graph::new(3, &[(0, 1), (0, 2), (1, 2)])?;
+    /// let projection = Projection::new(3, vec![0, 0, 1, 1, 2, 2])?;
+    /// let id = Permutation::identity(2);
+    /// let swap = Permutation::new(vec![1, 0])?;
+    /// let connection = Connection::new(&graph, &projection, [
+    ///     (0, 1, id.clone()), (1, 0, id.clone()),
+    ///     (0, 2, id.clone()), (2, 0, id.clone()),
+    ///     (1, 2, swap.clone()), (2, 1, swap),
+    /// ])?;
+    /// let basis = CycleBasis::new(&graph, None)?;
+    /// let frames = connection.tree_frames(&basis)?;
+    /// let flat = connection.reframe(&frames)?;
+    /// let walk = basis.walk(0)?;
+    /// assert_eq!(flat.loop_map(walk[0], &walk[1..])?.images(), [1, 0]);
+    /// assert_eq!(flat.holonomy(&basis, 0, 2)?.order(), 2);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    /// Checks frame count first, then degrees in vertex order. Propagates
+    /// permutation and connection validation errors.
+    pub fn reframe(&self, frames: &[Permutation]) -> Result<Self, TransportError> {
+        let vertices = self.graph.vertex_count();
+        if frames.len() != vertices {
+            return Err(TransportError::FrameCount {
+                expected: vertices,
+                actual: frames.len(),
+            });
+        }
+        for (vertex, frame) in frames.iter().enumerate() {
+            let expected = self.projection.fibre(vertex)?.len();
+            if frame.degree() != expected {
+                return Err(TransportError::FrameDegree {
+                    vertex,
+                    expected,
+                    actual: frame.degree(),
+                });
+            }
+        }
+        let inverses: Vec<_> = frames.iter().map(Permutation::inverse).collect();
+        let mut maps = Vec::with_capacity(self.maps.len());
+        for (&(x, y), map) in &self.maps {
+            maps.push((x, y, frames[y].compose(map)?.compose(&inverses[x])?));
+        }
+        Connection::new(self.graph, self.projection, maps)
+    }
+
+    /// Choose frames that make every forest edge the identity in both directions.
+    /// Each root retains its original ranks. Frames are returned in vertex order.
+    /// One forest pass costs O(V + sum of fibre degrees + F(d + log(A + 1)))
+    /// for F forest edges, maximum degree d and A arcs, plus O(V log(k + 1))
+    /// fibre lookup for k occupied fibres. The output stores all local frames.
+    ///
+    /// # Errors
+    /// Requires a basis borrowing the exact same graph object. Propagates
+    /// permutation and fibre errors.
+    pub fn tree_frames(&self, basis: &CycleBasis<'_>) -> Result<Vec<Permutation>, TransportError> {
+        self.check_basis(basis)?;
+        let mut frames: Vec<_> = (0..self.graph.vertex_count())
+            .map(|v| {
+                self.projection
+                    .fibre(v)
+                    .map(|f| Permutation::identity(f.len()))
+            })
+            .collect::<Result<_, _>>()?;
+        for &(x, y) in basis.forest() {
+            frames[y] = frames[x].compose(&self.edge(x, y)?.inverse())?;
+        }
+        Ok(frames)
+    }
+
+    /// Compose a closed walk on its starting fibre. Destinations exclude the
+    /// start, and an empty walk is the identity. Complexity matches `walk`.
+    ///
+    /// # Errors
+    /// Validates the full walk in step order before checking that it closes.
+    pub fn loop_map(
+        &self,
+        start: usize,
+        destinations: &[usize],
+    ) -> Result<Permutation, TransportError> {
+        let (end, map) = self.based_walk(start, destinations)?;
+        if end != start {
+            return Err(TransportError::OpenWalk { start, end });
+        }
+        Ok(map)
+    }
+
+    /// Generate the complete subgroup of loop maps at a forest root.
+    /// Only that component's fundamental walks are used, in chord order.
+    /// The limit counts distinct elements including identity. Walk work is
+    /// proportional to the sum of their lengths times permutation degree and
+    /// arc lookup cost, plus the scan of chords. Closure uses the time and space
+    /// bounds of `PermutationGroup::new`; the limit does not bound attempted products.
+    ///
+    /// # Errors
+    /// Checks graph identity, vertex validity and root membership in order.
+    /// Propagates walk and group errors, including an exhausted limit.
+    pub fn holonomy(
+        &self,
+        basis: &CycleBasis<'_>,
+        root: usize,
+        limit: usize,
+    ) -> Result<PermutationGroup, TransportError> {
+        self.check_basis(basis)?;
+        Self::vertex(self.graph, root)?;
+        if !basis.roots().contains(&root) {
+            return Err(TransportError::NotRoot { vertex: root });
+        }
+        let mut generators = Vec::new();
+        for (index, &(a, _)) in basis.chords().iter().enumerate() {
+            if basis.root(a)? == root {
+                let walk = basis.walk(index)?;
+                generators.push(self.loop_map(walk[0], &walk[1..])?);
+            }
+        }
+        Ok(PermutationGroup::new(
+            self.projection.fibre(root)?.len(),
+            &generators,
+            limit,
+        )?)
     }
 }
