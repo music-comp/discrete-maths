@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.2'
+version: '1.3'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). Arcs02–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/arc-plan.md) is active. Arcs03–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -86,7 +86,7 @@ A fresh client using the packaged candidate follows the entire musical argument 
 
 ## Authority and next decision
 
-Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc01. See the [arc preflight](arc01-finite-groups/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The initial planning push is complete. Subsequent remote operations, version bump and publication remain separate decisions.
+Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc02. See the [arc preflight](arc02-generalised-transposition/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc01 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52136113451) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
 
 Default Two-Contributor Workflow. Duncan is Operator and co-designer. This coordinating chat owns programme direction, arc planning and the first handoff with Duncan. At kickoff the designated CDC context contributes to arc design, prepares slices, reviews CC’s work independently and coordinates acceptance. A separate CC context implements, tests and reports proposed completion. Keep feedback flowing both ways. Escalate changes to the mathematical contract, scope, dependencies, cross-repository work or acceptance criteria to Duncan before proceeding.
 
@@ -97,3 +97,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.0 · 27 December 2026** — Initial six-arc roadmap following Project02. Duncan chose the short directory name. The two routes through *Four Returns* connect the action on a single collection to the choice of transport between collections.
 - **1.1 · 27 December 2026** — Open Arc01 with a dedicated worktree and independent action-law and package checks.
 - **1.2 · 27 December 2026** — Arc01 closed locally after independent review of the packaged finite action API and mt-rs compatibility. Preserve the distinction between source elements and induced maps. Arcs02–06 retain their original boundaries. The next unstarted capability is generalised transposition.
+- **1.3 · 27 December 2026** — Open Arc02 after CI on 0a452fe. Use registered origins to make alignment and register explicit.
