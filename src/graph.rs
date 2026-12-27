@@ -501,3 +501,6 @@ impl Graph {
         Ok(scores)
     }
 }
+
+mod cycles;
+pub use cycles::{CycleBasis, CycleError};

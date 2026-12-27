@@ -577,3 +577,32 @@ rank for every starting voicing. An empty walk is the identity on its
 starting fibre. A walk may revisit vertices. An invalid step or join returns
 an error without a partial lift. Fibre sizes must agree across an edge,
 including when both are zero. Different components may have different sizes.
+
+## Counting returns along a chord map
+
+Three chord labels C, F and G form a triangle of possible changes. A
+fundamental walk starts at the forest root, crosses its designated chord
+in increasing index order, and returns to the root. A graph-theory chord is
+an edge outside the spanning forest. Here it is the F–G edge. The signed counts keep
+track of direction and repetitions. A backtrack cancels. These counts alone
+cannot recover the order of different loops.
+
+```rust
+use music_comp_discrete_maths::graph::{CycleBasis, Graph};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+    let basis = CycleBasis::new(&graph, Some(0))?;
+    let walk = basis.walk(0)?;
+    assert_eq!(walk, [0, 1, 2, 0]); // C → F → G → C
+    let counts = basis.counts(walk[0], &walk[1..])?;
+    assert_eq!(counts, [1, -1, 1]); // C–F, C–G, F–G
+    assert_eq!(basis.boundary(&counts)?, [0, 0, 0]);
+    assert_eq!(basis.coordinates(&counts)?, [1]);
+    assert_eq!(basis.reconstruct(&[-2])?, [-2, 2, -2]);
+    Ok(())
+}
+```
+
+The boundary is incoming minus outgoing at each vertex. A closed walk has
+zero boundary. Its chord coefficients determine its edge counts uniquely.
