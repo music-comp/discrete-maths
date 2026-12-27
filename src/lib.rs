@@ -11,6 +11,8 @@ pub mod sequence;
 
 pub mod finite;
 
+pub mod group;
+
 pub mod traversal;
 
 pub mod graph;

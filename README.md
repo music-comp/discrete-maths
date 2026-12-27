@@ -325,3 +325,70 @@ fn main() {
     assert_eq!(trace, [1, 3, 6]);
 }
 ```
+
+## Computing symmetries of dyad pairings
+
+Label the notes C G D A by slots 0 through 3. Pairing 0 is C–G / D–A.
+There are three ways to partition the notes into two unordered dyads.
+Relabel the notes with a four-cycle and a swap of two slots. These generate
+all 24 permutations. The swap here is a permutation of slots, distinct
+from a pitch transposition. Sort within each dyad and then sort the two
+dyads to recognise the resulting pairing.
+
+```rust
+use music_comp_discrete_maths::group::{FiniteAction, GroupError, Permutation, PermutationGroup};
+
+fn canonical(mut pairs: [[usize; 2]; 2]) -> [[usize; 2]; 2] {
+    for pair in &mut pairs {
+        pair.sort_unstable();
+    }
+    pairs.sort_unstable();
+    pairs
+}
+
+fn main() -> Result<(), GroupError> {
+    let pairings = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
+    let generators = [
+        Permutation::new(vec![1, 2, 3, 0])?,
+        Permutation::new(vec![1, 0, 2, 3])?,
+    ];
+    let group = PermutationGroup::new(4, &generators, 24)?;
+    let action = FiniteAction::new(&group, 3, |g| {
+        let images = pairings.iter().map(|pairs| {
+            let image = canonical(pairs.map(|pair| pair.map(|i| g.images()[i])));
+            pairings.iter().position(|p| *p == image).expect("a pairing")
+        }).collect();
+        Permutation::new(images).expect("relabeling is bijective")
+    })?;
+
+    assert_eq!(group.order(), 24);
+    assert_eq!(action.stabilizer(0)?.len(), 8);
+    assert_eq!(action.kernel().len(), 4);
+    assert_eq!(action.image_size(), 6);
+    let reversal = Permutation::new(vec![3, 2, 1, 0])?;
+    assert!(action.kernel().contains(&reversal));
+    let witness = action.witness(0, 1)?.expect("pairings are connected");
+    assert_eq!(action.induced(witness).unwrap().apply(0), Some(1));
+    Ok(())
+}
+```
+
+The 24 elements are actual relabelings of notes. Eight fix the chosen
+pairing, and four fix every pairing. The six distinct induced maps are the
+permutations of the three pairings. The witness is an actual relabelling,
+even when other relabellings induce the same map. In the pitch-class word
+C G D A, inversion I₉ gives A D G C. Its slot reversal fixes all three
+pairings and belongs to the kernel.
+
+For pitch classes, the generators `x → x + 1` and `x → -x` modulo 12
+generate the 24 transpositions and inversions. Apply each to every note
+and sort to obtain the image set. This is a different action on a different
+carrier. The group order divided by a set's stabiliser size gives its orbit
+size.
+
+Composition applies the right operand first. Invalid images, incompatible
+degrees, insufficient closure limits and invalid action laws return
+`GroupError`. A valid unreachable pair has no witness. The group limit counts
+distinct elements including identity; it does not cap attempted products or
+callback work. Degrees and carrier sizes must be materialisable in memory.
+Action construction checks every pair of group elements.
