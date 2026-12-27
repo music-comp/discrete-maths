@@ -16,6 +16,11 @@ Duncan authorised OpenAI Codex Autonomous Mode through local Arc03 close only, i
 
 The planning and release-0.2.x worktrees under /Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/ started clean. CC owns only the clean remote-free clone /private/tmp/dmfibre.GFPMJ7kQ/candidate at the release SHA and branch above. Verify exact tree and ancestry before local fast-forward. Use private build targets and Rust-only checks under AGENTS.md in both trees. Apply collaboration-framework 3.2.0 and rust-guidelines 2.0.0. Rust 2024 on 1.91.0 and stable 1.101.0. Keep Cargo responsible for external client dependency discovery as learned in Arc02.
 
+## Slice disposition
+
+[Slice close](slice01-projections-and-torsors/closing-report.md) · [Review](slice01-projections-and-torsors/cdc-verification.md) · [Retrospective](slice01-projections-and-torsors/cdc-retrospective.md) · [Reproduction](slice01-projections-and-torsors/artifacts/README.md)
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the finite fibre capability after the Arc02 push and CI.
+- 1.1 · 27 December 2026 · Accept the reviewed slice at 1e9b57e after the Rust 1.91 lint correction and retain the quartet and matched-bass evidence for composition.
