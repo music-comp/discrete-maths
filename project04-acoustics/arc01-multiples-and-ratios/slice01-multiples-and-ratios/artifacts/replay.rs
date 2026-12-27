@@ -29,6 +29,28 @@ fn main() {
         "consumer" => false,
         _ => panic!("mode"),
     };
+    // Both rustup homes can contain stable. Verify the effective programs
+    // from the source directory and require the same explicit selector in all children.
+    let channel = env::var("RUSTUP_TOOLCHAIN").expect("set RUSTUP_TOOLCHAIN=stable or =1.91.0");
+    for tool in ["cargo", "rustc"] {
+        let result = Command::new(tool)
+            .current_dir(&source)
+            .arg("--version")
+            .output()
+            .unwrap();
+        assert!(result.status.success());
+        let version = String::from_utf8(result.stdout).unwrap();
+        println!("effective {channel}: {}", version.trim_end());
+        if channel == "1.91.0" || channel.starts_with("1.91.0-") {
+            assert_eq!(version.split_whitespace().nth(1), Some("1.91.0"));
+        } else {
+            assert!(
+                channel == "stable" || channel.starts_with("stable-"),
+                "unexpected selector {channel}"
+            );
+            assert!(!version.starts_with(&format!("{tool} 1.91.0 ")));
+        }
+    }
     let pin = git(&source, &["rev-parse", "HEAD"]);
     println!(
         "source {pin}, tree {}",

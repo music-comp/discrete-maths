@@ -1,0 +1,15 @@
+# D1 CDC retrospective
+
+Author: Sol, assigned CDC, OpenAI GPT-6.1 Sol High. Date: 27 December 2026. Scope: provider slice at `a5914c38efcb53fa9af9e041984ba71f25ebdd3f`; paired Arc01 composition remains pending M1. This analysis is a learning record, not additional acceptance evidence.
+
+The slice delivered checked lazy multiples and exact positive-rational reduction within the approved five-file source scope. Independent review found no blocking defect; both supported compilers passed full source/package checks and a separate public-client oracle. See `d-verification.md` and its four transcripts. No canonical records, release branches or remote state were changed by this reviewer.
+
+The useful separation was between implementation and expected answers. Luna's tests reconstruct returned values; the independent oracle enumerates possible signed exponents with wider integer witnesses before comparing the public result. Both target the same mathematical contract through different control flow. This supplied additional evidence for fractional periods, representation errors and integer limits without introducing a second implementation into production.
+
+A concrete verification failure was prevented during setup: the supplied shorthand changed RUSTUP_HOME but kept `RUSTUP_TOOLCHAIN=stable`. Both environments then reported 1.101.0, despite the intended MSRV distinction. The reviewer checked effective programs before replay and sent the discrepancy upstream. The coordinator updated the shared Rust runner to assert compiler identities; the actual final matrix uses explicit `1.91.0`. The earlier shorthand was a harness issue, not an arithmetic defect. Any pre-feature claim based on that shorthand needs its own corrected replay; the coordinator owns that follow-through.
+
+The planned checked-rational dependency remained an option rather than a binding implementation choice. Luna used small private checked arithmetic and justified the unchanged dependency surface. Source inspection, an exact bound for near-one periods and independent oracle results supported that choice. No evidence here establishes a wider preference for handwritten arithmetic over established libraries.
+
+Packaging produced different archive hashes on the two Cargo versions even though every unpacked file was byte-identical. Recording both hashes prevented source/version identity from being mistaken for archive identity. M1 and the fresh composition reviewer should identify the actual chosen archive and its resolved path; identical source is insufficient provenance for a byte-pinned handoff.
+
+For subsequent slices, retain the effective-version assertion and the independently derived expectations. The next observation is whether M1 consumes the selected reviewed archive and preserves indices, exact ratios and raw frequency without importing tuning policy into the provider. No framework change or extra process artifact is proposed. The inspected evidence is local; it does not evaluate model effectiveness, hosted CI or a release process.

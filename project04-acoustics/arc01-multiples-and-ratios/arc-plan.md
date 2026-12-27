@@ -27,7 +27,7 @@ Authority ends after local close of both Arc01s. No subsequent arc is authorised
 
 ## Baseline rehearsal
 
-The coordinator rebuilt `music-comp-discrete-maths` 0.1.0 from `1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae` with Rust 1.91.0 and stable 1.101.0. Each archive matched the checksum `762e4a6f2c096801f7adcdbe8508bfa872feeaabb2b248114611572724817986` recorded in the mt-rs lockfile. The original mt-rs 0.8.0 workspace at `99dfc2d3467dce4cdadc79dd3065912e9bc434d5` passed 1,131 tests on stable. Both rehearsals passed debug and release suites, feature checks, staged binary installation, help and packaged README tests using that unpacked provider.
+The coordinator rebuilt `music-comp-discrete-maths` 0.1.0 from `1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae` twice using stable 1.101.0. **Correction on 27 December** — the run labelled MSRV also resolved to stable. Sol caught the toolchain override during D1 review. Neither initial run is evidence of 1.91.0 support. The exact-version reruns are recorded at close. Each initial archive matched the checksum `762e4a6f2c096801f7adcdbe8508bfa872feeaabb2b248114611572724817986` recorded in the mt-rs lockfile. The original mt-rs 0.8.0 workspace at `99dfc2d3467dce4cdadc79dd3065912e9bc434d5` passed 1,131 tests on stable. Both rehearsals passed debug and release suites, feature checks, staged binary installation, help and packaged README tests using that unpacked provider.
 
 Two verification corrections mattered. Count resolved packages in Cargo metadata separately from dependency declarations. Put the provider patch in a disposable parent directory’s Cargo configuration so Clippy sees the same dependency as Cargo. Only scratch lockfiles change. [Rust replay](slice01-multiples-and-ratios/artifacts/replay.rs) and [reproduction notes](slice01-multiples-and-ratios/artifacts/README.md) live in the provider plan. These results predate the feature and cannot close any delivery row.
 
@@ -37,3 +37,4 @@ Sol’s read-only design review at those planning pins confirmed the D1 and M1 s
 
 - 1.0 · 27 December 2026 · Open the first acoustics increment and name its direct harmonics consumer.
 - 1.1 · 27 December 2026 · Duncan selected both isolated source branches and authorised both first arcs through local close.
+- 1.2 · 27 December 2026 · [Slice01 accepted](slice01-multiples-and-ratios/closing-report.md) on `a5914c3` after independent package review.
