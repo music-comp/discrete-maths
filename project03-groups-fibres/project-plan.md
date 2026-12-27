@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.10'
+version: '1.11'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. Arc06 awaits detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. [Arc06](arc06-lifted-search/arc-plan.md) is active. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -86,7 +86,7 @@ A fresh client using the packaged candidate follows the entire musical argument 
 
 ## Authority and next decision
 
-Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc05. See the [arc preflight](arc05-cycles-and-holonomy/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc04 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52148402320) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
+Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc06. See the [arc preflight](arc06-lifted-search/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The [Arc05 source checks](https://github.com/music-comp/discrete-maths/actions/runs/52153877260) passed after both branches were pushed. Subsequent remote operations, version bump and publication remain separate decisions.
 
 Default Two-Contributor Workflow. Duncan is Operator and co-designer. This coordinating chat owns programme direction, arc planning and the first handoff with Duncan. At kickoff the designated CDC context contributes to arc design, prepares slices, reviews CC’s work independently and coordinates acceptance. A separate CC context implements, tests and reports proposed completion. Keep feedback flowing both ways. Escalate changes to the mathematical contract, scope, dependencies, cross-repository work or acceptance criteria to Duncan before proceeding.
 
@@ -105,3 +105,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.8 · 27 December 2026** — Close Arc04 locally at 9bcd2ff. [Two Doors](arc04-edge-transport/slice01-checked-connections/artifacts/README.md) compares both routes and both edge rules. Replay GF05 and GF06 on the final candidate. Arc05 remains unstarted.
 - **1.9 · 27 December 2026** — Open Arc05 after CI on 9bcd2ff. Separate signed circulations from ordered generator walks.
 - **1.10 · 27 December 2026** — Close Arc05 locally at b898130. [The Hinge](arc05-cycles-and-holonomy/slice02-holonomy-and-frames/artifacts/README.md) separates additive counts from ordered returns. Keep GF07–09 open for project replay. Arc06 remains unstarted.
+- **1.11 · 27 December 2026** — Open Arc06 after hosted CI on b898130. Isolate planning writes during parallel acoustics work. Project03 retains release/0.2.x.
