@@ -31,3 +31,4 @@ Apply collaboration-framework 3.2.0, rust-guidelines 2.0.0 and both AGENTS.md fi
 
 - 1.0 · 27 December 2026 · Open after successful Arc04 push and CI. Confirm two sequential slices and the graph boundary.
 - 1.1 · 27 December 2026 · Accept the reviewed slice01-cycle-basis slice at 9650d59 after both package matrices and independent public clients.
+- 1.2 · 27 December 2026 · Open [Slice02](slice02-holonomy-and-frames/slice-plan.md) from the reviewed first pin with the [Sol assignment](slice02-holonomy-and-frames/cc-prompt.md) reconciled against the committed basis.
