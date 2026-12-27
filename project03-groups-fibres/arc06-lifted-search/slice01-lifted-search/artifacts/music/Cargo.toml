@@ -1,0 +1,6 @@
+[package]
+name="the-other-stair"
+version="0.0.0"
+edition="2024"
+[dependencies]
+midly = {version = "=0.5.3",default-features = false, features = ["std","strict"]}

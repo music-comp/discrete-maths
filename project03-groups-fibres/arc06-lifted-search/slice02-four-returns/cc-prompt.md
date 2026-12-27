@@ -1,0 +1,221 @@
+# CC assignment · Arc06 Slice02 · Four Returns in the distributed crate
+
+## Outcome, baseline and authority
+
+Ship a deterministic, runnable `cargo run --locked --offline --example four_returns`
+which carries one musical argument through the six Project03 capabilities using
+the public library. A musician reading the crate README can follow what changes
+at each stage, hear the preserved piece, and reproduce the exact 49 registered
+tuples without any planning checkout. The shortest-walk witness and the original
+composition are separate outputs: another equally short ascent is valid search;
+the preserved base lap determines this piece.
+
+Accepted Slice01 release commit `6dc7766076ff6163e7202d4c8d27982e9f541510` and child planning close `a2a1cfb13d6ee56fcf203dbc3a83f25c3b4c4435`. Use the subsequent Slice02 handoff on this temporary planning worktree. Use only the existing
+`/private/tmp/dmsearch.nZYe3KIM/candidate` release/0.2.x clone and its index.
+Permitted source paths are `examples/four_returns/**`, `Cargo.toml`, `README.md`
+and `.github/workflows/ci.yml`. Preserve all prior APIs, dependency versions,
+features, tests, README demonstrations and notices. No version bump, source-core
+changes, new dependency, reverse mt-rs dependency, remote action, delegation,
+canonical planning write, project acceptance or next-arc work. All custom code,
+including scratch probes and automation, is Rust. Direct standard Git/Cargo and
+compiler commands remain appropriate. Stop and report a contract conflict or a
+required core change before implementing it.
+
+## Required reading and intake
+
+Required-full, at the planning pin supplied on issue: this issued prompt;
+both repository/planning AGENTS.md files; sibling Slice02 `slice-plan.md` and
+`ledger.md`; Arc06 `arc-plan.md` and `ledger.md`; and the complete small Arc05
+arc and two slice `cdc-retrospective.md` files. These retain full registered
+state keys, archived input co-location, ordered transport and committed-package
+checks. The Arc06 plans live under
+`/private/tmp/dmsearch.nZYe3KIM/planning/project03-groups-fibres/arc06-lifted-search/`.
+
+Required-section: Project03 project-plan “Outcome and boundaries”, “Mathematical
+contracts across the arcs”, “Definition of done” and “Authority and next decision”;
+project-ledger GF10–14 (retain GF15–16 as deferred project gates). Read the source
+README from “Computing symmetries of dyad pairings” through its end. Read public
+definitions and examples for `Permutation`, `PermutationGroup`, `FiniteAction`,
+`PeriodicScale`, `Projection`, `Section`, `Torsor`, `Connection`, `CycleBasis`
+and both new search methods at the accepted source pin. Inspect actual
+`Cargo.toml` packaging and full CI. Reference-only: the graph-library survey's
+“petgraph opportunity” and original `artifacts/four-returns/transport.rs` show
+prior design and attribution; historical Python/shell render/replay helpers
+remain archival and must not be run or replaced as part of this slice.
+
+Required-full input prose: the original planning
+`artifacts/four-returns/README.md` instruction score, for original credit,
+instrument assignment, performance assumptions and original input identities.
+Required-data: coordinator-supplied `/private/tmp/dmsearch.nZYe3KIM/inputs/`
+`catalogue.txt`, `walk.txt` and `Four-returns.mid`. The catalogue has exactly
+228 rows, each 12 space-separated u8 values: sorted pitch classes `[4]`,
+`quintal_root(chord,3)` registered physical voices `[4]`, then
+`quartal_root(chord,3)` voices `[4]`, extracted from mt-rs 0.8.0 at
+`99dfc2d3467dce4cdadc79dd3065912e9bc434d5`. Validate every row's widths,
+uniqueness, ascending classes, range and projections; query all rows and retain
+totals and failures. Parse all 49 transcript tuples in physical order, retaining
+lap/step labels and any supplied OTH text without claiming to regenerate spelling.
+The MIDI is preserved input for the external reader; this example need not parse
+MIDI. Copy all three byte-for-byte into `examples/four_returns/`.
+
+Apply collaboration-framework 3.2.0 and rust-guidelines 2.0.0. Retain concise
+reading extents, complete data-query denominators, unresolved items and a
+paraphrased contract readback in `/private/tmp/dmsearch.nZYe3KIM/cc2.md` before
+dependent edits. Recover truncated required reads. No extra intake artifact is
+needed. Confirm the accepted source pin and your exclusive mutation ownership.
+
+## Connected implementation spine
+
+Implement the normal Cargo multi-file example at
+`examples/four_returns/main.rs`, with private sibling modules only if useful.
+Keep musical constants and carry policy inside the example. Embed text inputs
+with `include_str!` or use a documented crate-local path that also works from
+the unpacked package; do not depend on a planning path or invocation cwd.
+No CLI parser or new dependency is needed for this no-argument example.
+
+1. Parse the supplied catalogue once. Build the actual group on 12 pitch
+   classes generated by `x -> x+1` and `x -> -x` modulo 12 using checked
+   `PermutationGroup` with the explicit order-24 bound. Construct its validated
+   `FiniteAction` on the 228 rows by applying each map to all four classes,
+   sorting those classes, then looking up the resulting row. Compute the opening
+   set's orbit and choose its least row as representative. Obtain an actual
+   `action.witness(representative, opening_row)` and apply the induced map to
+   derive the row used downstream. Assert this computed destination is the
+   desired opening set `{0,2,7,9}`; merely printing a witness beside a separately
+   hard-coded starting ID does not connect the stages. Report orbit/stabiliser
+   data, including the order-24 group. Preserve the distinct meaning of the
+   S4 dyad action already explained in the README; T/I is a different action.
+2. Build two separate four-state successor families above every row using
+   `PeriodicScale` and the supplied quintal/quartal seeds. Preserve physical
+   voice order; scalar +1 is a successor in both families, even though historical
+   quartal inversion numbering uses predecessors. Construct all four states
+   modulo one *common* octave displacement, never independent octave reduction
+   and never sorting physical voices. Use the computed opening row from step 1
+   to select its registered `[48,55,62,69]` representative and to derive its
+   scalar successor `[50,57,67,72]`. Expose the family projection and a section
+   through `Projection`; demonstrate a C4 regular action with `FiniteAction`
+   and `Torsor::relative` for the opening family. A coarser projection to base
+   rows may combine eight states, but a four-state torsor must use one family.
+3. Reconstruct the full simple graph from the 228 class sets: a legal edge has
+   exactly three common classes and its sole removed/added class differs by
+   +/-1 modulo 12. Assert 600 unordered edges and connectedness. For each
+   directed edge and all eight source representatives, carry the unique moving
+   physical voice by the signed semitone into the vacant target class. Match
+   exactly one state in the same target family modulo common octaves. Build
+   checked forward and reverse `Connection` labels. There are 9,600 directed
+   representative checks; preserve the separation of global state ID, finite
+   local rank and full registered tuple. Build the comparison connection that
+   preserves each supplied local successor index along every edge.
+4. Recover the first lap's base walk from the recorded transcript's pitch-class
+   sets. Starting twice from the computed opening tuple, use those base vertices
+   to carry the first six changes forward and the last six edges backwards
+   (destinations rows 11 down through 6). Derive registered arrivals
+   `[48,56,65,71]` and `[47,53,60,68]`. One scalar step in the target collection
+   carries the second exactly to the first. Also use the finite connection's
+   walk/lift/compare operations, retaining endpoint and local rank. Copying the
+   archived registered tuples backwards would be the wrong experiment.
+5. Build `CycleBasis` on that graph, rooted at the computed opening row.
+   Assert 227 tree edges and 373 fundamental cycles. Use the actual common-tone
+   connection to compute loop maps and its bounded holonomy, and compare the
+   fixed-index connection. Both four-state families have order-four common-tone
+   returns and order-one fixed-index returns. Recheck all fundamental offsets
+   against signed semitone sum /12 modulo four. Apply `tree_frames` and
+   `reframe`, assert every tree map is identity, and compare returned loop
+   cycle structure/subgroup at the same base point. Carry these computed
+   objects onward; do not replace the full graph with a hand-built single lap.
+6. Ask `shortest_lift_by` for the full registered target
+   `[50,57,67,72]` above the same opening chord. `valid` enforces explicit MIDI
+   bounds 0..=127, distinct ordered voices and agreement with the finite state's
+   family representative modulo common octaves. `advance` uses the actual
+   directed carry and accepts only componentwise ascending moves; generated
+   invalid/range-exceeding states are skipped. Use a named finite discovery
+   budget sufficient for this input and report it; never use budget as a
+   preallocation size. Verify the inclusive 13-state result, one +1 voice at
+   every step, all projections/ranks and exact target. State the lower bound
+   `2+2+5+3=12`, attained by the result, while base graph distance is zero.
+   Do not assert this search chooses the original composition's base route.
+7. Separately replay the archived first lap's *base* destinations four times
+   from `[48,55,62,69]`, computing each new tuple by carry. Never replay its
+   stored pitches as instructions. Compare every computed tuple to all 49
+   archived tuples, preserving each physical player's slot. Check lap-end bass
+   classes C,D,G,A,C and final `[60,67,74,81]`; each lap is one scalar step,
+   and four laps recover finite rank one octave higher. Print the deterministic
+   result and a concise stage summary suitable for the README.
+
+The original composition is user-provided material; preserve its exact score
+and transcript. Archive the supplied MIDI unchanged. The coordinator owns
+strict external Rust-reader verification of 13 attacks per part, releases,
+timing and final silence, and the external mt-rs comparison. Those checks must
+remain explicit in your return; a copied file or passed example does not prove
+MIDI semantics or every mt-rs match.
+
+## Documentation, package and CI
+
+Add the sixth runnable README demonstration for constrained search and a
+connected Four Returns walkthrough linking its five preceding capabilities.
+Keep the existing independent runnable snippets intact. Provide the exact Cargo
+command, expected numeric outcomes, inputs, first-use meanings of fibre,
+section, successor, frame and holonomy, explicit period/family/common-octave
+assumptions, registered range/budget limitations and the distinction between
+finite rank return and sounding octave return. Explain that base distance zero
+does not answer a registered target. Describe MIDI as a study, avoiding listening
+or acoustic claims. Include a relative playable/download link to
+`examples/four_returns/Four-returns.mid`, a relative transcript link, and the
+original credit to Duncan McGreggor and Sofie's OTH investigation. Record the
+catalogue's mt-rs version/pin and supplied score provenance near the example.
+Adapt historical replay instructions for this shipped Rust example; no planning
+checkout, shell script or Python renderer is required to run it.
+
+Extend the explicit Cargo package allowlist with `examples/four_returns/**`.
+Include main/modules, catalogue, walk and original MIDI; no build outputs or
+external MIDI-reader dependency enters the crate. Keep the dependency and
+feature graph unchanged. Add the example execution to the existing stable and
+1.91.0 CI jobs, retaining all existing debug/release, fmt, Clippy, docs and
+package gates including the new Slice01 search release test. The branch triggers
+already cover release/0.2.x and must remain so. Custom automation stays Rust.
+
+## Coordinator review of the draft
+
+Also wrap the Slice01 README snippet in a visible `fn main() -> Result<(), Box<dyn std::error::Error>>` with `Ok(())`. The rustdoc-specific hidden line in the prior revision is visible on GitHub. Keep the adjacent rustdoc examples intact. Ensure the README opening describes the scope up to lifted search and points to this runnable example. Use one shared finite state numbering with two separate four-element torsors where appropriate. Keep the primary action witness causally connected to the chosen opening. Do not hardcode the 12-step route. The original credit and downloadable relative MIDI link are mandatory.
+
+## Behavior evidence and handoff
+
+Use the example's assertion path to validate its computed intermediates and
+complete 49-row replay. These are meaningful point-of-use checks; no separate
+test suite that restates private helpers is required. Expected midpoint tuples,
+12-step displacement lower bound, graph/cycle/group totals and archived tuples
+are independent oracles against plausible wrong implementations: sorted voices,
+rank-only keys, octave reduction per voice, predecessor/successor confusion,
+reverse tuple playback, fixed-index transport and a fabricated one-lap graph.
+The independent reviewer supplies separate search/orbit/transport clients.
+
+On both provisioned compiler homes
+`/private/tmp/dmgroups.E4KfaAGP/current` (stable) and
+`/private/tmp/dmgroups.E4KfaAGP/rustup` (1.91.0), use offline locked Cargo with
+targets only under `/private/tmp/dmsearch.nZYe3KIM` and run:
+
+```text
+cargo fmt --all -- --check
+cargo clippy --locked --offline --all-targets --all-features -- -D warnings
+cargo test --locked --offline --all-features
+cargo test --locked --offline --release --test search
+cargo run --locked --offline --example four_returns
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --offline --no-deps --all-features
+```
+
+Commands need `require_escalated` with the usual reason because this environment's
+configured CODEX_HOME writable root contains a symlink. This execution substrate
+does not expand the authorized path or action scope.
+
+Inspect the scoped staged diff, stage explicit changed files only and commit
+locally. Immediately return clean commit/tree IDs. The coordinator will run
+package archive/allowlist checks, unpacked builds and all six external README
+clients, the external mt-rs oracle and MIDI reader from that exact commit on both
+compilers. Do not claim these unrun coordinator checks as your own results.
+
+Complete `/private/tmp/dmsearch.nZYe3KIM/cc2.md` with intake/readback, inventory,
+actual commands/exits, graph/family/route/search/replay assertions, dependency
+and provenance decisions, proposed Slice02/GF10–14 dispositions and slice-to-arc
+bubble-up. Report unresolved claims and coverage limits explicitly. Do not
+self-accept, alter canonical ledgers, or infer project acceptance from arc work.
+Await independent review of the exact candidate pin.
