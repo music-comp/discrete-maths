@@ -20,7 +20,12 @@ Canonical planning and release-0.2.x are linked worktrees in /Users/oubiwann/lab
 
 [Slice01 close](slice01-aligned-scales/closing-report.md) · [Verification](slice01-aligned-scales/cdc-verification.md) · [Retrospective](slice01-aligned-scales/cdc-retrospective.md) · [Reproduction](slice01-aligned-scales/artifacts/README.md)
 
+## Local close
+
+[Composition](closing-report.md) · [Independent gate](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Autonomous authority ends here.
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the signed generalised transposition increment after both Arc01 pushes and CI.
 - 1.1 · 27 December 2026 · Slice01 integrated at e1fee0f. Explicit origins and signed carries cover both arrivals. The sparse-domain oracle checks present residues directly.
+- 1.2 · 27 December 2026 · Independent composition passed on both compiler lines. Close locally with all four arc checks reproduced.

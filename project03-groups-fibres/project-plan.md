@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.3'
+version: '1.4'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/arc-plan.md) is active. Arcs03–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. Arcs03–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -98,3 +98,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.1 · 27 December 2026** — Open Arc01 with a dedicated worktree and independent action-law and package checks.
 - **1.2 · 27 December 2026** — Arc01 closed locally after independent review of the packaged finite action API and mt-rs compatibility. Preserve the distinction between source elements and induced maps. Arcs02–06 retain their original boundaries. The next unstarted capability is generalised transposition.
 - **1.3 · 27 December 2026** — Open Arc02 after CI on 0a452fe. Use registered origins to make alignment and register explicit.
+- **1.4 · 27 December 2026** — Close Arc02 locally at e1fee0f. [Two Ways Home](arc02-generalised-transposition/slice01-aligned-scales/artifacts/README.md) demonstrates registered alignment. GF03 remains a final-candidate check. Arc03 is unstarted.
