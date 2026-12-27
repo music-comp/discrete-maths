@@ -31,9 +31,14 @@ Apply collaboration-framework 3.2.0, rust-guidelines 2.0.0 and both AGENTS.md fi
 
 [Slice close](slice02-holonomy-and-frames/closing-report.md) · [Review](slice02-holonomy-and-frames/cdc-verification.md) · [Retrospective](slice02-holonomy-and-frames/cdc-retrospective.md) · [Reproduction](slice02-holonomy-and-frames/artifacts/README.md)
 
+## Local close
+
+[Composition](closing-report.md) · [Independent gate](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Autonomous authority ends here.
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open after successful Arc04 push and CI. Confirm two sequential slices and the graph boundary.
 - 1.1 · 27 December 2026 · Accept the reviewed slice01-cycle-basis slice at 9650d59 after both package matrices and independent public clients.
 - 1.2 · 27 December 2026 · Open [Slice02](slice02-holonomy-and-frames/slice-plan.md) from the reviewed first pin with the [Sol assignment](slice02-holonomy-and-frames/cc-prompt.md) reconciled against the committed basis.
 - 1.3 · 27 December 2026 · Accept the reviewed slice02-holonomy-and-frames slice at b898130 after both package matrices and independent public clients.
+- 1.4 · 27 December 2026 · Close both slices after separate verification of the integrated package and the two rules, trees and frame choices.
