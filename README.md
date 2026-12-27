@@ -647,3 +647,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 The tree frames keep the root's labels and make tree edges identities.
 The return still exchanges two ranks. The ranks are the supplied ordering
 of voicings, with no inherent musical meaning.
+
+## Find a shortest lifted route
+
+A route follows base edges, but its arrival also depends on the edge maps.
+The shortest route to a global state can therefore differ from the shortest
+route to its base. Search counts distinct discoveries, including the endpoints.
+A limit error leaves reachability undecided. A returned `None` proves that
+the reachable states were exhausted.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::Projection, graph::Graph, group::Permutation, transport::Connection,
+};
+
+let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+let projection = Projection::new(3, vec![0, 1, 2])?;
+let connection = Connection::new(&graph, &projection,
+    graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))))?;
+assert_eq!(connection.shortest_lift(0, 2, 3)?, Some(vec![0, 2]));
+
+// A directional policy makes a lap increase a caller-defined register.
+let path = connection.shortest_lift_by(
+    (0, 0u8), (0, 1u8), 4,
+    |_, register| *register <= 1,
+    |from, register, to| match (from, to) {
+        (0, 1) | (1, 2) => Some(*register),
+        (2, 0) => register.checked_add(1),
+        _ => None,
+    },
+)?;
+assert_eq!(path, Some(vec![(0, 0), (1, 0), (2, 0), (0, 1)]));
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+The transition receives the source global ID, its register and the transported
+target global ID. Returning `None` blocks the step. The validity predicate
+filters generated pairs and checks both endpoints. Both policies must be
+deterministic. The complete pair identifies a state, so a lap can return to
+the same global ID at a different register. Base neighbours are considered in
+ascending order, with first discovery breaking ties. The limit is a ceiling
+on distinct valid discoveries and does not preallocate storage.

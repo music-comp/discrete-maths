@@ -1,8 +1,8 @@
-//! Transport between fibres along explicitly supplied graph walks.
+//! Transport and shortest searches between fibres of a graph.
 //!
 //! Local ranks are positions in the ascending global IDs of each fibre.
 //! An edge map sends source ranks to target ranks. Products apply the
-//! rightmost map first. No route is chosen by the connection.
+//! rightmost map first. Walks can be supplied explicitly or found by bounded shortest search.
 //!
 //! Two routes can land on the same chord with different voicings. Here
 //! three chord labels form a triangle. The chosen maps use the listed
@@ -573,3 +573,6 @@ impl Connection<'_> {
         )?)
     }
 }
+
+mod search;
+pub use search::SearchError;
