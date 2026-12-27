@@ -9,3 +9,5 @@ The coordinator reviewed the manifests, existing source exports and sequence err
 ## Assignment history
 
 - 27 December 2026 · Initial design for the paired Arc01 preflight. No assignment issued yet. Check warning-denied Clippy on both compilers before proposing completion.
+
+- 27 December 2026 · [First assignment](cc-prompt.md) issued to Luna after worktree and pin checks. Sol reviews the arithmetic and the package independently.
