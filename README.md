@@ -1,6 +1,6 @@
 # The Discrete Mathematics of Music
 
-**[Project03 · Groups, fibres and generalised transposition](project03-groups-fibres/project-plan.md)** · [Acceptance ledger](project03-groups-fibres/ledger.md) · Planned
+**[Project03 · Groups, fibres and generalised transposition](project03-groups-fibres/project-plan.md)** · [Acceptance ledger](project03-groups-fibres/ledger.md) · [Arc01 · Finite groups, active](project03-groups-fibres/arc01-finite-groups/arc-plan.md)
 
 How can two groups of players reach the same chord with different bass notes? Take the two routes through [*Four Returns*](artifacts/four-returns/README.md) and compare what each voice does.
 

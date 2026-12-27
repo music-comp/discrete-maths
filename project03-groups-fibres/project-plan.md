@@ -1,7 +1,7 @@
 ---
 project: project03-groups-fibres
-version: '1.0'
-status: planned
+version: '1.1'
+status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
 related: ["project01-extract-general-maths", "music-comp/mt-rs project09-dyad-space-and-remaining-maths", "music-comp-mt 0.8.0"]
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-All six arcs are planned at project level. None is open or closed. The first usable increment is **Arc01**. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/arc-plan.md) is the first usable increment and is active. Arcs02–06 await detailed planning. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -86,7 +86,7 @@ A fresh client using the packaged candidate follows the entire musical argument 
 
 ## Authority and next decision
 
-Duncan confirmed `.worktrees/planning/project03-groups-fibres/` on the independent `planning` branch. This assignment covers the project roadmap and ledger. I propose `release/0.2.x` from 0.1.0 for the implementation. The branch, version, execution mode, model assignments, pushes, tags and publication remain undecided.
+Duncan confirmed `.worktrees/planning/project03-groups-fibres/`, the `release/0.2.x` implementation branch from 0.1.0 and Autonomous Mode through the local close of Arc01. See the [arc preflight](arc01-finite-groups/arc-plan.md#preflight-and-authority) for the approved Codex roles and handoffs. The initial planning push is complete. Subsequent remote operations, version bump and publication remain separate decisions.
 
 Default Two-Contributor Workflow. Duncan is Operator and co-designer. This coordinating chat owns programme direction, arc planning and the first handoff with Duncan. At kickoff the designated CDC context contributes to arc design, prepares slices, reviews CC’s work independently and coordinates acceptance. A separate CC context implements, tests and reports proposed completion. Keep feedback flowing both ways. Escalate changes to the mathematical contract, scope, dependencies, cross-repository work or acceptance criteria to Duncan before proceeding.
 
@@ -95,3 +95,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 ## Version History
 
 - **1.0 · 27 December 2026** — Initial six-arc roadmap following Project02. Duncan chose the short directory name. The two routes through *Four Returns* connect the action on a single collection to the choice of transport between collections.
+- **1.1 · 27 December 2026** — Open Arc01 with a dedicated worktree and independent action-law and package checks.
