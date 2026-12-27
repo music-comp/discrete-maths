@@ -29,3 +29,4 @@ Follow both AGENTS files, collaboration-framework 3.2.0 and rust-guidelines 2.0.
 
 - 1.0 · 27 December 2026 · Open after Arc05 hosted checks. Distinguish finite and registered search and separate the shortest-walk witness from literal replay.
 - 1.1 · 27 December 2026 · Accept [slice01-lifted-search](slice01-lifted-search/closing-report.md) at 6dc7766 with dual-compiler package evidence and independent review.
+- 1.2 · 27 December 2026 · Open [Slice02](slice02-four-returns/slice-plan.md) with a [reviewed handoff](slice02-four-returns/cc-prompt.md) against 6dc7766. Include a copyable standalone README example.
