@@ -1,0 +1,39 @@
+PASS "arc01_catalogue"
+T/I: 5472 images, 51984 witness queries, 228 stabilisers, orbit sizes {6: 2, 12: 6, 24: 6}
+The degree-four dihedral group is exactly the stabiliser of C-G / D-A.
+I9 maps C G D A to A D G C. Slot permutation [3, 2, 1, 0] fixes all three unordered pairings.
+PASS "arc01_independent"
+
+running 6 tests
+test impossible_materialisation_is_rejected_before_indexing_or_allocation ... ok
+test empty_carrier_disconnected_actions_and_checked_indices ... ok
+test s4_pairings_keep_all_source_elements_and_check_every_query ... ok
+test all_s3_generator_subsets_and_capacity_boundaries ... ok
+test exhaustive_permutation_laws_and_invalid_images ... ok
+test exhaustive_s3_assignments_distinguish_maps_from_homomorphisms ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+PASS "arc02_catalogue"
+29184 signed shifts and inverse returns, 43776 T/I checks, 33440 bounded steps including 912 rejected
+Return [50, 57, 67, 72]
+Return [55, 60, 69, 74]
+Return [57, 62, 72, 79]
+Return [60, 67, 74, 81]
+PASS "arc02_independent"
+Sol independent Arc02: walking=927996, extreme=2825, laws=14546, negative=19, typed=21; all passed
+PASS "arc03_catalogue"
+228 pitch sets, 456 family fibres, 1824 distinct selected states, 7296 relative motions, 29184 origin checks, midpoint +1 and reverse +3
+PASS "arc03_independent"
+independent public API checks passed: 434 projections, 856 accepted sections, 216 nonabelian triples; sparse usize::MAX and admission boundaries checked
+PASS "arc04_independent"
+independent oracle: 1853 walks, 11731 joins, 5501 lifts, 4969 target comparisons; invalid/empty/sparse/disconnected boundaries passed
+PASS "arc05_cycles_catalogue"
+root 27, 227 tree edges, 373 coordinates, signed turns {-1: 2, 0: 315, 1: 56}, nonzero score coordinates 2
+root 71, 227 tree edges, 373 coordinates, signed turns {-1: 6, 0: 327, 1: 40}, nonzero score coordinates 2
+PASS "arc05_cycles_independent"
+PASS independent CycleBasis: 6506 graph/root cases; 8563 oriented cycles; 82148 integral coefficient tuples; 4374 extreme arithmetic tuples
+PASS "arc05_holonomy_independent"
+PASS independent holonomy: 20764 labelled graph/root cases; 22252 based component groups; 32248 fundamental loop pointwise checks
+PASS "arc06_search_independent"
+independent search oracle: 466560 finite and 13824 augmented comparisons passed
