@@ -16,6 +16,11 @@ Duncan selected the same OpenAI Codex Autonomous Mode through local Arc02 close 
 
 Canonical planning and release-0.2.x are linked worktrees in /Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/. CC owns only /private/tmp/dm02.Z3J7pUR0/candidate, a clean remote-free release/0.2.x clone at the same SHA. Verify branch and tree on transfer. Separate build targets. Use both AGENTS.md files, Rust-only helpers, collaboration-framework 3.2.0, rust-guidelines 2.0.0 and Rust 2024 on 1.91.0 and stable 1.101.0. Verify the packaged README via Cargo as learned in Arc01.
 
+## Slice disposition
+
+[Slice01 close](slice01-aligned-scales/closing-report.md) · [Verification](slice01-aligned-scales/cdc-verification.md) · [Retrospective](slice01-aligned-scales/cdc-retrospective.md) · [Reproduction](slice01-aligned-scales/artifacts/README.md)
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the signed generalised transposition increment after both Arc01 pushes and CI.
+- 1.1 · 27 December 2026 · Slice01 integrated at e1fee0f. Explicit origins and signed carries cover both arrivals. The sparse-domain oracle checks present residues directly.
