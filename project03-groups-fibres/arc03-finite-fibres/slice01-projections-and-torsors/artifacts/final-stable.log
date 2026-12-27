@@ -1,0 +1,537 @@
+command: ["/private/tmp/dmfibre.GFPMJ7kQ/matrix", "/private/tmp/dmfibre.GFPMJ7kQ/checked2", "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable", "/private/tmp/dmfibre.GFPMJ7kQ/mt", "/private/tmp/dmfibre.GFPMJ7kQ/catalogue.rs"]
+status: exit status: 0
+stdout:
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "--version"
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "fmt" "--all" "--" "--check"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "clippy" "--locked" "--all-targets" "--all-features" "--" "-D" "warnings"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--locked" "--all-features"
+
+running 1 test
+test finite::tests::final_combination_at_maximum_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test incidence_matches_direct_membership ... ok
+test maxima_match_direct_reference ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test invalid_inputs_and_precedence ... ok
+test maximum_period ... ok
+test canonical_distance_bounds_and_error_order ... ok
+test partitions_and_traversals ... ok
+test positive_ordered_gaps ... ok
+test signed_translation_examples_and_errors ... ok
+test signed_complements_without_narrow_negation ... ok
+test signed_translation_integer_extremes ... ok
+test every_seven_pulse_subset_and_cut ... ok
+test canonical_distances_and_complements ... ok
+test translation_orbits_match_wide_reference ... ok
+test signed_translation_matches_walk_and_composition ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 5 tests
+test projection_and_section_boundaries ... ok
+test admission_and_errors ... ok
+test four_returns_families_and_common_octaves ... ok
+test noncommuting_regular_action_and_origins ... ok
+test enumerate_projections_and_sections ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 6 tests
+test exchange_checks_domain_and_canonical_inputs ... ok
+test constructors_membership_and_ambient_periods ... ok
+test rotation_root_and_template_controls ... ok
+test extremes_do_not_require_period_sized_storage ... ok
+test combinations_match_bitmasks_and_boundaries ... ok
+test all_twelve_point_sets_against_independent_oracles ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+
+running 3 tests
+test chains_preserve_state_and_first_typed_error_without_clone ... ok
+test labelled_images_have_stable_precedence_and_checked_invariants ... ok
+test signed_distances_match_integer_oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test projections_and_translations ... ok
+test lifts_preserve_order_and_report_first_failure ... ok
+test all_small_directed_graphs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 6 tests
+test common_neighbors_invalid_and_repeated_edges ... ok
+test validation_storage_and_order ... ok
+test empty_singleton_and_disconnected_conventions ... ok
+test bfs_predecessor_order_is_not_vertex_order ... ok
+test count_overflow_does_not_block_distance_or_paths ... ok
+test exhaustive_simple_graphs_through_five ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+
+running 5 tests
+test action_validation_and_disconnected_queries ... ok
+test bounded_closure_and_determinism ... ok
+test all_dyad_pairings_retain_acting_elements ... ok
+test permutation_laws_and_invalid_images ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 2 tests
+test errors_and_bypasses ... ok
+test every_graph_and_induced_subset_through_five_vertices ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+
+
+running 5 tests
+test assignment_boundaries_and_identity ... ok
+test layered_boundaries_callbacks_and_overflow ... ok
+test long_ties_keep_only_requested_histories ... ok
+test assignment_matches_exhaustive_permutations ... ok
+test layered_paths_match_exhaustive_cartesian_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+
+running 4 tests
+test standard_rotations_respect_repetition_and_empty_input ... ok
+test literal_prefixes_and_boundaries ... ok
+test finite_frames_and_pairs_match_direct_enumeration ... ok
+test finite_words_match_independent_wide_sums ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test domains_and_validation ... ok
+test extreme_sparse_and_cancellation ... ok
+test ordered_voices_and_bounds ... ok
+test alignment_inverse_composition_and_register ... ok
+test musical_and_equivariance_laws ... ok
+test small_domain_walks_and_carries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 5 tests
+test uniform_shift_preserves_positions_and_checks_overflow ... ok
+test walks_reduce_each_step_without_limiting_turns ... ok
+test signed_integrals_and_differences_use_checked_intermediates ... ok
+test permutations_match_independent_selection ... ok
+test neighbours_match_unit_search_and_error_precedence ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 27 tests
+test src/cyclic.rs - cyclic::forward_gap (line 93) ... ok
+test src/cyclic.rs - cyclic::forward_distance (line 120) ... ok
+test src/cyclic.rs - cyclic::cyclic_gaps (line 202) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 162) ... ok
+test src/sequence.rs - sequence::finite_groups (line 75) ... ok
+test src/traversal.rs - traversal::index_permutations (line 21) ... ok
+test src/traversal.rs - traversal::walk (line 99) ... ok
+test src/finite.rs - finite::combinations (line 243) ... ok
+test src/sequence.rs - sequence::strided_pairs (line 103) ... ok
+test src/traversal.rs - traversal::neighbour_displacements (line 134) ... ok
+test src/optimisation.rs - optimisation::top_k_layered_paths (line 228) ... ok
+test src/group.rs - group::Permutation::compose (line 134) ... ok
+test src/cyclic.rs - cyclic::centred_distance (line 334) ... ok
+test src/finite/actions.rs - finite::actions::try_chain (line 138) ... ok
+test src/optimisation.rs - optimisation::positional_l1 (line 79) ... ok
+test src/fibre.rs - fibre (line 10) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 151) ... ok
+test src/finite.rs - finite::CyclicSet::new (line 24) ... ok
+test src/cyclic.rs - cyclic::points_from_gaps (line 241) ... ok
+test src/traversal.rs - traversal::integrate (line 64) ... ok
+test src/cyclic.rs - cyclic::index_orbits (line 283) ... ok
+test src/sequence.rs - sequence::pairs_within (line 118) ... ok
+test src/finite.rs - finite::rooted_steps (line 334) ... ok
+test src/sequence.rs - sequence::exclusive_prefix_sums (line 41) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_to (line 174) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::shift (line 150) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_voices (line 227) ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.45s; merged doctests compilation took 0.31s
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--locked" "--release" "--all-features"
+
+running 1 test
+test finite::tests::final_combination_at_maximum_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test incidence_matches_direct_membership ... ok
+test maxima_match_direct_reference ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test invalid_inputs_and_precedence ... ok
+test canonical_distance_bounds_and_error_order ... ok
+test maximum_period ... ok
+test every_seven_pulse_subset_and_cut ... ok
+test positive_ordered_gaps ... ok
+test signed_complements_without_narrow_negation ... ok
+test partitions_and_traversals ... ok
+test signed_translation_examples_and_errors ... ok
+test signed_translation_integer_extremes ... ok
+test canonical_distances_and_complements ... ok
+test translation_orbits_match_wide_reference ... ok
+test signed_translation_matches_walk_and_composition ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test four_returns_families_and_common_octaves ... ok
+test noncommuting_regular_action_and_origins ... ok
+test admission_and_errors ... ok
+test projection_and_section_boundaries ... ok
+test enumerate_projections_and_sections ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 6 tests
+test combinations_match_bitmasks_and_boundaries ... ok
+test constructors_membership_and_ambient_periods ... ok
+test rotation_root_and_template_controls ... ok
+test exchange_checks_domain_and_canonical_inputs ... ok
+test extremes_do_not_require_period_sized_storage ... ok
+test all_twelve_point_sets_against_independent_oracles ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 3 tests
+test labelled_images_have_stable_precedence_and_checked_invariants ... ok
+test chains_preserve_state_and_first_typed_error_without_clone ... ok
+test signed_distances_match_integer_oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test lifts_preserve_order_and_report_first_failure ... ok
+test projections_and_translations ... ok
+test all_small_directed_graphs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test common_neighbors_invalid_and_repeated_edges ... ok
+test validation_storage_and_order ... ok
+test empty_singleton_and_disconnected_conventions ... ok
+test bfs_predecessor_order_is_not_vertex_order ... ok
+test count_overflow_does_not_block_distance_or_paths ... ok
+test exhaustive_simple_graphs_through_five ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 5 tests
+test all_dyad_pairings_retain_acting_elements ... ok
+test bounded_closure_and_determinism ... ok
+test action_validation_and_disconnected_queries ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+test permutation_laws_and_invalid_images ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test errors_and_bypasses ... ok
+test every_graph_and_induced_subset_through_five_vertices ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 5 tests
+test assignment_boundaries_and_identity ... ok
+test layered_boundaries_callbacks_and_overflow ... ok
+test long_ties_keep_only_requested_histories ... ok
+test assignment_matches_exhaustive_permutations ... ok
+test layered_paths_match_exhaustive_cartesian_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 4 tests
+test standard_rotations_respect_repetition_and_empty_input ... ok
+test literal_prefixes_and_boundaries ... ok
+test finite_words_match_independent_wide_sums ... ok
+test finite_frames_and_pairs_match_direct_enumeration ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test domains_and_validation ... ok
+test extreme_sparse_and_cancellation ... ok
+test ordered_voices_and_bounds ... ok
+test musical_and_equivariance_laws ... ok
+test alignment_inverse_composition_and_register ... ok
+test small_domain_walks_and_carries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test walks_reduce_each_step_without_limiting_turns ... ok
+test signed_integrals_and_differences_use_checked_intermediates ... ok
+test permutations_match_independent_selection ... ok
+test uniform_shift_preserves_positions_and_checks_overflow ... ok
+test neighbours_match_unit_search_and_error_precedence ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 27 tests
+test src/sequence.rs - sequence::exclusive_prefix_sums (line 41) ... ok
+test src/fibre.rs - fibre (line 10) ... ok
+test src/traversal.rs - traversal::walk (line 99) ... ok
+test src/traversal.rs - traversal::integrate (line 64) ... ok
+test src/optimisation.rs - optimisation::top_k_layered_paths (line 228) ... ok
+test src/cyclic.rs - cyclic::centred_distance (line 334) ... ok
+test src/cyclic.rs - cyclic::points_from_gaps (line 241) ... ok
+test src/sequence.rs - sequence::finite_groups (line 75) ... ok
+test src/cyclic.rs - cyclic::forward_gap (line 93) ... ok
+test src/finite.rs - finite::CyclicSet::new (line 24) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 151) ... ok
+test src/group.rs - group::Permutation::compose (line 134) ... ok
+test src/sequence.rs - sequence::pairs_within (line 118) ... ok
+test src/cyclic.rs - cyclic::cyclic_gaps (line 202) ... ok
+test src/cyclic.rs - cyclic::forward_distance (line 120) ... ok
+test src/cyclic.rs - cyclic::index_orbits (line 283) ... ok
+test src/optimisation.rs - optimisation::positional_l1 (line 79) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 162) ... ok
+test src/finite/actions.rs - finite::actions::try_chain (line 138) ... ok
+test src/finite.rs - finite::rooted_steps (line 334) ... ok
+test src/traversal.rs - traversal::index_permutations (line 21) ... ok
+test src/finite.rs - finite::combinations (line 243) ... ok
+test src/traversal.rs - traversal::neighbour_displacements (line 134) ... ok
+test src/sequence.rs - sequence::strided_pairs (line 103) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_to (line 174) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_voices (line 227) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::shift (line 150) ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.83s; merged doctests compilation took 0.65s
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "doc" "--locked" "--no-deps" "--all-features"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "package" "--locked" "--list"
+.cargo_vcs_info.json
+Cargo.lock
+Cargo.toml
+Cargo.toml.orig
+LICENSE
+NOTICE.md
+README.md
+src/choice.rs
+src/cyclic.rs
+src/fibre.rs
+src/finite/actions.rs
+src/finite.rs
+src/geometry.rs
+src/graph.rs
+src/group.rs
+src/lib.rs
+src/optimisation.rs
+src/sequence.rs
+src/traversal/transposition.rs
+src/traversal.rs
+tests/choice.rs
+tests/cyclic.rs
+tests/fibres.rs
+tests/finite.rs
+tests/finite_actions.rs
+tests/geometry.rs
+tests/graph.rs
+tests/groups.rs
+tests/induced.rs
+tests/optimisation.rs
+tests/sequence.rs
+tests/transposition.rs
+tests/traversal.rs
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/checked2" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "package" "--locked"
+RUN "tar" "-xf" "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/package/music-comp-discrete-maths-0.1.0.crate" "-C" "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/dist"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/dist/music-comp-discrete-maths-0.1.0" && "cargo" "build" "--locked" "--offline"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client" && "cargo" "generate-lockfile" "--offline"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client" && "cargo" "tree" "--locked" "--offline" "--depth" "2"
+actual-catalogue v0.0.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client)
+├── music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/dist/music-comp-discrete-maths-0.1.0)
+│   └── petgraph v0.8.3
+└── music-comp-mt v0.8.0 (/private/tmp/dmfibre.GFPMJ7kQ/mt/crates/mt)
+    ├── music-comp-discrete-maths v0.1.0
+    ├── regex v1.13.2
+    ├── strum v0.28.0
+    ├── strum_macros v0.28.0 (proc-macro)
+    └── thiserror v2.0.24
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client" && "cargo" "test" "--doc" "--locked" "--offline"
+
+running 23 tests
+test src/../README.md - (line 338) ... ok
+test src/../README.md - (line 449) ... ok
+test src/../README.md - (line 195) ... ok
+test src/../README.md - (line 137) ... ok
+test src/../README.md - (line 108) ... ok
+test src/../README.md - (line 57) ... ok
+test src/../README.md - (line 403) ... ok
+test src/../README.md - (line 296) ... ok
+test src/../README.md - (line 91) ... ok
+test src/../README.md - (line 222) ... ok
+test src/../README.md - (line 120) ... ok
+test src/../README.md - (line 11) ... ok
+test src/../README.md - (line 271) ... ok
+test src/../README.md - (line 315) ... ok
+test src/../README.md - (line 42) ... ok
+test src/../README.md - (line 482) ... ok
+test src/../README.md - (line 426) ... ok
+test src/../README.md - (line 238) ... ok
+test src/../README.md - (line 167) ... ok
+test src/../README.md - (line 28) ... ok
+test src/../README.md - (line 181) ... ok
+test src/../README.md - (line 70) ... ok
+test src/../README.md - (line 206) ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+all doctests ran in 0.76s; merged doctests compilation took 0.58s
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client" && "cargo" "run" "--locked" "--offline"
+228 pitch sets, 456 family fibres, 1824 distinct selected states, 7296 relative motions, 29184 origin checks, midpoint +1 and reverse +3
+
+stderr:
+    Checking foldhash v0.1.5
+    Checking equivalent v1.0.3
+    Checking hashbrown v0.17.2
+    Checking fixedbitset v0.5.9
+    Checking hashbrown v0.15.5
+    Checking indexmap v2.15.0
+    Checking petgraph v0.8.3
+    Checking music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.28s
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.61s
+     Running unittests src/lib.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/a72b5d8b2068e919/out/music_comp_discrete_maths-a72b5d8b2068e919)
+     Running tests/choice.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/7c478484d209cffd/out/choice-7c478484d209cffd)
+     Running tests/cyclic.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/6944e746f27afe13/out/cyclic-6944e746f27afe13)
+     Running tests/fibres.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/a8dfa3299c5ab51b/out/fibres-a8dfa3299c5ab51b)
+     Running tests/finite.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/39e3fb5ef8ca5d32/out/finite-39e3fb5ef8ca5d32)
+     Running tests/finite_actions.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/8d3d32ab09616088/out/finite_actions-8d3d32ab09616088)
+     Running tests/geometry.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/5d6bdb5f552b25f2/out/geometry-5d6bdb5f552b25f2)
+     Running tests/graph.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/aebb0bb6c0e11381/out/graph-aebb0bb6c0e11381)
+     Running tests/groups.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/97f5db25fc9f6cf1/out/groups-97f5db25fc9f6cf1)
+     Running tests/induced.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/9642bc0711b5e499/out/induced-9642bc0711b5e499)
+     Running tests/optimisation.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/4e2f3fcafa7d25f1/out/optimisation-4e2f3fcafa7d25f1)
+     Running tests/sequence.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/a03922b4988b184f/out/sequence-a03922b4988b184f)
+     Running tests/transposition.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/5c8c1cddac2f60c1/out/transposition-5c8c1cddac2f60c1)
+     Running tests/traversal.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/debug/build/music-comp-discrete-maths/7ebcb1331a4be102/out/traversal-7ebcb1331a4be102)
+   Doc-tests music_comp_discrete_maths
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+    Finished `release` profile [optimized] target(s) in 5.60s
+     Running unittests src/lib.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/ef4707e4335ef121/out/music_comp_discrete_maths-ef4707e4335ef121)
+     Running tests/choice.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/13b2b05d162935d9/out/choice-13b2b05d162935d9)
+     Running tests/cyclic.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/c395e486577493be/out/cyclic-c395e486577493be)
+     Running tests/fibres.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/c86209a66ce78177/out/fibres-c86209a66ce78177)
+     Running tests/finite.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/d544508d302c2206/out/finite-d544508d302c2206)
+     Running tests/finite_actions.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/0112374f10550b79/out/finite_actions-0112374f10550b79)
+     Running tests/geometry.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/240e6340023acdea/out/geometry-240e6340023acdea)
+     Running tests/graph.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/8144e79139c2b710/out/graph-8144e79139c2b710)
+     Running tests/groups.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/078adcf8309db1c1/out/groups-078adcf8309db1c1)
+     Running tests/induced.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/ffaace66c0317306/out/induced-ffaace66c0317306)
+     Running tests/optimisation.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/2489935a1b2b4d4d/out/optimisation-2489935a1b2b4d4d)
+     Running tests/sequence.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/881883881e39f710/out/sequence-881883881e39f710)
+     Running tests/transposition.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/9508e5ac844acfd7/out/transposition-9508e5ac844acfd7)
+     Running tests/traversal.rs (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/release/build/music-comp-discrete-maths/a69c46a61363439b/out/traversal-a69c46a61363439b)
+   Doc-tests music_comp_discrete_maths
+ Documenting music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+   Generated /private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/doc/music_comp_discrete_maths/index.html
+   Packaging music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+    Packaged 33 files, 259.5KiB (64.4KiB compressed)
+   Verifying music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/checked2)
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/target/package/music-comp-discrete-maths-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/dist/music-comp-discrete-maths-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.85s
+     Locking 25 packages to highest Rust 1.101.0 compatible versions
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.112
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling fixedbitset v0.5.9
+   Compiling memchr v2.8.4
+   Compiling thiserror v2.0.24
+   Compiling regex-syntax v0.8.12
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling hashbrown v0.15.5
+   Compiling aho-corasick v1.1.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling music-comp-discrete-maths v0.1.0
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/dist/music-comp-discrete-maths-0.1.0)
+   Compiling regex v1.13.2
+   Compiling thiserror-impl v2.0.24
+   Compiling strum_macros v0.28.0
+   Compiling music-comp-mt v0.8.0 (/private/tmp/dmfibre.GFPMJ7kQ/mt/crates/mt)
+   Compiling actual-catalogue v0.0.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.44s
+   Doc-tests actual_catalogue
+   Compiling actual-catalogue v0.0.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-stable/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.75s
+     Running `target/debug/actual-catalogue`

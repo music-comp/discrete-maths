@@ -1,0 +1,47 @@
+# Arc03 independent composition verification
+
+Author: the designated fresh Sol High arc reviewer context, `/root/sol_fibre_gate`, separate from the coordinating chat, the Sol High slice reviewer `/root/sol_fibre`, and the Luna High implementer. Date: 27 December 2026. Workflow: Operator-authorised local Autonomous Mode through Arc03 close. This reviewer made only reviewer-owned scratch files, performed no production repairs, canonical writes, commits, remote actions or delegation.
+
+## Verdict and cutoff
+
+**Accept A1–A4 for local Arc03 close.** All four original composition criteria are accounted for and independently reproduced or reconciled below. No blocking finding remains. The arc delivers GF04's finite projection, section and relative-motion capability; this is not project acceptance or authorisation for Arc04, publication, version changes or a further push.
+
+I directly verified the canonical `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.2.x` at commit `1e9b57e9ffb20c70e7bbccee7f160e657bbe03ff`, tree `c340a164c4c2726898935636e1c626fc4ef9ad5a`, clean, with parent `b4723c38ff432e807f7d4057ea9490179399fb91`. The integrated diff from baseline `e1fee0fc3559f1e62af88a8842e66174b1624f3b` passes `git diff --check`. This is exactly the immutable tree independently executed at `/private/tmp/dmfibre.GFPMJ7kQ/checked2`; no test verdict was transferred to a different tree.
+
+The directly checked child-close planning cutoff is `4758bb440c7bce968d7243a8c5291b8b88f1e54e`, tree `7cb61f92b4bdf0e138de7fb2a95448a69ffd593a`. Planning was clean when I checked that cutoff. The coordinator subsequently reported staging six additional supporting Rust files without changing this official cutoff. I read the actual slice close, six-row ledger, attributed independent verification, retrospective, original and corrective assignment, final arc plan and unchanged A1–A4 criteria. The child closes S1–S6 at the same integrated source pin and retains the original failed candidate and its correction.
+
+## Composition ledger walk
+
+| Row | Independent disposition | Reproduced evidence |
+|---|---|---|
+| A1 | Accepted | Inspected all five source-change paths, the six original child criteria and actual final close/review/retrospective at the planning cutoff. Verified the clean integrated source SHA/tree against the independently exercised pin. The query chain carries original global IDs through projection, ordered inverse image, explicit section, checked existing action, unique source-group motion and global reconstruction. GF04's empty/uneven fibres and non-free action cases pass in both compiler matrices. No child criterion was removed, weakened, deferred or silently replaced. |
+| A2 | Accepted | Personally reran the actual mt-rs catalogue client against both unpacked candidate packages: 228 pitch sets, 456 family fibres, 1,824 selected states, 7,296 ordered within-family motions and 29,184 origin checks. The action is derived from actual registered movement, not assumed slot order. The client checks quartal predecessor order against common successor coordinates, all eight states over each pitch-set base, common-octave equivalence, each independent-voice octave distinction, both projected midpoint arrivals and forward +1/reverse +3 motions. The actual reference archive identifies mt-rs `99dfc2d3467dce4cdadc79dd3065912e9bc434d5` (0.8.0), independently checked with `git get-tar-commit-id`. |
+| A3 | Accepted | On each actual unpacked package, the catalogue checks projection after two sections, all four origins, every ordered pair, changed coordinates, application and physical reconstruction modulo common octaves. The scalar-only action on the combined eight-state fibre is rejected as nontransitive for every pitch set. My separately authored Cargo client also passed 36 noncommuting S3 pairs, 216 origin checks and 108 reversed-order traps with independently scrambled carrier labels and global IDs. Its array oracle verifies exact source elements of degree four acting on six points, plus same-degree foreign-element rejection, state-error precedence and a sparse `usize::MAX` base. |
+| A4 | Accepted | Personally reran complete matrices from fresh `arc/final-stable` and `arc/final-msrv` outputs at the final pin. Each compiler passed format, warning-denied locked Clippy, 65 debug tests plus 27 rustdoc tests, 65 release tests plus 27 rustdoc tests, warning-denied documentation, package listing/creation/verification, ten packaged-file byte comparisons, unpacked build, all 23 packaged README examples and the actual catalogue client. Source inspection confirms unchanged old APIs, dependencies, notices and earlier release targets; CI adds `fibres` and retains both toolchains and release/0.2.x. Both final matrices and all additional packaged clients exit zero. |
+
+## Executed checks and evidence
+
+Actual compiler identities: `rustc 1.101.0 (4fe83d837 2026-12-22)` with `RUSTUP_HOME=/private/tmp/dmgroups.E4KfaAGP/current`; `rustc 1.91.0 (f8297e351 2025-10-28)` with `RUSTUP_HOME=/private/tmp/dmgroups.E4KfaAGP/rustup`. I read the coordinator-authored `matrix.rs` and `catalogue.rs` before running them. For each toolchain I ran the matrix against `checked2`, supplying the actual mt-rs export and catalogue source, with distinct fresh output directories. Cargo handled all external-client dependency discovery.
+
+The matrix executes `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets --all-features -- -D warnings`, `cargo test --locked --all-features`, `cargo test --locked --release --all-features`, warning-denied `cargo doc --locked --no-deps --all-features`, `cargo package --locked --list`, `cargo package --locked`, archive extraction/byte checks, unpacked `cargo build --locked --offline`, and a separate Cargo README/catalogue client. Full native stdout/stderr are retained under `/private/tmp/dmfibre.GFPMJ7kQ/arc/`:
+
+| Scratch evidence | Purpose |
+|---|---|
+| `final-stable/matrix.stdout`, `final-stable/matrix.stderr` | Complete final stable matrix output |
+| `final-msrv/matrix.stdout`, `final-msrv/matrix.stderr` | Complete final minimum-compiler matrix output |
+| `arc-probe.rs` | Independently authored relabelled noncommuting public-client oracle; also archived in the owning slice's artifacts at the child cutoff |
+| `probe-stable/run.stdout`, `probe-stable/run.stderr`, `probe-msrv/run.stdout`, `probe-msrv/run.stderr` | Successful Cargo executions of my probe against both actual unpacked packages |
+| `pair-stable/run.stdout`, `pair-stable/run.stderr`, `pair-msrv/run.stdout`, `pair-msrv/run.stderr` | Independent package replays of the optional matched-bass experiment |
+| `run-probe.rs`, `run-matrix.rs` | Rust-only Cargo client construction and complete-output capture helpers |
+
+Runnable matrix/catalogue/probe sources and replay instructions are retained in `slice01-projections-and-torsors/artifacts/`; the coordinator owns final evidence placement. Private target trees and generated packages are scratch outputs. I did not independently perform the coordinator's separate downstream substitution or MIDI-study verification, and do not promote those attestations into my own reproduced claims.
+
+## Reconciled findings and the optional second action
+
+I independently reproduced the initial candidate's Rust 1.91 `nonminimal_bool` failures at `tests/fibres.rs:325,359`; its stable matrix passed. The replacement changes exactly those two Boolean expressions to equivalent `is_none_or` assertions. I inspected that entire delta and executed fresh complete matrices and packaged probes at the replacement pin. The finding is resolved, with neither suppression nor acceptance-contract change.
+
+At the coordinator's request I also inspected the optional C4 × C2 interpretation in the artifact README, `pair.rs`, and the original dyad argument, then replayed `pair.rs` independently against both unpacked packages. Each run checked **912 aligned dyad pairs and 14,592 ordered motions**. For quintal `[a,b,c,d]`, the bass-aligned family switch gives `[a,b,d−12,c]`; the reverse-family formula gives `[a,b,d,c+12]`. Both are checked against actual catalogue lifts. Scalar successor U commutes with this piecewise family switch H because successor commutes with common octave translation. On the quotient U has order four and preserves each family, while H is involutive and exchanges them. Thus the eight U^k H^e destinations establish a regular C4 × C2 action on these selected states.
+
+This is consistent with the earlier D4 action: that action uses fixed pitch-label substitutions preserving the dyad partition, while H changes upper positions with a family-dependent register adjustment. The actions are distinct; a word containing each of four distinct labels has trivial stabiliser under the pitch-label action, so its eight-state D4 orbit is regular too. Neither observation makes the scalar-only union transitive. The optional family switch remains experimental client policy, with no added default operation or musical type in the library.
+
+The delivered scope matches the arc contract: finite fibres and intrinsic relative motion, with music-specific selection outside the library. General graph transport, holonomy, gauge APIs, search, project-wide acceptance and stronger listening claims remain for their separately planned work. No scope amendment or unresolved correction is required for this local Arc03 acceptance.

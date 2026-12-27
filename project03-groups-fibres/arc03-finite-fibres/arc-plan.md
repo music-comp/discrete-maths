@@ -20,7 +20,12 @@ The planning and release-0.2.x worktrees under /Users/oubiwann/lab/music-comp/di
 
 [Slice close](slice01-projections-and-torsors/closing-report.md) · [Review](slice01-projections-and-torsors/cdc-verification.md) · [Retrospective](slice01-projections-and-torsors/cdc-retrospective.md) · [Reproduction](slice01-projections-and-torsors/artifacts/README.md)
 
+## Local close
+
+[Composition](closing-report.md) · [Independent gate](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Autonomous authority ends here.
+
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the finite fibre capability after the Arc02 push and CI.
 - 1.1 · 27 December 2026 · Accept the reviewed slice at 1e9b57e after the Rust 1.91 lint correction and retain the quartet and matched-bass evidence for composition.
+- 1.2 · 27 December 2026 · Close Arc03 after independent package and composition review. The matched-bass action remains a musical experiment.

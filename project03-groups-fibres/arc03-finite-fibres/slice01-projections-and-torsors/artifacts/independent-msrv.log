@@ -1,0 +1,20 @@
+command: ["/private/tmp/dmfibre.GFPMJ7kQ/sol/run-independent", "/private/tmp/dmfibre.GFPMJ7kQ/sol/final-msrv/dist/music-comp-discrete-maths-0.1.0", "/private/tmp/dmfibre.GFPMJ7kQ/sol/independent-msrv", "/private/tmp/dmfibre.GFPMJ7kQ/sol/independent.rs"]
+status: exit status: 0
+stdout:
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/independent-msrv" && "cargo" "generate-lockfile" "--offline"
+RUN cd "/private/tmp/dmfibre.GFPMJ7kQ/sol/independent-msrv" && "cargo" "run" "--locked" "--offline"
+independent public API checks passed: 434 projections, 856 accepted sections, 216 nonabelian triples; sparse usize::MAX and admission boundaries checked
+
+stderr:
+     Locking 8 packages to latest Rust 1.91.0 compatible versions
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/final-msrv/dist/music-comp-discrete-maths-0.1.0)
+   Compiling independent-fibre-review v0.0.0 (/private/tmp/dmfibre.GFPMJ7kQ/sol/independent-msrv)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.97s
+     Running `target/debug/independent-fibre-review`
