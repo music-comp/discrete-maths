@@ -1,6 +1,6 @@
 ---
 project: project04-acoustics
-version: '1.0'
+version: '1.1'
 status: open
 depends-on: ["music-comp-discrete-maths 0.1.0 public baseline"]
 blocks: ["music-comp/mt-rs project10-harmonics, by paired increment"]
@@ -75,10 +75,11 @@ Use Rust 2024, the declared Rust 1.91.0 floor and current stable unless the agre
 
 ## Authority and evidence
 
-This request covers planning only. The first three arcs are planned at roadmap level. None has started. Duncan owns scope and acceptance. The coordinating chat plans each arc and its first handoff. The default two-contributor workflow separates CC implementation from CDC review. Assign contexts at kickoff. Any Autonomous Mode run needs its own scope and endpoint. Planning authorises no implementation, delegation, commits, push or release.
+The initial planning commits were pushed to GitHub. [Arc01](arc01-multiples-and-ratios/arc-plan.md) is active. Only paired Arc01 preflight is underway. Implementation awaits the source-base decision. The [arc preflight](arc01-multiples-and-ratios/arc-plan.md#paired-preflight-and-authority) records the named roles, settings, ownership and boundaries. Duncan retains project acceptance.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
 ## Version History
 
 - **1.0 · 27 December 2026** — Plan the acoustics provider and its three handoffs to Project10. Duncan selected `project04-acoustics` as a standing project. Planning baseline `d875995`. Project03 retains its current scope.
+- **1.1 · 27 December 2026** — Open Arc01 in the paired local run. Preserve the Project03 branch and use an isolated Cargo override for unpublished package checks.
