@@ -1,6 +1,6 @@
 ---
 project: project03-groups-fibres
-version: '1.13'
+version: '1.14'
 status: active
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. [Arc06](arc06-lifted-search/closing-report.md) closed locally at `9c5ac78`. Project-wide acceptance remains pending. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. [Arc06](arc06-lifted-search/closing-report.md) closed locally at `9c5ac78`. All six arcs have been pushed. [Project-wide technical review](closing-report.md) is complete. GF16 awaits Duncan’s decision. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -109,3 +109,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 - **1.12 · 27 December 2026** — Close Arc06 locally at 9c5ac78 with both [performance and counting checks](arc06-lifted-search/slice02-four-returns/artifacts/README.md). All six arcs have local closes. Project acceptance is pending.
 
 - **1.13 · 27 December 2026** — Begin the final-candidate replay after [Arc06 CI](https://github.com/music-comp/discrete-maths/actions/runs/52160392400). Preserve the concurrent acoustics work.
+- **1.14 · 27 December 2026** — Reproduce GF01–GF15 on 9c5ac78 and record the [independent review](artifacts/acceptance/independent-review.md), [listening study](artifacts/acceptance/confluence.md) and [decision record](closing-report.md). Keep GF16 open for Duncan.

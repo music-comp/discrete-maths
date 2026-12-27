@@ -1,0 +1,10 @@
+   Compiling midly v0.5.3
+   Compiling actual-catalogue v0.0.0 (/private/tmp/dmaccept.xwJTKghW/sol/msrv/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running `/private/tmp/dmaccept.xwJTKghW/sol/msrv/client/target/debug/composition /private/tmp/dmaccept.xwJTKghW/sol/msrv/dist/music-comp-discrete-maths-0.1.0/examples/four_returns`
+T/I witness [2, 1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3]: catalogue 18 -> 27; orbit 12, stabilizer 2
+Midpoint [0, 8, 17, 23] / [11, 17, 24, 32], relative [1, 2, 3, 0, 5, 6, 7, 4]
+373 fundamental signed sums checked; lap [1, 2, 3, 0, 5, 6, 7, 4]
+Shortest ascent 12 moves, goal [50, 57, 67, 72]
+49 ordered rows match; bass [48, 50, 55, 57, 60]; final [60, 67, 74, 81]
+MIDI matches replay: 13 attacks and matched timed releases per part
