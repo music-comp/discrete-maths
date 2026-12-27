@@ -1,10 +1,14 @@
 # The Discrete Mathematics of Music
 
+**[Project03 · Groups, fibres and generalised transposition](project03-groups-fibres/project-plan.md)** · [Acceptance ledger](project03-groups-fibres/ledger.md) · Planned
+
+How can two groups of players reach the same chord with different bass notes? Take the two routes through [*Four Returns*](artifacts/four-returns/README.md) and compare what each voice does.
+
 **[Project02 · Extract the remaining mathematics](project02-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, pushed](project02-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Arc02 · Held dyad paths, pushed](project02-remaining-maths/arc02-held-dyad-paths/closing-report.md) · [Arc03 · Dyadic reading frames, pushed](project02-remaining-maths/arc03-dyadic-reading-frames/closing-report.md) · [Arc04 · Finite actions, pushed](project02-remaining-maths/arc04-finite-actions/closing-report.md) · [Arc05 · Traversals and register, pushed](project02-remaining-maths/arc05-traversals-and-register/closing-report.md) · [Arc06 · Constrained choice, pushed](project02-remaining-maths/arc06-constrained-choice-and-inventory/closing-report.md) · [Project accepted · 26 December 2026](project02-remaining-maths/closing-report.md) · [Ledger](project02-remaining-maths/ledger.md)
 
 **[Paired fixes completed locally](project01-extract-general-maths/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project01-extract-general-maths/backlog.md)
 
-The six extraction arcs and the full fixes pass are complete locally. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). Project acceptance and registry delivery remain open.
+The six extraction arcs and the full fixes pass are complete. [Project01 · Arc06 · Assignment and optimal paths](project01-extract-general-maths/arc06-assignment-and-optimal-paths/closing-report.md). See the Project01 records for its acceptance status. The library shipped as [0.1.0](https://crates.io/crates/music-comp-discrete-maths/0.1.0).
 
 This is the independent `planning` branch of [music-comp/discrete-maths](https://github.com/music-comp/discrete-maths). Its first collection is [**The Algebra and Geometry of Harmony**](artifacts/README.md), including the original woodwind miniature [*Four Returns*](artifacts/four-returns/Four-returns.mid).
 

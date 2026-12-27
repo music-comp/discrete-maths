@@ -7,3 +7,7 @@ Write all project code in Rust. This includes tests, fixtures that generate data
 Use Git, Cargo, rustup, rustfmt, Clippy and other standard tools directly. Keep workflow configuration declarative and put custom logic in Rust. Apply the same rule to delegated work.
 
 Preserve historical evidence and attribution. Where an older procedure depends on a non-Rust helper, replace that active step with Rust and verify its results against the preserved fixtures.
+
+## Project03 planning
+
+Duncan confirmed the independent `planning` branch and `.worktrees/planning/project03-groups-fibres/`. Use the standard project, arc and slice plans with sibling ledgers. Keep durable slice evidence in the owning `sliceNN-<slug>/artifacts/` directory.
