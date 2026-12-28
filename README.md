@@ -1,5 +1,7 @@
 # The Discrete Mathematics of Music
 
+[Next project · Mathematical requests from mt-rs Project11](project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Rust catalogue check](artifacts/check-musical-transport.rs)
+
 **[Project03 · Groups, fibres and generalised transposition](project03-groups-fibres/project-plan.md)** · [Acceptance ledger](project03-groups-fibres/ledger.md) · [Arc01 · Finite groups, pushed](project03-groups-fibres/arc01-finite-groups/closing-report.md) · [Arc02 · Generalised transposition, pushed](project03-groups-fibres/arc02-generalised-transposition/closing-report.md) · [Arc03 · Finite fibres, pushed](project03-groups-fibres/arc03-finite-fibres/closing-report.md) · [Arc04 · Edge transport, pushed](project03-groups-fibres/arc04-edge-transport/closing-report.md) · [Arc05 · Cycles and holonomy, pushed](project03-groups-fibres/arc05-cycles-and-holonomy/closing-report.md) · [Arc06 · Lifted search, pushed](project03-groups-fibres/arc06-lifted-search/closing-report.md) · [Project accepted · 28 December 2026](project03-groups-fibres/closing-report.md) · [Confluence](project03-groups-fibres/artifacts/acceptance/confluence.md)
 
 How can two groups of players reach the same chord with different bass notes? Take the two routes through [*Four Returns*](artifacts/four-returns/README.md) and compare what each voice does.
