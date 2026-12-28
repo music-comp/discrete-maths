@@ -321,3 +321,201 @@ fn trace_ignores_other_rank_overflow() {
     );
     assert_eq!(lift.trace((3, 0), &[1, 2]), Err(E::Overflow));
 }
+
+#[test]
+fn comparison_uses_actual_second_arrival() {
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)]).unwrap();
+    let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2, 0, 1, 2]).unwrap();
+    let a = Permutation::new(vec![1, 0, 2]).unwrap();
+    let b = Permutation::new(vec![0, 2, 1]).unwrap();
+    let id = Permutation::identity(3);
+    let finite = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, a.clone()),
+            (1, 0, a),
+            (1, 2, id.clone()),
+            (2, 1, id.clone()),
+            (0, 2, b.clone()),
+            (2, 0, b),
+        ],
+    )
+    .unwrap();
+    let lift = IntegerConnection::new(
+        &finite,
+        [
+            (0, 1, vec![4, -2, 3]),
+            (1, 0, vec![2, -4, -3]),
+            (1, 2, vec![0, 0, 0]),
+            (2, 1, vec![0, 0, 0]),
+            (0, 2, vec![-1, 5, 2]),
+            (2, 0, vec![1, -2, -5]),
+        ],
+    )
+    .unwrap();
+    let a = lift.walk(0, &[1, 2]).unwrap();
+    let b = lift.walk(0, &[2]).unwrap();
+    let comparison = lift.compare(0, &[1, 2], &[2]).unwrap();
+    let wrong = b.inverse().unwrap().compose(&a).unwrap();
+    assert_ne!(comparison, wrong);
+    for rank in 0..3 {
+        let (r, k) = b.apply(rank, 11).unwrap();
+        assert_eq!(comparison.apply(r, k), a.apply(rank, 11));
+    }
+    assert_eq!(lift.compare(0, &[2], &[1, 2]), comparison.inverse());
+    assert_eq!(lift.compare(0, &[], &[]), Ok(IntegerMap::identity(3)));
+    assert_eq!(
+        lift.compare(0, &[1], &[2]),
+        Err(E::Transport(TransportError::JoinMismatch {
+            expected: 1,
+            actual: 2
+        }))
+    );
+    assert!(matches!(
+        lift.compare(0, &[0], &[9]),
+        Err(E::Transport(TransportError::Loop { .. }))
+    ));
+    assert!(matches!(
+        lift.compare(0, &[1], &[9]),
+        Err(E::Transport(TransportError::InvalidVertex { .. }))
+    ));
+}
+
+#[test]
+fn rebase_and_reframe_reconstruct_every_step() {
+    let (g, p) = triangle();
+    let c = finite(&g, &p);
+    let lift = IntegerConnection::new(&c, offsets()).unwrap();
+    let shifts = vec![vec![2, -3], vec![7, 1], vec![-4, 6]];
+    let rebased = lift.rebase(&shifts).unwrap();
+    let frames = [
+        Permutation::new(vec![1, 0]).unwrap(),
+        Permutation::identity(2),
+        Permutation::new(vec![1, 0]).unwrap(),
+    ];
+    let (finite_new, data) = rebased.reframe(&frames).unwrap();
+    let reframed = IntegerConnection::new(&finite_new, data).unwrap();
+    for (x, y) in g.arcs() {
+        for (i, &id) in p.fibre(x).unwrap().iter().enumerate() {
+            let (next, k) = lift.step((id, 10), y).unwrap();
+            let j = p.fibre(y).unwrap().binary_search(&next).unwrap();
+            let (new_id, new_k) = rebased.step((id, 10 - shifts[x][i]), y).unwrap();
+            assert_eq!(new_id, next);
+            assert_eq!(new_k + shifts[y][j], k);
+            let ni = frames[x].apply(i).unwrap();
+            let nj = frames[y].apply(j).unwrap();
+            let (out, out_k) = reframed
+                .step((p.fibre(x).unwrap()[ni], 10 - shifts[x][i]), y)
+                .unwrap();
+            assert_eq!(out, p.fibre(y).unwrap()[nj]);
+            assert_eq!(out_k + shifts[y][j], k);
+        }
+    }
+    let old = lift.walk(0, &[1, 2, 0]).unwrap();
+    let new = rebased.walk(0, &[1, 2, 0]).unwrap();
+    // A single lap changes rank, so the representative shifts do not cancel.
+    assert_ne!(old.offsets(), new.offsets());
+    for i in 0..2 {
+        let j = old.permutation().apply(i).unwrap();
+        assert_eq!(
+            new.offsets()[i] + shifts[0][j] - shifts[0][i],
+            old.offsets()[i]
+        );
+    }
+    let twice = [1, 2, 0, 1, 2, 0];
+    assert_eq!(
+        lift.walk(0, &twice).unwrap(),
+        rebased.walk(0, &twice).unwrap()
+    );
+    let framed = reframed.walk(0, &twice).unwrap();
+    assert_eq!(framed, rebased.walk(0, &twice).unwrap());
+    let (only_frames, offsets) = lift.reframe(&frames).unwrap();
+    let only_frames = IntegerConnection::new(&only_frames, offsets).unwrap();
+    let conjugate = only_frames.walk(0, &[1, 2, 0]).unwrap();
+    for i in 0..2 {
+        let ni = frames[0].apply(i).unwrap();
+        assert_eq!(
+            conjugate.permutation().apply(ni),
+            frames[0].apply(old.permutation().apply(i).unwrap())
+        );
+        assert_eq!(conjugate.offsets()[ni], old.offsets()[i]);
+    }
+    assert!(matches!(
+        lift.rebase(&[]),
+        Err(E::ShiftCount {
+            expected: 3,
+            actual: 0
+        })
+    ));
+    assert!(matches!(
+        lift.rebase(&[vec![0, 0], vec![], vec![0, 0]]),
+        Err(E::ShiftArity { vertex: 1, .. })
+    ));
+    assert!(matches!(
+        lift.reframe(&[]),
+        Err(E::Transport(TransportError::FrameCount { .. }))
+    ));
+    assert!(matches!(
+        lift.reframe(&[
+            Permutation::identity(2),
+            Permutation::identity(0),
+            Permutation::identity(2)
+        ]),
+        Err(E::Transport(TransportError::FrameDegree { vertex: 1, .. }))
+    ));
+}
+
+#[test]
+fn rebase_widens_before_narrowing_and_checks_all_vertices() {
+    let g = Graph::new(4, &[(0, 1), (2, 3)]).unwrap();
+    let p = Projection::new(4, vec![0, 1]).unwrap();
+    let c = Connection::new(
+        &g,
+        &p,
+        g.arcs()
+            .map(|(x, y)| (x, y, Permutation::identity(usize::from(x < 2)))),
+    )
+    .unwrap();
+    let lift = IntegerConnection::new(
+        &c,
+        [
+            (0, 1, vec![i64::MAX]),
+            (1, 0, vec![-i64::MAX]),
+            (2, 3, vec![]),
+            (3, 2, vec![]),
+        ],
+    )
+    .unwrap();
+    // MAX + MAX - MAX is representable although the intermediate i64 sum is not.
+    let same = lift
+        .rebase(&[vec![i64::MAX], vec![i64::MAX], vec![], vec![]])
+        .unwrap();
+    assert_eq!(same.edge(0, 1).unwrap().offsets(), [i64::MAX]);
+    assert!(matches!(
+        lift.rebase(&[vec![1], vec![0], vec![], vec![]]),
+        Err(E::Overflow)
+    ));
+    assert!(matches!(
+        lift.rebase(&[vec![0], vec![0], vec![0], vec![]]),
+        Err(E::ShiftArity { vertex: 2, .. })
+    ));
+    // Forward MIN fits, but its reverse cannot be represented.
+    assert!(matches!(
+        lift.rebase(&[vec![i64::MIN], vec![i64::MAX], vec![], vec![]]),
+        Err(E::Overflow)
+    ));
+    let g = Graph::new(2, &[(0, 1)]).unwrap();
+    let p = Projection::new(2, vec![0, 1]).unwrap();
+    let c = Connection::new(
+        &g,
+        &p,
+        g.arcs().map(|(x, y)| (x, y, Permutation::identity(1))),
+    )
+    .unwrap();
+    let lift = IntegerConnection::new(&c, [(0, 1, vec![0]), (1, 0, vec![0])]).unwrap();
+    assert!(matches!(
+        lift.rebase(&[vec![i64::MIN], vec![0]]),
+        Err(E::Overflow)
+    ));
+}

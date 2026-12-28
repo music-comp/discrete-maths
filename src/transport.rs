@@ -578,4 +578,6 @@ mod search;
 pub use search::SearchError;
 
 mod integer;
-pub use integer::{IntegerConnection, IntegerLiftError, IntegerMap};
+pub use integer::{
+    EdgeOffsets, IntegerConnection, IntegerLiftError, IntegerMap, ReframedIntegerConnection,
+};

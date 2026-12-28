@@ -846,3 +846,84 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Whole-map walks check every prefix offset. A trace checks the actual
 coordinate at each step. Either can fail independently when an intermediate
 value exceeds the i64 range.
+
+## Compare and find a registered return
+
+On this triangle each fibre has four ranks. The closing edge cycles the
+ranks and adds one period only when rank 3 wraps to rank 0. Four laps
+therefore have the same finite map as zero laps, with a displacement of one.
+The search retains the coordinate and finds the actual return.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::Projection, graph::Graph,
+    group::{FiniteAction, Permutation, PermutationGroup},
+    transport::{Connection, IntegerConnection},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+    // Global IDs interleave the fibres. Local rank i at vertex x has ID 3*i+x.
+    let projection = Projection::new(3, [0, 1, 2].repeat(4))?;
+    let id = Permutation::identity(4);
+    let cycle = Permutation::new(vec![1, 2, 3, 0])?;
+    let finite = Connection::new(&graph, &projection, [
+        (0, 1, id.clone()), (1, 0, id.clone()),
+        (1, 2, id.clone()), (2, 1, id),
+        (2, 0, cycle.clone()), (0, 2, cycle.inverse()),
+    ])?;
+    let lift = IntegerConnection::new(&finite, [
+        (0, 1, vec![0; 4]), (1, 0, vec![0; 4]),
+        (1, 2, vec![0; 4]), (2, 1, vec![0; 4]),
+        (2, 0, vec![0, 0, 0, 1]), (0, 2, vec![-1, 0, 0, 0]),
+    ])?;
+    let four_laps = [1, 2, 0].repeat(4);
+    let zero = lift.walk(0, &[])?;
+    let four = lift.walk(0, &four_laps)?;
+    assert_eq!(zero.permutation(), four.permutation());
+    assert_eq!(four.offsets(), [1; 4]);
+    let comparison = lift.compare(0, &four_laps, &[])?;
+    assert_eq!(comparison.apply(0, 0)?, (0, 1));
+
+    // The complete finite transporter from rank 0 to itself contains only
+    // the identity in this cyclic action. It cannot distinguish the laps.
+    let group = PermutationGroup::new(4, &[cycle], 4)?;
+    let action = FiniteAction::new(&group, 4, Clone::clone)?;
+    let witnesses: Vec<_> = action.transporters(0, 0)?.collect();
+    assert_eq!(witnesses, [&Permutation::identity(4)]);
+
+    let path = lift.shortest_lift_by((0, 0), (0, 1), 32,
+        |_, k| (0..=1).contains(&k), |_, _| true)?.unwrap();
+    assert_eq!(path.len() - 1, 12);
+    assert_eq!(path.last(), Some(&(0, 1)));
+
+    // Shift the chosen representative of rank 0 at vertex 0 by two periods.
+    let shifts = vec![vec![2, 0, 0, 0], vec![0; 4], vec![0; 4]];
+    let rebased = lift.rebase(&shifts)?;
+    let (_, k) = rebased.step((0, -2), 1)?;
+    assert_eq!(k + shifts[1][0], 0);
+    Ok(())
+}
+```
+
+Rebasing requires a row per vertex and an entry per old local rank.
+It evaluates each new offset in i128 before checking the i64 result and its
+reverse. Reframing separately relabels ranks. Borrow the returned finite
+connection when constructing the new integer connection.
+
+Comparison checks the first walk, the second walk, and their common endpoint
+before inversion and composition. A whole-map walk checks every prefix and
+every rank. Search checks the start and goal before its budget, then examines
+neighbours in ascending base order. The direction gate runs before the checked
+step and validity runs afterward. A permitted overflowing step returns an
+error. A limit error leaves reachability undecided. The budget counts distinct
+complete states, including endpoints. For D discoveries, search stores O(D)
+states plus a neighbour list and uses O(log(D + 1)) ordered comparisons per
+candidate, in addition to step and policy costs.
+
+Rebase checks all vertex rows before processing edges. It stores one new
+offset per directed edge rank and performs linear arithmetic in their total
+number, plus ordered edge and fibre lookups. Reframe validates and conjugates
+the finite maps, then reindexes each offset once. It stores the new maps and
+offsets, with permutation work linear in the sum of directed edge degrees,
+plus the finite connection's validation and lookup costs.

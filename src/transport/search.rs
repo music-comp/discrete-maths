@@ -9,7 +9,7 @@ use std::{
 
 use petgraph::visit::{Bfs, GraphBase, IntoNeighbors, Visitable};
 
-use super::{Connection, TransportError};
+use super::{Connection, IntegerLiftError, TransportError};
 
 /// A search could not be performed or completed within its discovery budget.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -17,6 +17,8 @@ use super::{Connection, TransportError};
 pub enum SearchError {
     /// An endpoint or transport operation failed.
     Transport(TransportError),
+    /// A checked integer step failed.
+    IntegerLift(IntegerLiftError),
     /// The endpoint payload fails the supplied validity policy.
     InvalidPayload { state: usize },
     /// Discovering another distinct state would exceed the limit.
@@ -27,6 +29,7 @@ impl fmt::Display for SearchError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Transport(error) => write!(f, "lifted search: {error}"),
+            Self::IntegerLift(error) => write!(f, "lifted search: {error}"),
             Self::InvalidPayload { state } => write!(f, "invalid search payload at state {state}"),
             Self::Limit { limit } => write!(
                 f,
@@ -40,6 +43,7 @@ impl Error for SearchError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
             Self::Transport(error) => Some(error),
+            Self::IntegerLift(error) => Some(error),
             _ => None,
         }
     }
@@ -48,6 +52,12 @@ impl Error for SearchError {
 impl From<TransportError> for SearchError {
     fn from(error: TransportError) -> Self {
         Self::Transport(error)
+    }
+}
+
+impl From<IntegerLiftError> for SearchError {
+    fn from(error: IntegerLiftError) -> Self {
+        Self::IntegerLift(error)
     }
 }
 
@@ -90,7 +100,7 @@ impl<T, V, A> Visitable for LiftView<'_, '_, T, V, A> {
 impl<T: Clone + Ord, V, A> IntoNeighbors for &LiftView<'_, '_, T, V, A>
 where
     V: Fn(usize, &T) -> bool,
-    A: Fn(usize, &T, usize) -> Option<T>,
+    A: Fn(usize, &T, usize) -> Result<Option<(usize, T)>, SearchError>,
 {
     type Neighbors = std::vec::IntoIter<usize>;
 
@@ -111,15 +121,13 @@ where
             }
         };
         for &target in self.connection.graph.neighbors(base).expect("checked base") {
-            let lifted = match self.connection.lift(source, &[target]) {
-                Ok(lifted) => lifted[1],
+            let (lifted, next_payload) = match (self.advance)(source, &payload, target) {
+                Ok(Some(next)) => next,
+                Ok(None) => continue,
                 Err(error) => {
-                    state.error = Some(error.into());
+                    state.error = Some(error);
                     break;
                 }
-            };
-            let Some(next_payload) = (self.advance)(source, &payload, lifted) else {
-                continue;
             };
             if !(self.valid)(lifted, &next_payload) {
                 continue;
@@ -214,6 +222,20 @@ impl Connection<'_> {
         limit: usize,
         valid: impl Fn(usize, &T) -> bool,
         advance: impl Fn(usize, &T, usize) -> Option<T>,
+    ) -> Result<Option<Vec<(usize, T)>>, SearchError> {
+        self.search_by(start, goal, limit, valid, |source, payload, target| {
+            let lifted = self.lift(source, &[target])?[1];
+            Ok(advance(source, payload, lifted).map(|next| (lifted, next)))
+        })
+    }
+
+    pub(super) fn search_by<T: Clone + Ord>(
+        &self,
+        start: (usize, T),
+        goal: (usize, T),
+        limit: usize,
+        valid: impl Fn(usize, &T) -> bool,
+        advance: impl Fn(usize, &T, usize) -> Result<Option<(usize, T)>, SearchError>,
     ) -> Result<Option<Vec<(usize, T)>>, SearchError> {
         for (id, payload) in [&start, &goal] {
             self.projection.project(*id).map_err(TransportError::from)?;

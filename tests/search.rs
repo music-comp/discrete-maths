@@ -214,3 +214,168 @@ fn all_small_graphs_match_explicit_all_pairs_oracle() {
         }
     }
 }
+
+#[test]
+fn registered_search_matches_explicit_distance_matrix() {
+    use music_comp_discrete_maths::transport::IntegerConnection;
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)]).unwrap();
+    let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2]).unwrap();
+    let id = Permutation::identity(2);
+    let swap = Permutation::new(vec![1, 0]).unwrap();
+    let finite = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, id.clone()),
+            (1, 0, id.clone()),
+            (1, 2, id.clone()),
+            (2, 1, id),
+            (2, 0, swap.clone()),
+            (0, 2, swap),
+        ],
+    )
+    .unwrap();
+    let lift = IntegerConnection::new(
+        &finite,
+        [
+            (0, 1, vec![0, 0]),
+            (1, 0, vec![0, 0]),
+            (1, 2, vec![0, 0]),
+            (2, 1, vec![0, 0]),
+            (2, 0, vec![0, 1]),
+            (0, 2, vec![-1, 0]),
+        ],
+    )
+    .unwrap();
+    let states: Vec<_> = (0..6)
+        .flat_map(|id| (-2..=2).map(move |k| (id, k)))
+        .collect();
+    let index = |id: usize, k: i64| id * 5 + (k + 2) as usize;
+    for blocked in [false, true] {
+        let mut distances = [[1000usize; 30]; 30];
+        for (i, &(id, k)) in states.iter().enumerate() {
+            distances[i][i] = 0;
+            let base = id % 3;
+            let rank = id / 3;
+            for target in 0..3 {
+                if target == base || (blocked && base == 1 && target == 0) {
+                    continue;
+                }
+                let (r, delta) = match (base, target) {
+                    (2, 0) => (1 - rank, if rank == 1 { 1 } else { 0 }),
+                    (0, 2) => (1 - rank, if rank == 0 { -1 } else { 0 }),
+                    _ => (rank, 0),
+                };
+                let next_k = k + delta;
+                if (-2..=2).contains(&next_k) {
+                    distances[i][index(target + 3 * r, next_k)] = 1;
+                }
+            }
+        }
+        for k in 0..30 {
+            for i in 0..30 {
+                for j in 0..30 {
+                    distances[i][j] = distances[i][j].min(distances[i][k] + distances[k][j]);
+                }
+            }
+        }
+        for (i, &start) in states.iter().enumerate() {
+            for (j, &goal) in states.iter().enumerate() {
+                let result = lift
+                    .shortest_lift_by(
+                        start,
+                        goal,
+                        30,
+                        |_, k| (-2..=2).contains(&k),
+                        |(id, _), target| !(blocked && id % 3 == 1 && target == 0),
+                    )
+                    .unwrap();
+                if distances[i][j] == 1000 {
+                    assert_eq!(result, None);
+                } else {
+                    let path = result.unwrap();
+                    assert_eq!(path.len() - 1, distances[i][j]);
+                    assert_eq!(path.first(), Some(&start));
+                    assert_eq!(path.last(), Some(&goal));
+                    for pair in path.windows(2) {
+                        assert_eq!(lift.step(pair[0], pair[1].0 % 3).unwrap(), pair[1]);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn registered_search_failure_precedence_and_early_exit() {
+    use music_comp_discrete_maths::transport::{IntegerConnection, IntegerLiftError};
+    let graph = Graph::new(3, &[(0, 1), (0, 2)]).unwrap();
+    let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2]).unwrap();
+    let finite = Connection::new(
+        &graph,
+        &projection,
+        graph.arcs().map(|(x, y)| (x, y, Permutation::identity(2))),
+    )
+    .unwrap();
+    let lift = IntegerConnection::new(
+        &finite,
+        [
+            (0, 1, vec![0, i64::MAX]),
+            (1, 0, vec![0, -i64::MAX]),
+            (0, 2, vec![1, 0]),
+            (2, 0, vec![-1, 0]),
+        ],
+    )
+    .unwrap();
+    let valid = |_: usize, _: i64| true;
+    let allow = |_: (usize, i64), _: usize| true;
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (1, 0), 2, valid, allow),
+        Ok(Some(vec![(0, 0), (1, 0)]))
+    ); // later sibling is never evaluated
+    assert_eq!(
+        lift.shortest_lift_by((0, i64::MAX), (2, 0), 10, valid, allow),
+        Err(SearchError::IntegerLift(IntegerLiftError::Overflow))
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, i64::MAX), (2, 0), 10, valid, |_, target| target != 2),
+        Ok(None)
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (1, 0), 1, valid, allow),
+        Err(SearchError::Limit { limit: 1 })
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (0, 0), 1, valid, allow),
+        Ok(Some(vec![(0, 0)]))
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (0, 0), 0, valid, allow),
+        Err(SearchError::Limit { limit: 0 })
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, 5), (99, 0), 0, |_, k| k < 5, allow),
+        Err(SearchError::InvalidPayload { state: 0 })
+    );
+    assert!(matches!(
+        lift.shortest_lift_by((99, 0), (0, 5), 0, valid, allow),
+        Err(SearchError::Transport(_))
+    ));
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (1, 5), 0, |_, k| k < 5, allow),
+        Err(SearchError::InvalidPayload { state: 1 })
+    );
+    assert_eq!(
+        lift.shortest_lift_by((0, 0), (2, 0), 10, |_, k| k == 0, allow),
+        Ok(None)
+    );
+    // The other rank overflows on 0 -> 1, but the selected rank succeeds.
+    assert_eq!(
+        lift.shortest_lift_by((0, 1), (1, 1), 2, valid, allow),
+        Ok(Some(vec![(0, 1), (1, 1)]))
+    );
+    assert_eq!(
+        lift.shortest_lift_by((3, 1), (4, 0), 10, valid, allow),
+        Err(SearchError::IntegerLift(IntegerLiftError::Overflow))
+    );
+}

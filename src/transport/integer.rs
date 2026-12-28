@@ -2,7 +2,7 @@
 
 use std::{collections::BTreeMap, error::Error, fmt};
 
-use super::{Connection, TransportError};
+use super::{Connection, SearchError, TransportError};
 use crate::group::Permutation;
 
 /// Failure while constructing or applying an integer lift.
@@ -25,6 +25,14 @@ pub enum IntegerLiftError {
     InconsistentInverse { from: usize, to: usize },
     /// A coordinate, offset sum or negated offset is outside the i64 range.
     Overflow,
+    /// The number of representative rows differs from the vertex count.
+    ShiftCount { expected: usize, actual: usize },
+    /// A representative row has the wrong number of local ranks.
+    ShiftArity {
+        vertex: usize,
+        expected: usize,
+        actual: usize,
+    },
 }
 
 impl fmt::Display for IntegerLiftError {
@@ -44,6 +52,14 @@ impl fmt::Display for IntegerLiftError {
                 write!(f, "lifts on {from} and {to} are not inverses")
             }
             Self::Overflow => f.write_str("integer lift exceeds the i64 range"),
+            Self::ShiftCount { expected, actual } => {
+                write!(f, "expected {expected} shift rows, got {actual}")
+            }
+            Self::ShiftArity {
+                vertex,
+                expected,
+                actual,
+            } => write!(f, "vertex {vertex} needs {expected} shifts, got {actual}"),
         }
     }
 }
@@ -191,6 +207,12 @@ impl IntegerMap {
     }
 }
 
+/// An offset list for one directed edge, in source rank order.
+pub type EdgeOffsets = (usize, usize, Vec<i64>);
+
+/// A reframed finite connection and its offsets, ready for `IntegerConnection::new`.
+pub type ReframedIntegerConnection<'a> = (Connection<'a>, Vec<EdgeOffsets>);
+
 /// A checked integer lift of a borrowed finite connection.
 ///
 /// The finite permutation on each directed edge comes from the connection.
@@ -290,6 +312,154 @@ impl<'a> IntegerConnection<'a> {
             current = next;
         }
         Ok(result)
+    }
+
+    /// Compare arrivals at their common destination, applying the inverse of
+    /// the second walk before the first. The result acts on destination ranks.
+    ///
+    /// # Errors
+    /// Checks the first walk, then the second, then their endpoints, before
+    /// inverting and composing the maps. Each walk checks every prefix.
+    pub fn compare(
+        &self,
+        start: usize,
+        first: &[usize],
+        second: &[usize],
+    ) -> Result<IntegerMap, IntegerLiftError> {
+        let a = self.walk(start, first)?;
+        let b = self.walk(start, second)?;
+        let end = first.last().copied().unwrap_or(start);
+        let other = second.last().copied().unwrap_or(start);
+        if end != other {
+            return Err(TransportError::JoinMismatch {
+                expected: end,
+                actual: other,
+            }
+            .into());
+        }
+        a.compose(&b.inverse()?)
+    }
+
+    /// Change representatives by `shifts[vertex][old_rank]` periods.
+    /// Coordinates become k minus the representative shift. Edge offsets are
+    /// evaluated as c + source shift - target shift in i128, then narrowed once.
+    /// All vertices, including isolated and empty fibres, require a row.
+    ///
+    /// # Errors
+    /// Checks row count and arities in vertex order before arithmetic. Returns
+    /// overflow for unrepresentable offsets or inverses and validates both
+    /// directions of the resulting lift.
+    pub fn rebase(&self, shifts: &[Vec<i64>]) -> Result<Self, IntegerLiftError> {
+        let count = self.connection.graph().vertex_count();
+        if shifts.len() != count {
+            return Err(IntegerLiftError::ShiftCount {
+                expected: count,
+                actual: shifts.len(),
+            });
+        }
+        for (vertex, row) in shifts.iter().enumerate() {
+            let expected = self
+                .connection
+                .projection()
+                .fibre(vertex)
+                .map_err(TransportError::from)?
+                .len();
+            if row.len() != expected {
+                return Err(IntegerLiftError::ShiftArity {
+                    vertex,
+                    expected,
+                    actual: row.len(),
+                });
+            }
+        }
+        let mut offsets = Vec::with_capacity(self.maps.len());
+        for (&(x, y), map) in &self.maps {
+            let row = map
+                .permutation()
+                .images()
+                .iter()
+                .enumerate()
+                .map(|(i, &j)| {
+                    let value = i128::from(map.offsets()[i]) + i128::from(shifts[x][i])
+                        - i128::from(shifts[y][j]);
+                    i64::try_from(value).map_err(|_| IntegerLiftError::Overflow)
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            offsets.push((x, y, row));
+        }
+        Self::new(self.connection, offsets)
+    }
+
+    /// Relabel each vertex's ranks using the supplied old-to-new frame.
+    /// Returns a finite connection borrowing the original graph and projection,
+    /// and offsets indexed by the new source ranks. Borrow the returned finite
+    /// connection when constructing the new integer connection.
+    ///
+    /// # Errors
+    /// Uses the finite connection's frame validation and conjugation.
+    pub fn reframe(
+        &self,
+        frames: &[Permutation],
+    ) -> Result<ReframedIntegerConnection<'a>, IntegerLiftError> {
+        let finite = self.connection.reframe(frames)?;
+        let mut offsets = Vec::with_capacity(self.maps.len());
+        for (&(x, y), map) in &self.maps {
+            let mut row = vec![0; map.offsets().len()];
+            for (i, &new_rank) in frames[x].images().iter().enumerate() {
+                row[new_rank] = map.offsets()[i];
+            }
+            offsets.push((x, y, row));
+        }
+        Ok((finite, offsets))
+    }
+
+    /// Find a shortest path between complete global states and coordinates.
+    /// The direction gate receives the current pair and the destination base
+    /// ID before the checked step. The validity policy then filters its result.
+    /// Both policies must be deterministic. Neighbours are examined in ascending
+    /// base order, and the budget counts distinct valid discoveries including
+    /// the endpoints. Storage is O(D) for D discoveries, plus neighbour lists.
+    ///
+    /// ```
+    /// use music_comp_discrete_maths::{
+    ///     fibre::Projection, graph::Graph, group::Permutation,
+    ///     transport::{Connection, IntegerConnection},
+    /// };
+    /// let graph = Graph::new(2, &[(0, 1)])?;
+    /// let projection = Projection::new(2, vec![0, 1])?;
+    /// let id = Permutation::identity(1);
+    /// let finite = Connection::new(&graph, &projection, [(0, 1, id.clone()), (1, 0, id)])?;
+    /// let lift = IntegerConnection::new(&finite, [(0, 1, vec![1]), (1, 0, vec![-1])])?;
+    /// let path = lift.shortest_lift_by((0, 3), (1, 4), 2, |_, _| true, |_, _| true)?;
+    /// assert_eq!(path, Some(vec![(0, 3), (1, 4)]));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    /// Checks the start ID and validity, then the goal, then the limit.
+    /// A permitted step that overflows returns an integer lift error immediately.
+    /// Only complete exploration returns `Ok(None)`.
+    pub fn shortest_lift_by(
+        &self,
+        start: (usize, i64),
+        goal: (usize, i64),
+        limit: usize,
+        valid: impl Fn(usize, i64) -> bool,
+        allow: impl Fn((usize, i64), usize) -> bool,
+    ) -> Result<Option<Vec<(usize, i64)>>, SearchError> {
+        self.connection.search_by(
+            start,
+            goal,
+            limit,
+            |id, k| valid(id, *k),
+            |id, &k, target| {
+                if !allow((id, k), target) {
+                    return Ok(None);
+                }
+                let (next, coordinate) = self.step((id, k), target)?;
+                Ok(Some((next, coordinate)))
+            },
+        )
     }
 
     /// Carry one global state and coordinate across one directed edge.
