@@ -250,7 +250,7 @@ fn boundary_and_shape_checks() -> Result<(), AnyError> {
             (3, 2, Permutation::identity(0)),
         ],
     )?;
-    let construct = |c| {
+    let construct = |c: i64| {
         IntegerConnection::new(
             &finite,
             [
@@ -313,7 +313,7 @@ fn comparison_failures() -> Result<(), AnyError> {
         &projection,
         graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))),
     )?;
-    let construct = |a, b, c| {
+    let construct = |a: i64, b: i64, c: i64| {
         IntegerConnection::new(
             &finite,
             [
