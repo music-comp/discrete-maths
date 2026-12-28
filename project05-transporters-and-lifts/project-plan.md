@@ -1,6 +1,6 @@
 ---
 project: project05-transporters-and-lifts
-version: '1.7'
+version: '1.8'
 status: active
 depends-on: ["project03-groups-fibres"]
 blocks: []
@@ -11,7 +11,7 @@ related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics",
 
 [Project ledger](ledger.md) · [Original requests](../project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Project03 design](../project03-groups-fibres/project-plan.md) · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/project-plan.md)
 
-**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/closing-report.md) is accepted locally at `a17134e`. Listen to [Eight Ways Across](arc02-transporters/artifacts/README.md). [Arc03](arc03-registered-returns/closing-report.md) is accepted locally at `5b3152b`. [Compare both ascents](arc03-registered-returns/artifacts/README.md). All three delivery arcs have passed local review. [Project-wide review](artifacts/acceptance/assignment.md) is in progress.
+**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/closing-report.md) is accepted locally at `a17134e`. Listen to [Eight Ways Across](arc02-transporters/artifacts/README.md). [Arc03](arc03-registered-returns/closing-report.md) is accepted locally at `5b3152b`. [Compare both ascents](arc03-registered-returns/artifacts/README.md). All three delivery arcs have passed local review. [Technical review](closing-report.md) covers TL01–16. Duncan’s decision remains open at TL17. The [D3 comparison](closing-report.md#periodic-arithmetic) supports retaining the two existing operations.
 
 ## How far did the players go?
 
@@ -94,3 +94,4 @@ Retain sibling ledgers, slice evidence under `artifacts/`, attributed `cdc-verif
 - **1.5 · 28 December 2026** — Open Arc03 after [CI passed](https://github.com/music-comp/discrete-maths/actions/runs/52354138385) at `a17134e` and GitHub planning reached `67705ac`.
 - **1.6 · 28 December 2026** — [Arc03](arc03-registered-returns/closing-report.md#provider-handoff) completes the DM-08 provider operations. Keep TL14 and the assembled project decision open.
 - **1.7 · 28 December 2026** — Begin local acceptance at `5b3152b` after [both hosted jobs passed](https://github.com/music-comp/discrete-maths/actions/runs/52359243298). Review all three increments together and reconcile D3.
+- **1.8 · 28 December 2026** — Reconcile Arcs01–03 on the same packaged revision. Retain existing Euclidean operations after D3 inspection and record the combined-release recheck. No change to delivery scope.

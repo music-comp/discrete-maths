@@ -64,11 +64,11 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 **Assigned 28 December 2026** · [Project05 · Transporters and integer lifts](../project05-transporters-and-lifts/project-plan.md) · [Acceptance ledger](../project05-transporters-and-lifts/ledger.md)
 
-Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the conditional DM-09 decision with Project04 D3. DM-07 and DM-08 have local provider decisions. DM-09 remains with the D3 and TL14 review. The accepted Project03 decision remains intact. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
+Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the conditional DM-09 decision with Project04 D3. [Project05 technical review](../project05-transporters-and-lifts/closing-report.md) verified DM-07 and DM-08 at `5b3152b` and confirmed a justified no-op for DM-09. Duncan’s project decision remains open. The accepted Project03 decision remains intact. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
 
 ### DM-07 · Enumerate all witnesses of a finite action
 
-**Implemented and independently verified locally · 28 December 2026 · MT11-01–03.** [Arc02 handoff](../project05-transporters-and-lifts/arc02-transporters/closing-report.md#provider-handoff) at `a17134e` supplies `FiniteAction::transporters`. Preserve each acting element and its order. Recheck TL05–07 on the integrated candidate before release. Consumer adoption remains with Project11.
+**Implemented and independently verified locally · 28 December 2026 · MT11-01–03.** [Arc02 handoff](../project05-transporters-and-lifts/arc02-transporters/closing-report.md#provider-handoff) at `a17134e` supplies `FiniteAction::transporters`. Preserve each acting element and its order. TL05–07 passed on `5b3152b`. Consumer adoption remains with Project11.
 
 **Original request at `9c5ac78`.** [FiniteAction](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/group.rs) exposed one witness, a stabiliser and induced maps. A caller can scan `group().elements()` with `induced` and `apply`. The requested generalisation is a checked, complete transporter query `{g ∈ G : g·x = y}`, retaining acting elements even when their induced maps agree.
 
@@ -78,7 +78,7 @@ Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the condition
 
 ### DM-08 · Carry an integer displacement along a finite connection
 
-**Implemented and independently verified locally · 28 December 2026 · MT11-07–12.** [Arc01](../project05-transporters-and-lifts/arc01-integer-lifts/closing-report.md) supplied checked integer edges and walks. [Arc03](../project05-transporters-and-lifts/arc03-registered-returns/closing-report.md#provider-handoff) adds destination comparison, coordinate changes and bounded search at `5b3152b`. Recheck TL01–04 and TL08–13 on the final integrated pin. Consumer adoption is separate.
+**Implemented and independently verified locally · 28 December 2026 · MT11-07–12.** [Arc01](../project05-transporters-and-lifts/arc01-integer-lifts/closing-report.md) supplied checked integer edges and walks. [Arc03](../project05-transporters-and-lifts/arc03-registered-returns/closing-report.md#provider-handoff) adds destination comparison, coordinate changes and bounded search at `5b3152b`. TL01–04 and TL08–13 passed together at that pin. Consumer adoption is separate.
 
 **Original request at `9c5ac78`.** [Connection](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport.rs) carries finite ranks. [Bounded search](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport/search.rs) can carry a payload through a caller’s step function. A prescribed route also needs checked composition and inversion of the displacement for each starting rank. An existing finite lift plus a caller-side fold can express it. Put that reusable law in the provider so playback, comparison and search agree.
 
@@ -92,9 +92,15 @@ For an edge e from x to y with permutation pₑ and one signed integer cₑ(i) p
 
 ### DM-09 · Check for repeated periodic index arithmetic
 
-**Watch · conditional only · traversal and acoustics · MT11-04–05, MT11-14.** [PeriodicScale](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/traversal/transposition.rs) moves an exact member of an integer collection. [Acoustics D3](../project04-acoustics/project-plan.md#d3--arbitrarily-spaced-periodic-collections) will choose a nearest member in logarithmic distance. Retain those separate contracts.
+**No shared primitive needed · 28 December 2026.** [TL14 evidence and re-entry](../project05-transporters-and-lifts/closing-report.md#periodic-arithmetic) compares `5b3152b` with D3 `7b48ba9`. The common operation is standard Euclidean division. Exact movement has relative carry while the frequency grid has an absolute period. Reopen if two callers duplicate the same checked law and failure semantics. Repeat both sets of checks on the combined release.
+
+**Original watch · traversal and acoustics · MT11-04–05, MT11-14.** [PeriodicScale](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/traversal/transposition.rs) moves an exact member of an integer collection. [Acoustics D3](../project04-acoustics/project-plan.md#d3--arbitrarily-spaced-periodic-collections) will choose a nearest member in logarithmic distance. Retain those separate contracts.
 
 D2 at `a9aa431` exposes equal-division values and nearest indices. At D3 review, check whether both need checked signed division into a period and a local degree and reconstruction by `j = kn+i` with `0 ≤ i < n`. For n=4, −1 decomposes as (−1,3). Compare −4, 0, 3, 4 and representational limits. Keep the origin and the meaning of carry explicit. Prefer Euclidean division and existing operations if adequate. Open implementation work only if two real callers duplicate the same checked law. This item does not block Project11 or 0.2.0.
+
+### DM-10 · Simplify two README examples
+
+**Open · optional documentation cleanup · 28 December 2026 · provider README maintainer.** In the [Project05 external client](../project05-transporters-and-lifts/artifacts/acceptance/README.md#distribution), try `cargo clippy --locked --offline --lib -- -D warnings` on Rust 1.91.0. Including the README as crate documentation flags `clippy::needless_doctest_main` in “Finite frames and cyclic positions” and “Signed distances and finite actions” (lines 302 and 321 at `5b3152b`). Both wrappers were present at `9c5ac78`. The library’s own CI and all 30 README tests pass. In a disposable copy, removing only these two wrappers and unindenting the bodies passed Clippy and all 30 examples on both 1.91.0 and 1.101.0. Apply the edit in a future documentation pass and rerun those checks on both compilers. The reviewed release stays pinned.
 
 ### Reproduce the planning examples
 
