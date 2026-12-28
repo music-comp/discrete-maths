@@ -1,6 +1,6 @@
 # Arc02 · Find every symmetry
 
-**Active · 28 December 2026** · [Project05](../project-plan.md) · [Ledger](ledger.md)
+**[Accepted locally](closing-report.md) · 28 December 2026** · [Project05](../project-plan.md) · [Ledger](ledger.md)
 
 Ask for every relabelling carrying C–G / D–A to C–D / G–A. A single answer misses seven choices. Even distinct maps of the three pairings lose information about individual voices. Deliver DM-07 for [TL05–07](../ledger.md) and Project11 Arc01 with a checked query on a finite action. The result must preserve acting elements and existing group order, handle disconnected orbits and invalid inputs, and preserve all prior public behaviour.
 
@@ -15,3 +15,4 @@ GitHub `planning` already matched `3e8817953ec4d0e553a521a3e29be8aac6a34094`. Af
 ## Version history
 
 - **1.0 · 28 December 2026** — Open the complete transporter query after the verified Arc01 push.
+- **1.1 · 28 December 2026** — The [fresh gate](cdc-verification.md) accepts the assembled API at `a17134e`. The [retrospective](cdc-retrospective.md) passes the product-order control to Arc03. Scope unchanged.

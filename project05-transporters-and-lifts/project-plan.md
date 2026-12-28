@@ -1,6 +1,6 @@
 ---
 project: project05-transporters-and-lifts
-version: '1.3'
+version: '1.4'
 status: active
 depends-on: ["project03-groups-fibres"]
 blocks: []
@@ -11,7 +11,7 @@ related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics",
 
 [Project ledger](ledger.md) · [Original requests](../project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Project03 design](../project03-groups-fibres/project-plan.md) · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/project-plan.md)
 
-**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/arc-plan.md) is active. Arc03 remains planned. The separate DM-09 decision belongs alongside the first acoustics checkpoint. It has no bearing on when the first two arcs can start.
+**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/closing-report.md) is accepted locally at `a17134e`. Listen to [Eight Ways Across](arc02-transporters/artifacts/README.md). Arc03 remains planned. The separate DM-09 decision belongs alongside the first acoustics checkpoint. It has no bearing on when the first two arcs can start.
 
 ## How far did the players go?
 
@@ -90,3 +90,4 @@ Retain sibling ledgers, slice evidence under `artifacts/`, attributed `cdc-verif
 - **1.1 · 28 December 2026** — Start [Arc01](arc01-integer-lifts/arc-plan.md) at `9c5ac78` after publishing the initial plan at `2015059`.
 - **1.2 · 28 December 2026** — [Arc01’s composition check](arc01-integer-lifts/closing-report.md#composition) confirms that the integer lift reproduces the registered music. Keep the selected coordinate for Arc03 search. The roadmap and release boundary are unchanged.
 - **1.3 · 28 December 2026** — [CI passed](https://github.com/music-comp/discrete-maths/actions/runs/52351410847) at `6c1e5e8` on both configured compilers. Start Arc02 after confirming GitHub planning `3e88179`.
+- **1.4 · 28 December 2026** — [Arc02](arc02-transporters/closing-report.md#provider-handoff) supplies DM-07 for Project11. Distinguish group order from musical presentation. Keep registered comparison and search in Arc03.
