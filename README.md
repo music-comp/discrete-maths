@@ -379,3 +379,29 @@ unrepresentable neighbour, the query returns an error. Between distinct
 represented levels, the exact products `target²` and `lo * hi` determine the
 choice, with the lower level selected on equality. Non-binary powers and
 realised levels are subject to floating-point rounding.
+
+## Explicit periodic grids
+
+Supply the ordered ratios in one period, beginning at one. The nearest
+result retains the degree, signed period, flattened index and signed
+base-two residual.
+
+```rust
+use music_comp_discrete_maths::logarithmic::PeriodicGrid;
+
+let grid = PeriodicGrid::new(100.0, 2.0, &[1.0, 1.5]).unwrap();
+let below = grid.nearest(76.0).unwrap();
+assert_eq!((below.index(), below.degree(), below.period_index()), (-1, 1, -1));
+assert_eq!(below.value(), 75.0);
+assert!(below.log2_error() > 0.0);
+assert_eq!(grid.nearest(180.0).unwrap().value(), 200.0);
+```
+
+The period must be finite and greater than one. Ratios must increase strictly
+from one to below the period. The number of degrees and flattened indices
+are limited by signed 32-bit registration. Realised values are rounded to
+`f64`, and extreme levels may be unrepresentable or coincide. A nearest
+query reports coincident selected neighbours and rejects out-of-range winners.
+Distinct represented neighbours are compared using exact products, choosing
+the lower level at equality. Power evaluation and multiplication may round
+non-binary powers. The signed residual uses the realised level.

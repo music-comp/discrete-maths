@@ -1,4 +1,4 @@
-//! Signed logarithmic distances and registered equal divisions.
+//! Signed logarithmic distances and registered periodic grids.
 //!
 //! Levels are positive finite `f64` values. Very fine divisions can coincide
 //! after rounding, and sufficiently distant levels may underflow or overflow.
@@ -15,6 +15,8 @@ pub enum LogarithmicError {
     InvalidPeriod,
     /// A division count must be positive.
     ZeroDivisions,
+    /// Ratios must start at one and increase strictly below the period.
+    InvalidRatios,
     /// The requested registered index is outside the signed 32-bit range.
     IndexOutOfRange,
     /// A level cannot be represented as a positive finite float.
@@ -29,6 +31,9 @@ impl fmt::Display for LogarithmicError {
             Self::InvalidQuantity => "quantity must be finite and positive",
             Self::InvalidPeriod => "period must be finite and greater than one",
             Self::ZeroDivisions => "division count must be positive",
+            Self::InvalidRatios => {
+                "ratios must start at one and increase strictly below the period"
+            }
             Self::IndexOutOfRange => "registered index is outside the i32 range",
             Self::UnrepresentableValue => "level is outside the positive finite f64 range",
             Self::UnresolvedLevels => "adjacent levels cannot be resolved",
@@ -336,5 +341,245 @@ impl EqualDivision {
             index = next_index;
         }
         Err(LogarithmicError::UnresolvedLevels)
+    }
+}
+
+/// An explicitly spaced, repeating collection of positive ratios.
+///
+/// Ratios begin at one and increase strictly up to (but excluding) the period.
+/// Registered indices are signed `i32` values, with degree zero at the anchor.
+/// Realised levels are rounded to `f64` and can coincide or exceed its range.
+///
+/// # Examples
+/// ```
+/// use music_comp_discrete_maths::logarithmic::PeriodicGrid;
+/// let grid = PeriodicGrid::new(100.0, 2.0, &[1.0, 1.5])?;
+/// let nearest = grid.nearest(76.0)?;
+/// assert_eq!((nearest.index(), nearest.degree(), nearest.period_index()), (-1, 1, -1));
+/// assert_eq!(nearest.value(), 75.0);
+/// # Ok::<(), music_comp_discrete_maths::logarithmic::LogarithmicError>(())
+/// ```
+#[derive(Debug, Clone)]
+pub struct PeriodicGrid {
+    anchor: f64,
+    period: f64,
+    ratios: Vec<f64>,
+}
+
+/// A nearest level in a periodic grid, retaining its registration.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PeriodicNearest {
+    index: i32,
+    degree: usize,
+    period_index: i32,
+    value: f64,
+    log2_error: f64,
+}
+
+impl PeriodicNearest {
+    /// Return the flattened signed index.
+    #[must_use]
+    pub fn index(self) -> i32 {
+        self.index
+    }
+
+    /// Return the zero-based degree within the period.
+    #[must_use]
+    pub fn degree(self) -> usize {
+        self.degree
+    }
+
+    /// Return the signed period containing the degree.
+    #[must_use]
+    pub fn period_index(self) -> i32 {
+        self.period_index
+    }
+
+    /// Return the realised positive level.
+    #[must_use]
+    pub fn value(self) -> f64 {
+        self.value
+    }
+
+    /// Return `log2(target / value)`, positive above the level.
+    #[must_use]
+    pub fn log2_error(self) -> f64 {
+        self.log2_error
+    }
+}
+
+// Keep products as a significand in [1, 2) and a wide binary exponent.
+// This permits cancellation between a very small anchor and a large power.
+fn scaled_product((a, ae): (f64, i64), (b, be): (f64, i64)) -> (f64, i64) {
+    let m = a * b;
+    if m >= 2.0 {
+        (m * 0.5, ae + be + 1)
+    } else {
+        (m, ae + be)
+    }
+}
+
+fn scaled_float(x: f64) -> (f64, i64) {
+    let (m, e) = mantissa(x);
+    (m, i64::from(e))
+}
+
+impl PeriodicGrid {
+    /// Construct a grid from an anchor, period and strictly increasing ratios.
+    ///
+    /// # Errors
+    /// Rejects a nonpositive or nonfinite anchor, a period not finite and
+    /// greater than one, and an empty, invalid or excessively long ratio table.
+    pub fn new(anchor: f64, period: f64, ratios: &[f64]) -> Result<Self, LogarithmicError> {
+        if !positive(anchor) {
+            return Err(LogarithmicError::InvalidQuantity);
+        }
+        if !period.is_finite() || period <= 1.0 {
+            return Err(LogarithmicError::InvalidPeriod);
+        }
+        if ratios.len() > i32::MAX as usize {
+            return Err(LogarithmicError::IndexOutOfRange);
+        }
+        if ratios.first() != Some(&1.0)
+            || ratios.iter().any(|&r| !positive(r) || r >= period)
+            || ratios.windows(2).any(|w| w[0] >= w[1])
+        {
+            return Err(LogarithmicError::InvalidRatios);
+        }
+        Ok(Self {
+            anchor,
+            period,
+            ratios: ratios.to_vec(),
+        })
+    }
+
+    /// Return the number of degrees in each period.
+    #[must_use]
+    pub fn degree_count(&self) -> usize {
+        self.ratios.len()
+    }
+
+    fn decompose(&self, index: i64) -> (i64, usize) {
+        let count = self.ratios.len() as i64;
+        (index.div_euclid(count), index.rem_euclid(count) as usize)
+    }
+
+    fn realised(&self, index: i64) -> Result<f64, LogarithmicError> {
+        let (k, degree) = self.decompose(index);
+        let mut result =
+            scaled_product(scaled_float(self.anchor), scaled_float(self.ratios[degree]));
+        // A single power avoids accumulated rounding when the period is
+        // close to one and the index is large.
+        let direct = self.period.powf(k.unsigned_abs() as f64);
+        let factor = if k == 0 {
+            (1.0, 0)
+        } else if k.unsigned_abs() == 1 {
+            scaled_float(self.period)
+        } else if direct.is_normal() {
+            scaled_float(direct)
+        } else {
+            // The anchor and ratio can rescue a power outside the f64 range.
+            let shift = log2_ratio(self.period, 1.0)? * k.unsigned_abs() as f64;
+            if shift > 4300.0 {
+                return Err(LogarithmicError::UnrepresentableValue);
+            }
+            let whole = shift.floor();
+            ((shift - whole).exp2(), whole as i64)
+        };
+        if k < 0 {
+            let m = result.0 / factor.0;
+            result = if m < 1.0 {
+                (m * 2.0, result.1 - factor.1 - 1)
+            } else {
+                (m, result.1 - factor.1)
+            };
+        } else {
+            result = scaled_product(result, factor);
+        }
+        let exponent =
+            i32::try_from(result.1).map_err(|_| LogarithmicError::UnrepresentableValue)?;
+        scale_binary(result.0, exponent)
+    }
+
+    /// Return the realised level at a signed flattened index.
+    ///
+    /// # Errors
+    /// Returns an error if the level is not a positive finite `f64`.
+    pub fn value(&self, index: i32) -> Result<f64, LogarithmicError> {
+        self.realised(i64::from(index))
+    }
+
+    /// Find the nearest level by logarithmic distance.
+    ///
+    /// Distinct represented neighbours are compared by exact products, with
+    /// ties choosing the lower level. A selected level with a coincident
+    /// neighbour is unresolved. The search includes a virtual neighbour beyond
+    /// each signed index limit to avoid clamping the result.
+    ///
+    /// # Errors
+    /// Rejects invalid targets, an out-of-range winning index, unrepresentable
+    /// neighbours needed for a decision, and coincident levels.
+    pub fn nearest(&self, target: f64) -> Result<PeriodicNearest, LogarithmicError> {
+        if !positive(target) {
+            return Err(LogarithmicError::InvalidQuantity);
+        }
+        // Out-of-range realised values lie below or above all positive
+        // finite targets according to their index relative to the anchor.
+        let compare = |i: i64| match self.realised(i) {
+            Ok(v) => v.partial_cmp(&target).unwrap_or(Ordering::Equal),
+            Err(_) if i < 0 => Ordering::Less,
+            Err(_) => Ordering::Greater,
+        };
+        let mut lo = i64::from(i32::MIN) - 1;
+        let mut hi = i64::from(i32::MAX) + 1;
+        if compare(lo) == Ordering::Greater || compare(hi) == Ordering::Less {
+            return Err(LogarithmicError::IndexOutOfRange);
+        }
+        while lo < hi {
+            let mid = lo + (hi - lo) / 2;
+            if compare(mid) == Ordering::Less {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        let upper = lo;
+        let upper_value = self.realised(upper);
+        let selected = if upper_value == Ok(target) {
+            upper
+        } else {
+            let lower = upper - 1;
+            let low_value = self.realised(lower)?;
+            let high_value = upper_value?;
+            if low_value >= high_value {
+                return Err(LogarithmicError::UnresolvedLevels);
+            }
+            if compare_products(target, target, low_value, high_value) == Ordering::Greater {
+                upper
+            } else {
+                lower
+            }
+        };
+        let index = i32::try_from(selected).map_err(|_| LogarithmicError::IndexOutOfRange)?;
+        let value = self.realised(selected)?;
+        for neighbour in [selected - 1, selected + 1] {
+            if self.realised(neighbour).is_ok_and(|other| {
+                if neighbour < selected {
+                    other >= value
+                } else {
+                    other <= value
+                }
+            }) {
+                return Err(LogarithmicError::UnresolvedLevels);
+            }
+        }
+        let (period, degree) = self.decompose(selected);
+        Ok(PeriodicNearest {
+            index,
+            degree,
+            period_index: i32::try_from(period).map_err(|_| LogarithmicError::IndexOutOfRange)?,
+            value,
+            log2_error: log2_ratio(target, value)?,
+        })
     }
 }
