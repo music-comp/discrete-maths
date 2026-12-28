@@ -100,7 +100,9 @@ D2 at `a9aa431` exposes equal-division values and nearest indices. At D3 review,
 
 ### DM-10 · Simplify two README examples
 
-**Open · optional documentation cleanup · 28 December 2026 · provider README maintainer.** In the [Project05 external client](../project05-transporters-and-lifts/artifacts/acceptance/README.md#distribution), try `cargo clippy --locked --offline --lib -- -D warnings` on Rust 1.91.0. Including the README as crate documentation flags `clippy::needless_doctest_main` in “Finite frames and cyclic positions” and “Signed distances and finite actions” (lines 302 and 321 at `5b3152b`). Both wrappers were present at `9c5ac78`. The library’s own CI and all 30 README tests pass. In a disposable copy, removing only these two wrappers and unindenting the bodies passed Clippy and all 30 examples on both 1.91.0 and 1.101.0. Apply the edit in a future documentation pass and rerun those checks on both compilers. The reviewed release stays pinned.
+**Done locally · 28 December 2026.** [Candidate `7d25076`](../project04-acoustics/artifacts/uat-0.2.0/README.md) removes the two wrappers. All 33 combined README examples and the external Clippy check passed on both compilers.
+
+**Original finding.** In the [Project05 external client](../project05-transporters-and-lifts/artifacts/acceptance/README.md#distribution), try `cargo clippy --locked --offline --lib -- -D warnings` on Rust 1.91.0. Including the README as crate documentation flags `clippy::needless_doctest_main` in “Finite frames and cyclic positions” and “Signed distances and finite actions” (lines 302 and 321 at `5b3152b`). Both wrappers were present at `9c5ac78`. The library’s own CI and all 30 README tests pass. In a disposable copy, removing only these two wrappers and unindenting the bodies passed Clippy and all 30 examples on both 1.91.0 and 1.101.0.
 
 ### Reproduce the planning examples
 

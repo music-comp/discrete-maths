@@ -1,6 +1,6 @@
 ---
 project: project04-acoustics
-version: '1.7'
+version: '1.8'
 status: open
 depends-on: ["music-comp-discrete-maths 0.1.0 public baseline"]
 blocks: ["music-comp/mt-rs project10-harmonics, by paired increment"]
@@ -63,6 +63,10 @@ The first irregular example uses period 2 and ratios [1, 3/2]. With anchor 100, 
 
 Use Rust 2024, the declared Rust 1.91.0 floor and current stable unless the agreed integration base changes these. Run locked formatting checks, Clippy with warnings denied, debug and release tests, rustdoc with warnings denied, packaging and an external client against the unpacked result. Test every prior API on the selected base. Include independent integer reconstruction and a bounded brute-force search as oracles. Do not derive test expectations with the function under test. Verify exact discrete outputs. For ordinary cross-project examples require agreement within `1e-12` relative on frequency and `1e-8` cents absolute on residuals, with separate tests for numerical limits. Record uncovered limits explicitly. Reproduce the combined capabilities and all three consumer adoptions on the checkpoint pair. Record the result as evidence for Project10. Project04 remains open even when all current rows pass.
 
+## Local integration for 0.2.0
+
+The [combined candidate and UAT receipt](artifacts/uat-0.2.0/README.md) records the first local integration after Projects03, 05 and mt-rs 10 closed. The harmonics checkpoint is complete. Project04 remains open for future acoustics. The original branch isolation agreement below governed development. Duncan subsequently authorised local integration and consumer staging. Publication waits for mt-rs adoption and UAT.
+
 ## Coordination and release boundaries
 
 **For the Project03 coordinator.** Acoustics needs no edits to groups, traversal, fibres, graphs or transport. Project03 keeps `release/0.2.x` and its scheduled work. At planning snapshot `d875995`, Arc05 on integral cycles and holonomy has opened after Arc04 at `9bcd2ff`. The published provider baseline is `1f81cad` (0.1.0), used by mt-rs `99dfc2d` (0.8.0). The active branch still declares 0.1.0 too. A version string alone cannot identify a candidate.
@@ -90,3 +94,4 @@ Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/
 - **1.5 · 28 December 2026** — Close Arc02 at `a9aa431` after independent paired verification. Carry its evidence forward to the harmonics checkpoint.
 - **1.6 · 28 December 2026** — Open the paired Arc03s with the approved hosted Mac capacity exception. Close the consumer arc before recording the independently reproduced D3 harmonics checkpoint.
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. The initial harmonics checkpoint is recorded. Project04 remains open.
+- **1.8 · 28 December 2026** — Combine the accepted D3 work with Project05 on local release/0.2.x. Recheck both sets of operations and stage one package for mt-rs without changing the accepted checkpoint.
