@@ -1,0 +1,11 @@
+# D3 slice retrospective
+
+Author: `sol03`, assigned design/review contributor, through D3 source `7b48ba9`. Intended outcome was a checked explicit periodic grid and verified package handoff to M3. The slice passed all five rows on both compilers; the independent review inspected the entire four-file diff and exercised the extracted package. This retrospective does not supply the later paired checkpoint acceptance.
+
+The design discussion identified intermediate-factor overflow as a concrete risk before implementation. The resulting scaled realization passes independent split-factor witnesses in both directions. The coordinator's nearly-unity-period case also exposed accumulated error in an early power strategy; Luna reports changing to direct power evaluation with scaled fallback. I inspected the final strategy and reproduced the shipped regression, rather than claiming to have independently witnessed every draft.
+
+The D2 retrospective recommended fixing a verified provider and independent reference before adoption. We followed that recommendation: the same stable extraction now has matching independently built digests and will anchor both M3 compiler runs. Adding `degree_count()` early gives the consumer a checked label-count boundary without exposing or duplicating provider internals. DM-09 stayed a comparison of actual callers, supporting a justified no-op rather than an unnecessary abstraction.
+
+My first public probe failed to compile because the equal-grid tuple left a `powf` receiver ambiguous. This was a reviewer preparation error. The product had already passed every native gate; I retained those inputs/logs, corrected the verifier annotation and reran only the affected client on each compiler. Both passed. A useful follow-up for my future review preparation is to type float test populations explicitly and compile the client as soon as its new API is available.
+
+No material scope or coordination change is proposed. The next watch item is whether M3 preserves physical series independently of its caller labels and tuning. The coordinator owns that assignment and the fresh composition gate. Claims here cover local packages only; hosted CI and registry resolution need their own authorized evidence.

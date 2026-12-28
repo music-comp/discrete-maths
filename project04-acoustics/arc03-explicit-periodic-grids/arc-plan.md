@@ -21,3 +21,4 @@ Run the retained Arc01 Rust package replays on 1.91.0 and stable 1.101.0 using a
 ## Version History
 
 - 28 December 2026 · Open Arc03. Issue the grid assignment.
+- 28 December 2026 · [Accepted the slice](slice01-explicit-periodic-grids/closing-report.md) at `7b48ba9` after independent reproduction.
