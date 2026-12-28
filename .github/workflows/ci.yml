@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, release/0.1.x]
+    branches: [main, release/0.1.x, feature/acoustics]
   pull_request:
 
 permissions:
