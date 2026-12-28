@@ -1,0 +1,11 @@
+# Sol · Slice01 CDC retrospective
+
+**28 December 2026 · source `a17134e00fb9541e9b764e50a967cb34a250bb87`.** Author: Sol, assigned slice CDC. Reviewed the issued assignment, governing plans and six-row ledger, implementation diff, Luna's return, own package runs and coordinator's matrix/replay records. This is analysis of the collaboration, not independent evidence that the process generalises.
+
+The slice delivered the intended public capability with one assignment and no corrective iteration: a borrowing complete transporter query sharing its checked scan with `witness`. Its small implementation follows the existing table invariants. The larger test population was justified by the observable distinction between 24 acting elements and six induced maps, plus the risk of silently reversing a coset product.
+
+What worked: early CDC advice supplied the concrete iterator shape, validation order and discrimination tests before implementation. Luna retained the small production change while adding full exact-list coverage. Independent fixed-array closure/composition and the faithful S3 control complemented the shipped pairing fixture. Package execution on both compilers checked the actual public boundary. The coordinator separately owned catalogue, integration and downstream reproduction, while source mutation had one owner.
+
+One ownership detail needed explicit attention: a returned reference must point into the action's cloned group, not the original group passed to its constructor. The discussion caught this before integration; committed tests and the independent oracle now check the right identity. This was a test-oracle clarification, with no demonstrated production defect. The Rust toolchains also use different Cargo output layouts; using an ordinary external Cargo client avoided coupling the verifier to those internal paths.
+
+No scope drift or dropped requirement was found. No new framework rule is proposed from this single slice. For the next query-oriented assignment, the coordinator should continue to state eager error order, exact enumeration order and pointer ownership alongside the mathematical set law. Evaluate that practice again at arc closure. The fresh arc gate, later Arc03 work and publication decisions retain their existing owners.

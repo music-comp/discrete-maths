@@ -4,7 +4,11 @@
 
 [Arc01 local decision](arc01-integer-lifts/closing-report.md) · [Distribution evidence](arc01-integer-lifts/slice01-integer-lifts/artifacts/README.md) · [Registered playback](arc01-integer-lifts/artifacts/README.md)
 
-TL01–04 have supporting evidence at `6c1e5e8`. Recheck on the final integrated revision along with TL13 and TL15. All project rows remain open.
+[Arc02 local decision](arc02-transporters/closing-report.md) · [Transporter replay](arc02-transporters/slice01-transporters/artifacts/README.md) · [Eight Ways Across](arc02-transporters/artifacts/README.md)
+
+TL05–07 have supporting evidence at `a17134e`. TL01–04 have supporting evidence at `6c1e5e8`. Recheck on the final integrated revision along with TL13 and TL15. All project rows remain open.
+
+Project04’s D3 slice at planning `b30049b6f613d2995a49b55b75f7a004e1a9f61c` reports a DM-09 no-op in `project04-acoustics/arc03-explicit-periodic-grids/slice01-explicit-periodic-grids/closing-report.md`, row S4 and its technical note. The two operations share Euclidean arithmetic but have distinct origins and coordinate semantics. Reconcile that finding at TL14 during project review. No shared abstraction was added in this arc.
 
 The examples give expected observations. Close each row against the assembled candidate with a method, result, source and evidence strength. Link the relevant child decisions. The implementation author’s report remains provisional until independently checked.
 
