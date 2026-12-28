@@ -1,0 +1,8 @@
+   Compiling independent-integer-lift-oracle v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/sol/client-msrv)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running `/private/tmp/dm05a1.gqK4wFLe/sol/target-msrv/debug/independent-oracle`
+PASS maps=184 pairs=26578 triples=11692 points=268929 connections=63 traces=41049 boundary_cases=98
+   Compiling independent-integer-lift-oracle v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/sol/client-msrv)
+    Finished `release` profile [optimized] target(s) in 0.88s
+     Running `/private/tmp/dm05a1.gqK4wFLe/sol/target-msrv/release/independent-oracle`
+PASS maps=184 pairs=26578 triples=11692 points=268929 connections=63 traces=41049 boundary_cases=98

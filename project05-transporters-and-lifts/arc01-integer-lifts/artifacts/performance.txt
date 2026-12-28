@@ -1,0 +1,7 @@
+T/I group 24, orbit 12, stabilizer 2, representative [0, 2, 5, 7], witness [2, 1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3]
+Quintal section [48, 55, 62, 69], successor [50, 57, 67, 72]
+Graph 228 chords, 600 edges, 9600 directed voicing checks
+Midpoint forward [48, 56, 65, 71], reverse [47, 53, 60, 68]; ranks 1 and 0
+227 tree edges, 373 fundamental cycles; common-tone group 4, fixed-index group 1
+Ascending search: 12 moves, lower bound 12, base distance 0, discovery limit 1000000
+Recorded base lap replayed four times: 49 tuples, bass C D G A C, final [60, 67, 74, 81]
