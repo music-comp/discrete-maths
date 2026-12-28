@@ -1,7 +1,7 @@
 ---
 project: project03-groups-fibres
-version: '1.14'
-status: active
+version: '1.15'
+status: closed
 depends-on: ["project02-remaining-maths", "music-comp-discrete-maths 0.1.0"]
 blocks: []
 related: ["project01-extract-general-maths", "music-comp/mt-rs project09-dyad-space-and-remaining-maths", "music-comp-mt 0.8.0"]
@@ -39,7 +39,7 @@ The [dyad argument](../artifacts/02-dyads-and-symmetry.md), [orbit catalogue](..
 
 ## Roadmap
 
-[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. [Arc06](arc06-lifted-search/closing-report.md) closed locally at `9c5ac78`. All six arcs have been pushed. [Project-wide technical review](closing-report.md) is complete. GF16 awaits Duncan’s decision. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
+[Arc01](arc01-finite-groups/closing-report.md) closed locally at `0a452fe` with [independent composition review](arc01-finite-groups/cdc-verification.md). [Arc02](arc02-generalised-transposition/closing-report.md) closed locally at `e1fee0f`. [Arc03](arc03-finite-fibres/closing-report.md) closed locally at `1e9b57e`. [Arc04](arc04-edge-transport/closing-report.md) closed locally at `9bcd2ff`. [Arc05](arc05-cycles-and-holonomy/closing-report.md) closed locally at `b898130`. [Arc06](arc06-lifted-search/closing-report.md) closed locally at `9c5ac78`. All six arcs have been pushed. Duncan [formally accepted Project03](closing-report.md) on 28 December 2026. All sixteen project criteria are complete. Each arc delivers a public capability in `music-comp-discrete-maths`, tested Rust examples, rustdoc and a runnable addition to the source README. Module names and representation choices belong to the relevant arc. The order below is for delivery. Inputs identify actual dependencies.
 
 | Arc | Capability and destination | Inputs | Musical demonstration |
 |---|---|---|---|
@@ -84,7 +84,9 @@ A fresh client using the packaged candidate follows the entire musical argument 
 - Prefer direct petgraph operations, then compositions. Use a documented gap and minimal counterexample for retained custom graph logic. Revisit the [Rust survey](../artifacts/05-rust-library-survey.md) at the relevant decision. Keep any new dependency justified by coverage, maintenance, licence and compiler support. Preserve upstream history, credit and notices for imports. All new automation, probes, fixtures and checks use Rust. Historical non-Rust helpers remain archival.
 - Close each arc independently and reconcile every finding. At project acceptance reproduce the connected demonstration from one candidate and walk the [ledger](ledger.md) row by row. A failed composition requires remediation or an agreed scope change. Record the independent review and Duncan’s explicit acceptance in `closing-report.md`.
 
-## Authority and next decision
+## Authority and acceptance
+
+Duncan accepted the assembled candidate `9c5ac78` on 28 December 2026 after independent review. This closes the project and the Autonomous Mode run. The following records the original assignment and decision boundary.
 
 Duncan authorised Autonomous Mode for the local Project03 acceptance run using the same OpenAI Codex configuration. The coordinator owns the handoff, integration, musical checks and final records. GPT-6 Luna High implements a fresh public composition client. GPT-6.1 Sol High directs and independently reviews that work and the full ledger. A fresh GPT-6.1 Sol High reviewer separately tests the assembled candidate and all six child closes to avoid relying on the client author or the coordinator. Follow the [acceptance assignment](artifacts/acceptance/assignment.md) and preserve attributed verification and retrospective records. Stop at Duncan’s explicit decision on GF16.
 
@@ -110,3 +112,4 @@ Open arc and slice plans and sibling ledgers when the corresponding work is near
 
 - **1.13 · 27 December 2026** — Begin the final-candidate replay after [Arc06 CI](https://github.com/music-comp/discrete-maths/actions/runs/52160392400). Preserve the concurrent acoustics work.
 - **1.14 · 27 December 2026** — Reproduce GF01–GF15 on 9c5ac78 and record the [independent review](artifacts/acceptance/independent-review.md), [listening study](artifacts/acceptance/confluence.md) and [decision record](closing-report.md). Keep GF16 open for Duncan.
+- **1.15 · 28 December 2026** — Record Duncan’s [formal acceptance](closing-report.md#formal-acceptance), complete [GF16](ledger.md) and close Project03 at `9c5ac78`.
