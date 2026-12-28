@@ -13,6 +13,10 @@ use std::error::Error;
 type AnyError = Box<dyn Error>;
 type State = (usize, i64);
 
+fn preserved_connection_lifetime<'a>(integer: &IntegerConnection<'a>) -> &'a Connection<'a> {
+    integer.connection()
+}
+
 // Direct source-indexed maps. State IDs interleave the three base fibres.
 const RAW: [(usize, usize, [usize; 3], [i64; 3]); 3] = [
     (0, 1, [1, 0, 2], [2, -1, 3]),
@@ -92,6 +96,25 @@ fn comparisons_and_coordinates() -> Result<usize, AnyError> {
     let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2, 0, 1, 2])?;
     let finite = Connection::new(&graph, &projection, edges())?;
     let integer = IntegerConnection::new(&finite, offsets())?;
+    assert!(std::ptr::eq(
+        preserved_connection_lifetime(&integer),
+        &finite
+    ));
+    // The old finite callback still sees the lifted GLOBAL target, not its base.
+    assert_eq!(
+        finite.shortest_lift_by(
+            (0, 7usize),
+            (4, 8),
+            2,
+            |_, _| true,
+            |source, payload, global_target| {
+                assert_eq!((source, *payload, global_target), (0, 7, 4));
+                Some(payload + 1)
+            }
+        )?,
+        Some(vec![(0, 7), (4, 8)])
+    );
+    assert_eq!(finite.shortest_lift(0, 4, 2)?, Some(vec![0, 4]));
     let shifts = vec![vec![4, -2, 1], vec![-1, 3, -4], vec![2, -5, 6]];
     let rebased = integer.rebase(&shifts)?;
     let frames = [
