@@ -4,6 +4,10 @@
 //! [`cyclic`] module measures gaps, translates coordinates with signed carry,
 //! and reconstructs a traversal without
 //! imposing a musical interpretation.
+//!
+//! For acoustics, [`ratio`] provides positive multiples and exact reductions.
+//! [`logarithmic`] measures signed distances and locates frequencies in
+//! equal divisions or explicit periodic grids.
 
 pub mod cyclic;
 

@@ -2,8 +2,14 @@
 The Discrete Mathematics of Music
 
 A Rust library for cyclic coordinates, finite actions, scalar motion, fibres,
-graph transport and bounded lifted search. The [Four Returns study](#four-returns)
-shows how these ideas connect in a registered musical example.
+graph transport, bounded lifted search and acoustics.
+
+- [Four Returns](#four-returns) follows four voices around a harmonic circuit.
+  The finite ranks return to their starting positions while the players rise an octave.
+- [Positive multiples and exact ratios](#positive-multiples-and-exact-ratios)
+  builds a harmonic series and reduces the seventh harmonic to 7/4.
+- [Explicit periodic grids](#explicit-periodic-grids) compares frequencies
+  with a tuning whose steps can have unequal sizes.
 
 ## Finite choices and tied maxima
 
@@ -299,13 +305,11 @@ An offset leaves a prefix of ungrouped positions, followed by complete groups an
 use music_comp_discrete_maths::{cyclic::index_orbits, sequence::finite_groups};
 use std::num::NonZeroUsize;
 
-fn main() {
-    let frame = finite_groups(7, NonZeroUsize::new(2).unwrap(), 1);
-    assert_eq!(frame.leading, 0..1);
-    assert_eq!(frame.groups, [1..3, 3..5, 5..7]);
-    assert_eq!(frame.trailing, 7..7);
-    assert_eq!(index_orbits(6, 2), [vec![0, 2, 4], vec![1, 3, 5]]);
-}
+let frame = finite_groups(7, NonZeroUsize::new(2).unwrap(), 1);
+assert_eq!(frame.leading, 0..1);
+assert_eq!(frame.groups, [1..3, 3..5, 5..7]);
+assert_eq!(frame.trailing, 7..7);
+assert_eq!(index_orbits(6, 2), [vec![0, 2, 4], vec![1, 3, 5]]);
 ```
 
 ## Signed distances and finite actions
@@ -318,14 +322,12 @@ stops as soon as a partial operation fails.
 use music_comp_discrete_maths::cyclic::{centred_distance, HalfTurn};
 use music_comp_discrete_maths::finite::{try_chain, OrbitIndex};
 
-fn main() {
-    assert_eq!(centred_distance(12, 0, 6, HalfTurn::Negative), Ok(-6));
-    let index = OrbitIndex::new([("even", 0), ("odd", 1)], |&n| [n, n + 2, n + 4]);
-    assert_eq!(index.lookup(&4), Some(&"even"));
-    assert_eq!(index.invariant(&"odd", |n| n % 2), Some(1));
-    let trace = try_chain(1_i32, [2, 3], |s, n| s.checked_add(n).ok_or("overflow")).unwrap();
-    assert_eq!(trace, [1, 3, 6]);
-}
+assert_eq!(centred_distance(12, 0, 6, HalfTurn::Negative), Ok(-6));
+let index = OrbitIndex::new([("even", 0), ("odd", 1)], |&n| [n, n + 2, n + 4]);
+assert_eq!(index.lookup(&4), Some(&"even"));
+assert_eq!(index.invariant(&"odd", |n| n % 2), Some(1));
+let trace = try_chain(1_i32, [2, 3], |s, n| s.checked_add(n).ok_or("overflow")).unwrap();
+assert_eq!(trace, [1, 3, 6]);
 ```
 
 ## Computing symmetries of dyad pairings
