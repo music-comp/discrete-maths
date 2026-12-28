@@ -1,0 +1,76 @@
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a3.5gV12fF8/msrv/dist/music-comp-discrete-maths-0.1.0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running tests/integer_lifts.rs (target/debug/deps/integer_lifts-aa31556efb12d8e3)
+
+running 9 tests
+test map_laws_and_order ... ok
+test overflow_domains ... ok
+test comparison_uses_actual_second_arrival ... ok
+test rebase_widens_before_narrowing_and_checks_all_vertices ... ok
+test topology_and_empty_fibres ... ok
+test trace_ignores_other_rank_overflow ... ok
+test validation_order_and_inverse_indexing ... ok
+test rebase_and_reframe_reconstruct_every_step ... ok
+test triangle_traces_and_finite_projection ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/search.rs (target/debug/deps/search-39c7f6a5dffbc0c7)
+
+running 7 tests
+test nonconsecutive_ids_and_empty_fibres ... ok
+test validation_and_budget_order ... ok
+test registered_search_failure_precedence_and_early_exit ... ok
+test directed_register_can_revisit_a_global_state ... ok
+test diamond_stops_before_surplus_siblings ... ok
+test all_small_graphs_match_explicit_all_pairs_oracle ... ok
+test registered_search_matches_explicit_distance_matrix ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/transport.rs (target/debug/deps/transport-77c39812b47a1f74)
+
+running 5 tests
+test s2_sizes_and_boundaries ... ok
+test s3_walk_order_and_joins ... ok
+test s1_checked_maps ... ok
+test s5_target_comparison_and_music ... ok
+test s4_lift_interleaved_ids ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/msrv/client)
+error[E0282]: type annotations needed
+   --> src/bin/independent.rs:253:22
+    |
+253 |     let construct = |c| {
+    |                      ^
+...
+258 |                 (1, 0, vec![-c]),
+    |                             -- type must be known at this point
+    |
+help: consider giving this closure parameter an explicit type
+    |
+253 |     let construct = |c: /* Type */| {
+    |                       ++++++++++++
+
+error[E0282]: type annotations needed
+   --> src/bin/independent.rs:316:22
+    |
+316 |     let construct = |a, b, c| {
+    |                      ^
+...
+321 |                 (1, 0, vec![-a]),
+    |                             -- type must be known at this point
+    |
+help: consider giving this closure parameter an explicit type
+    |
+316 |     let construct = |a: /* Type */, b, c| {
+    |                       ++++++++++++
+
+For more information about this error, try `rustc --explain E0282`.
+error: could not compile `registered-return` (bin "independent") due to 2 previous errors
+
+thread 'main' (27907399) panicked at /private/tmp/dm05a3.5gV12fF8/planning/project05-transporters-and-lifts/arc03-registered-returns/slice01-registered-returns/artifacts/replay.rs:42:9:
+assertion failed: run(&client, "run --bin independent").status().unwrap().success()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
