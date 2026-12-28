@@ -25,3 +25,15 @@ The other half of the client takes just the packaged seeds and the recorded walk
 Take the first twelve arrivals from the score, walk that loop four times and reconstruct physical pitches along the trace. Compare all 49 scored voicings at the opening rank. Check every other start by direct semitone movement. All eight ranks end one octave higher. Reversing the entire path retraces every pair of state and coordinate. The empty path gives exactly the same finite permutation and zero displacement.
 
 These tests exercise a given route. Selection of a registered path and comparison across coordinate systems belong to Arc03. The [slice replay](../slice01-integer-lifts/artifacts/README.md) builds this client against a fresh package.
+
+## Check from the score alone
+
+The fresh reviewer’s [route check](route.rs) uses the difference of successive pitch-class sets to identify the moving voice on each of the twelve edges. It checks three starting registers for each rank and repeats the cycle four times, giving [1,152 physical movements](route.log). The reviewer ran it on the stable archive. The coordinator formatted the retained Rust source and replayed it on the 1.91.0 distribution.
+
+After the [matrix](../slice01-integer-lifts/artifacts/README.md) finishes, run these commands from this folder against either generated client. Set `RUN` to the absolute path of the corresponding stable or msrv output folder.
+
+```sh
+mkdir -p "$RUN/client/src/bin"
+cp route.rs "$RUN/client/src/bin/route.rs"
+cargo run --offline --locked --manifest-path "$RUN/client/Cargo.toml" --bin route -- "$RUN/dist/music-comp-discrete-maths-0.1.0/examples/four_returns"
+```

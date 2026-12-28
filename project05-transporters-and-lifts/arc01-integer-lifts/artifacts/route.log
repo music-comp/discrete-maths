@@ -1,0 +1,13 @@
+     Locking 8 packages to highest Rust 1.101.0 compatible versions
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+   Compiling arc-route-gate v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/gate/route)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.13s
+     Running `route-target/debug/arc-route-gate /private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns`
+PASS route-only physical oracle: 12 vertices, 12 edges, 1152 movements, 8 ranks x 3 registers, 49 scored tuples at rank 0, four-lap +1, exact reversal, finite projection, one-lap four-cycles

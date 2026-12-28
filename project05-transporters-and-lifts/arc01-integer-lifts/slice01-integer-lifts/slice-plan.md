@@ -7,3 +7,5 @@ Carry one integer in addition to the rank in a validated finite connection. Use 
 Keep a walk map’s checked prefix coefficients separate from a single trace’s intermediate coordinates. A representable net shift can hide an overflowing trace. Invalid input or arithmetic must yield an error without partial results. Test both cases on every supported compiler.
 
 CC owns the source, integration tests, a runnable README triangle, rustdoc and the CI release list. CDC independently checks the actual packaged API against literal oracles. The coordinator reproduces both distributions and the musical example. Use Rust for all helpers. Keep supporting records in [artifacts](artifacts/README.md). Leave later operations to their named arcs.
+
+**Accepted locally, 28 December 2026.** [Return and reconciliation](closing-report.md) · [Independent decision](cdc-verification.md) · [Retrospective](cdc-retrospective.md). The assignment above is the sole issued prompt.
