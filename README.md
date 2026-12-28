@@ -371,6 +371,41 @@ fn main() -> Result<(), GroupError> {
     assert!(action.kernel().contains(&reversal));
     let witness = action.witness(0, 1)?.expect("pairings are connected");
     assert_eq!(action.induced(witness).unwrap().apply(0), Some(1));
+    let matches: Vec<_> = action.transporters(0, 1)?.collect();
+    assert_eq!(matches.first().copied(), Some(witness));
+    let mut images: Vec<_> = matches.iter().map(|g| g.images().to_vec()).collect();
+    images.sort();
+    assert_eq!(images, [
+        vec![0, 2, 1, 3], vec![0, 2, 3, 1],
+        vec![1, 3, 0, 2], vec![1, 3, 2, 0],
+        vec![2, 0, 1, 3], vec![2, 0, 3, 1],
+        vec![3, 1, 0, 2], vec![3, 1, 2, 0],
+    ]);
+    Ok(())
+}
+```
+
+The transporter borrows all eight relabelings in group order. The example
+sorts their image lists only to display the complete answer. Distinct
+relabelings remain distinct even when they induce the same pairing map.
+
+An action can also have separate orbits. A valid query between them returns
+an empty iterator, while an invalid point returns an error immediately.
+
+```rust
+use music_comp_discrete_maths::group::{FiniteAction, GroupError, Permutation, PermutationGroup};
+
+fn main() -> Result<(), GroupError> {
+    let swap = Permutation::new(vec![1, 0])?;
+    let group = PermutationGroup::new(2, std::slice::from_ref(&swap), 2)?;
+    let action = FiniteAction::new(&group, 3, |g| {
+        let mut images = g.images().to_vec();
+        images.push(2);
+        Permutation::new(images).unwrap()
+    })?;
+    assert_eq!(action.transporters(0, 1)?.count(), 1);
+    assert_eq!(action.transporters(0, 2)?.count(), 0);
+    assert!(matches!(action.transporters(0, 3), Err(GroupError::PointOutOfRange { .. })));
     Ok(())
 }
 ```

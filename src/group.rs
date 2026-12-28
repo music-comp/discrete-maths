@@ -358,19 +358,58 @@ impl FiniteAction {
         self.image_size
     }
 
+    /// All acting elements carrying `from` to `to`, in group order.
+    ///
+    /// The iterator borrows the acting elements. Distinct elements are retained
+    /// even if their induced maps coincide. A valid unreachable pair yields
+    /// no elements. The diagonal yields the elements of the stabilizer.
+    /// For any witness `w`, the results as a set are both
+    /// `w Stab(from)` and `Stab(to) w`, with rightmost-first composition.
+    ///
+    /// Validation takes constant time. Exhausting the iterator scans `|G|`
+    /// elements in O(|G|) time and O(1) auxiliary space.
+    ///
+    /// # Errors
+    /// Checks `from` first, then `to`, and returns an error immediately for
+    /// the first invalid point.
+    ///
+    /// ```
+    /// use music_comp_discrete_maths::group::{FiniteAction, Permutation, PermutationGroup};
+    /// let swap = Permutation::new(vec![1, 0])?;
+    /// let group = PermutationGroup::new(2, std::slice::from_ref(&swap), 2)?;
+    /// let action = FiniteAction::new(&group, 3, |g| {
+    ///     let mut images = g.images().to_vec();
+    ///     images.push(2);
+    ///     Permutation::new(images).unwrap()
+    /// })?;
+    /// let matches: Vec<_> = action.transporters(0, 1)?.collect();
+    /// assert_eq!(matches, [&swap]);
+    /// assert_eq!(action.transporters(0, 2)?.count(), 0);
+    /// # Ok::<(), music_comp_discrete_maths::group::GroupError>(())
+    /// ```
+    pub fn transporters(
+        &self,
+        from: usize,
+        to: usize,
+    ) -> Result<impl Iterator<Item = &Permutation> + '_, GroupError> {
+        self.check_point(from)?;
+        self.check_point(to)?;
+        Ok(self
+            .group
+            .elements
+            .iter()
+            .zip(&self.maps)
+            .filter(move |(_, m)| m.images[from] == to)
+            .map(|(g, _)| g))
+    }
+
     /// First acting element carrying `from` to `to`, in group order.
     /// Valid unreachable pairs return `Ok(None)`.
     ///
     /// # Errors
     /// Returns an error if either point is invalid.
     pub fn witness(&self, from: usize, to: usize) -> Result<Option<&Permutation>, GroupError> {
-        self.check_point(from)?;
-        self.check_point(to)?;
-        Ok(self
-            .maps
-            .iter()
-            .position(|m| m.images[from] == to)
-            .map(|i| &self.group.elements[i]))
+        Ok(self.transporters(from, to)?.next())
     }
 
     fn check_point(&self, point: usize) -> Result<(), GroupError> {
