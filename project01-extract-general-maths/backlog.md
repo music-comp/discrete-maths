@@ -64,7 +64,7 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 **Assigned 28 December 2026** · [Project05 · Transporters and integer lifts](../project05-transporters-and-lifts/project-plan.md) · [Acceptance ledger](../project05-transporters-and-lifts/ledger.md)
 
-Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the conditional DM-09 decision with Project04 D3. DM-07 has a local provider decision. DM-08 and DM-09 remain open. The accepted Project03 decision remains intact. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
+Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the conditional DM-09 decision with Project04 D3. DM-07 and DM-08 have local provider decisions. DM-09 remains with the D3 and TL14 review. The accepted Project03 decision remains intact. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
 
 ### DM-07 · Enumerate all witnesses of a finite action
 
@@ -78,7 +78,9 @@ Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the condition
 
 ### DM-08 · Carry an integer displacement along a finite connection
 
-**Open · first implementation recommendation for 0.2.0 · transport module · MT11-07–12.** [Connection](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport.rs) carries finite ranks. [Bounded search](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport/search.rs) can carry a payload through a caller’s step function. A prescribed route also needs checked composition and inversion of the displacement for each starting rank. An existing finite lift plus a caller-side fold can express it. Put that reusable law in the provider so playback, comparison and search agree.
+**Implemented and independently verified locally · 28 December 2026 · MT11-07–12.** [Arc01](../project05-transporters-and-lifts/arc01-integer-lifts/closing-report.md) supplied checked integer edges and walks. [Arc03](../project05-transporters-and-lifts/arc03-registered-returns/closing-report.md#provider-handoff) adds destination comparison, coordinate changes and bounded search at `5b3152b`. Recheck TL01–04 and TL08–13 on the final integrated pin. Consumer adoption is separate.
+
+**Original request at `9c5ac78`.** [Connection](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport.rs) carries finite ranks. [Bounded search](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport/search.rs) can carry a payload through a caller’s step function. A prescribed route also needs checked composition and inversion of the displacement for each starting rank. An existing finite lift plus a caller-side fold can express it. Put that reusable law in the provider so playback, comparison and search agree.
 
 For an edge e from x to y with permutation pₑ and one signed integer cₑ(i) per source rank, carry `(i,k) ↦ (pₑ(i), k+cₑ(i))`. This is a lift by integer translations. The caller chooses the unit and representatives. mt-rs supplies the semitone rule and calculates the octave offset by matching a carried tuple to its chosen target representative. No chord types or MIDI limits enter the abstract operation.
 

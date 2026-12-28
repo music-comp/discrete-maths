@@ -1,0 +1,117 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running tests/integer_lifts.rs (target/debug/build/music-comp-discrete-maths/13ffcc29c3d55657/out/integer_lifts-13ffcc29c3d55657)
+
+running 9 tests
+test map_laws_and_order ... ok
+test overflow_domains ... ok
+test comparison_uses_actual_second_arrival ... ok
+test rebase_widens_before_narrowing_and_checks_all_vertices ... ok
+test trace_ignores_other_rank_overflow ... ok
+test topology_and_empty_fibres ... ok
+test validation_order_and_inverse_indexing ... ok
+test rebase_and_reframe_reconstruct_every_step ... ok
+test triangle_traces_and_finite_projection ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/search.rs (target/debug/build/music-comp-discrete-maths/fd1972ab380f523b/out/search-fd1972ab380f523b)
+
+running 7 tests
+test nonconsecutive_ids_and_empty_fibres ... ok
+test diamond_stops_before_surplus_siblings ... ok
+test directed_register_can_revisit_a_global_state ... ok
+test registered_search_failure_precedence_and_early_exit ... ok
+test validation_and_budget_order ... ok
+test all_small_graphs_match_explicit_all_pairs_oracle ... ok
+test registered_search_matches_explicit_distance_matrix ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/transport.rs (target/debug/build/music-comp-discrete-maths/0e4a8d45cf94978e/out/transport-0e4a8d45cf94978e)
+
+running 5 tests
+test s2_sizes_and_boundaries ... ok
+test s3_walk_order_and_joins ... ok
+test s1_checked_maps ... ok
+test s4_lift_interleaved_ids ... ok
+test s5_target_comparison_and_music ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/stable/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running `target/debug/independent`
+Arc03 independent oracle: 36450 algebra/coordinate assertions and 4950 independently computed shortest-distance queries passed
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running `target/debug/registered /private/tmp/dm05a3.5gV12fF8/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns /private/tmp/dm05a3.5gV12fF8/stable/Forty-Eight-Steps.mid`
+9600 directed voicings, 290 edges with rank-dependent offsets
+49 scored voicings, [48, 55, 62, 69] -> [50, 57, 67, 72] -> [60, 67, 74, 81]
+8 ranks, forward +1, backward -1, empty 0, same finite map
+Midpoint [47, 53, 60, 68] -> [48, 56, 65, 71], endings [48, 55, 62, 69] and [50, 57, 67, 72]
+373 loops, 2984 signed rank predictions, groups 4 and 1, all 64 transporter queries
+Search distances 0,12,48. Octave search differs from recorded route at 0 arrivals
+Common simultaneous pitch-class sets 2 including ends, internal registered overlap 0
+Reverse tie order changes 47 arrivals. Shared indices [0, 48]
+Moving voices 423433 314231 231211 142314 314344 423142 142122 231423
+Checked 49 sonorities, 52 bowed attacks, 48 harp attacks, 19.5 seconds
+Moving voices 131313 241324 132444 413432 413222 241213 241333 244121
+Checked 49 sonorities, 52 bowed attacks, 48 harp attacks, 19.5 seconds
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/integer_lifts.rs (target/release/build/music-comp-discrete-maths/106ac3336b2e5d6b/out/integer_lifts-106ac3336b2e5d6b)
+
+running 9 tests
+test comparison_uses_actual_second_arrival ... ok
+test overflow_domains ... ok
+test map_laws_and_order ... ok
+test trace_ignores_other_rank_overflow ... ok
+test rebase_and_reframe_reconstruct_every_step ... ok
+test rebase_widens_before_narrowing_and_checks_all_vertices ... ok
+test topology_and_empty_fibres ... ok
+test triangle_traces_and_finite_projection ... ok
+test validation_order_and_inverse_indexing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/search.rs (target/release/build/music-comp-discrete-maths/6e1fc67da475115c/out/search-6e1fc67da475115c)
+
+running 7 tests
+test directed_register_can_revisit_a_global_state ... ok
+test nonconsecutive_ids_and_empty_fibres ... ok
+test diamond_stops_before_surplus_siblings ... ok
+test registered_search_failure_precedence_and_early_exit ... ok
+test validation_and_budget_order ... ok
+test all_small_graphs_match_explicit_all_pairs_oracle ... ok
+test registered_search_matches_explicit_distance_matrix ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transport.rs (target/release/build/music-comp-discrete-maths/b9212bd040d4ef98/out/transport-b9212bd040d4ef98)
+
+running 5 tests
+test s2_sizes_and_boundaries ... ok
+test s1_checked_maps ... ok
+test s3_walk_order_and_joins ... ok
+test s4_lift_interleaved_ids ... ok
+test s5_target_comparison_and_music ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/stable/client)
+    Finished `release` profile [optimized] target(s) in 0.88s
+     Running `target/release/independent`
+Arc03 independent oracle: 36450 algebra/coordinate assertions and 4950 independently computed shortest-distance queries passed
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running `target/release/registered /private/tmp/dm05a3.5gV12fF8/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns /private/tmp/dm05a3.5gV12fF8/stable/again-steps.mid`
+9600 directed voicings, 290 edges with rank-dependent offsets
+49 scored voicings, [48, 55, 62, 69] -> [50, 57, 67, 72] -> [60, 67, 74, 81]
+8 ranks, forward +1, backward -1, empty 0, same finite map
+Midpoint [47, 53, 60, 68] -> [48, 56, 65, 71], endings [48, 55, 62, 69] and [50, 57, 67, 72]
+373 loops, 2984 signed rank predictions, groups 4 and 1, all 64 transporter queries
+Search distances 0,12,48. Octave search differs from recorded route at 0 arrivals
+Common simultaneous pitch-class sets 2 including ends, internal registered overlap 0
+Reverse tie order changes 47 arrivals. Shared indices [0, 48]
+Moving voices 423433 314231 231211 142314 314344 423142 142122 231423
+Checked 49 sonorities, 52 bowed attacks, 48 harp attacks, 19.5 seconds
+Moving voices 131313 241324 132444 413432 413222 241213 241333 244121
+Checked 49 sonorities, 52 bowed attacks, 48 harp attacks, 19.5 seconds
+PASS registered clients and matched performances
