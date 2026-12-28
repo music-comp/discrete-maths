@@ -57,3 +57,47 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 ### DM-06 · Verify the corrected workflow on GitHub
 
 **Open until the corrected commits run on GitHub.** Checkout v6 replaces the deprecated runtime at 2f32bf2 and 98aeec4. The adopter pins that provider in its nested checkout and updates the main-only Codecov action. Local workflow and dependency checks passed. When authorised, push the provider first, confirm its exact SHA and then run the consumer against it. Verify every platform job. The main-only upload remains outside release-branch CI.
+
+## Next project · Musical transport
+
+**Intake for discrete-maths 0.2.0 · 28 December 2026** · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/planning/project11-musical-transport/project-plan.md) · [Consumer ledger](https://github.com/music-comp/mt-rs/blob/planning/project11-musical-transport/ledger.md) · [Accepted Project03](../project03-groups-fibres/closing-report.md)
+
+These requests belong to the next discrete-maths project we define. They leave the accepted Project03 decision intact. No project number, implementation branch or publication is assigned here. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
+
+### DM-07 · Enumerate all witnesses of a finite action
+
+**Open · proposed for 0.2.0 · group module · MT11-01–03.** [FiniteAction](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/group.rs) currently exposes one witness, a stabiliser and induced maps. A caller can scan `group().elements()` with `induced` and `apply`. The requested generalisation is a checked, complete transporter query `{g ∈ G : g·x = y}`, retaining acting elements even when their induced maps agree.
+
+- Prefer a stable iterator in existing group order. Invalid points are errors. Valid unreachable pairs give an empty result. The first result agrees with `witness` and the diagonal agrees with `stabilizer`. A witness w gives the same set as w Stab(x) and Stab(y) w. Verify the product order on a noncommuting example.
+- Distinguish the 24 slot permutations from the six induced pairing maps. There are eight witnesses between each ordered pair of pairings. In the 228-point action, direct enumeration gives 3,456 ordered pairs with one witness, 864 with two, 72 with four and 47,592 with none. The opening set is fixed by T₀ and I₉.
+- **Decision test.** Full results are required by the musical API. If the existing composition is the preferred interface, provide its checked example and document order, error and multiplicity behaviour. This is an API refinement with a working fallback.
+
+### DM-08 · Carry an integer displacement along a finite connection
+
+**Open · first implementation recommendation for 0.2.0 · transport module · MT11-07–12.** [Connection](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport.rs) carries finite ranks. [Bounded search](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/transport/search.rs) can carry a payload through a caller’s step function. A prescribed route also needs checked composition and inversion of the displacement for each starting rank. An existing finite lift plus a caller-side fold can express it. Put that reusable law in the provider so playback, comparison and search agree.
+
+For an edge e from x to y with permutation pₑ and one signed integer cₑ(i) per source rank, carry `(i,k) ↦ (pₑ(i), k+cₑ(i))`. This is a lift by integer translations. The caller chooses the unit and representatives. mt-rs supplies the semitone rule and calculates the octave offset by matching a carried tuple to its chosen target representative. No chord types or MIDI limits enter the abstract operation.
+
+- For consecutive edges e then f the offset is `cₑ(i)+c_f(pₑ(i))`. The reverse offset at pₑ(i) is `−cₑ(i)`. A change of representative at x by bₓ(i) periods gives `c′ₑ(i)=cₑ(i)+bₓ(i)−bᵧ(pₑ(i))`. Reconstruct the same physical result in both descriptions. Treat rank permutations separately from shifts of representatives.
+- **Minimal witness.** On a two-state fibre let a loop exchange ranks with offsets [0,1]. Its square fixes both ranks and increments k by one. Replacing both offsets by a single integer would give an even displacement. Exercise this on a triangle with identity tree edges and the exchange on the closing edge. Reversing the loop removes the displacement. Use the same logic for a four-cycle with offsets [0,0,0,1].
+- **Catalogue witness.** On {0,1,4,7} → {0,1,4,8}, the four quintal successor ranks go to [1,2,3,0] with offsets [0,0,0,1]. Taking the supplied seeds and their next three rising representatives, 290 of 1,200 directed edges have nonconstant offsets over the eight states. This count depends on the representatives. The full four-lap return of +1 common octave is independent of that choice.
+- **Acceptance.** Reuse checked edge maps and graph traversal. Check arity, missing or inconsistent reverse data, empty and repeated walks, concatenation, endpoint comparison, inverse at the permuted rank, representative shifts and overflow including negation. Test every source state against independent registered playback. Dropping k must recover the original finite lift. Keep infinite translation behaviour out of finite subgroup enumeration. Preserve the distinction between an abstract inverse and an out-of-range musical move.
+- **Decision test.** Prefer the smallest checked extension that supplies both step and path behaviour. If an existing provider composition suffices, demonstrate the laws above on the packaged candidate and name its owner. Reassess before Arc04 if neither route is available.
+
+### DM-09 · Check for repeated periodic index arithmetic
+
+**Watch · conditional only · traversal and acoustics · MT11-04–05, MT11-14.** [PeriodicScale](https://github.com/music-comp/discrete-maths/blob/9c5ac78a19640b1cc5a3d558245a2349b178c81c/src/traversal/transposition.rs) moves an exact member of an integer collection. [Acoustics D3](../project04-acoustics/project-plan.md#d3--arbitrarily-spaced-periodic-collections) will choose a nearest member in logarithmic distance. Retain those separate contracts.
+
+D2 at `a9aa431` exposes equal-division values and nearest indices. At D3 review, check whether both need checked signed division into a period and a local degree and reconstruction by `j = kn+i` with `0 ≤ i < n`. For n=4, −1 decomposes as (−1,3). Compare −4, 0, 3, 4 and representational limits. Keep the origin and the meaning of carry explicit. Prefer Euclidean division and existing operations if adequate. Open implementation work only if two real callers duplicate the same checked law. This item does not block Project11 or 0.2.0.
+
+### Reproduce the planning examples
+
+The [standalone Rust calculation](../artifacts/check-musical-transport.rs) takes inputs from [the accepted example](https://github.com/music-comp/discrete-maths/tree/9c5ac78a19640b1cc5a3d558245a2349b178c81c/examples/four_returns). Run the following from an exact checkout of `9c5ac78`, with the existing planning worktree at the path shown. The calculation uses direct modular arithmetic, sorted sets and single-slot moves. Its observations support the proposals. Delivery requires independent tests against the future public API.
+
+```text
+rustc --edition 2024 -D warnings ~/lab/music-comp/discrete-maths/.worktrees/planning/artifacts/check-musical-transport.rs -o /tmp/check-musical-transport
+cd examples/four_returns
+/tmp/check-musical-transport
+```
+
+The same run checks the three phrases in [The Borrowed Step](https://github.com/music-comp/mt-rs/blob/planning/project11-musical-transport/project-plan.md#the-borrowed-step) and all 49 original tuples. The numerical references concern the selected catalogue and score. They make no claim about which arrival a listener prefers.
