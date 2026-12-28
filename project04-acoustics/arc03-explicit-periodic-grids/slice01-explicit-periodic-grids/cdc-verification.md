@@ -18,7 +18,7 @@ The new external client passes **9,769 D3 nearest decisions per compiler**, in a
 
 ## Package handoff and reproduction
 
-Version remains 0.1.0. Stable archive SHA-256 `d0114a9d82d4d1e234cfd86bbcefaea8fe248dc3524a2f121b7b6e4885cc8bff`; 1.91.0 archive `a1cc293215f3363eedc996f7e943a5ddfe74a4a2ec6f4763afa3f605c3d91a69`. The stable extraction handed to M3 is `/private/tmp/partials03.82wNZutz/sol/d-stable/dist/music-comp-discrete-maths-0.1.0`. Its digest agrees with the coordinator's independently built stable archive.
+Version remains 0.1.0. Stable archive SHA-256 `d0114a9d82d4d1e234cfd86bbcefaea8fe248dc3524a2f121b7b6e4885cc8bff`; 1.91.0 archive `a1cc293215f3363eedc996f7e943a5ddfe74a4a2ec6f4763afa3f605c3d91a69`. The independently reproduced stable extraction is `/private/tmp/partials03.82wNZutz/sol/d-stable/dist/music-comp-discrete-maths-0.1.0`. M3's issued prompt selects the coordinator's extraction at `/private/tmp/partials03.82wNZutz/d-stable/dist/music-comp-discrete-maths-0.1.0`; I verified the same archive digest/VCS pin and all 32 extracted files byte-identical between these paths. Both consumer toolchains will select that one coordinator extraction.
 
 Commands run from `/private/tmp/partials03.82wNZutz/sol`:
 
