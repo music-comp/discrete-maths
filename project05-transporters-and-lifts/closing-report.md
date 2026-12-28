@@ -4,7 +4,7 @@
 
 ## Decision
 
-**Technical review complete. Duncan’s acceptance is pending at TL17.** The coordinator recommends accepting TL01–16 at `5b3152b6b2e8106d32ba92b1be94a692fd15cd41` on release/0.2.x. [GitHub CI](https://github.com/music-comp/discrete-maths/actions/runs/52359243298) passed stable and Rust 1.91.0. Planning `8712b931b6b806756e7cd6e0a205c4837ceab309` was pushed alongside it. The local review adds planning evidence only.
+**Project05 accepted and closed on 28 December 2026.** The [independent reviewer](cdc-verification.md) accepted TL01–16 at `5b3152b6b2e8106d32ba92b1be94a692fd15cd41` on release/0.2.x. [GitHub CI](https://github.com/music-comp/discrete-maths/actions/runs/52359243298) passed stable and Rust 1.91.0. Planning `8712b931b6b806756e7cd6e0a205c4837ceab309` was pushed alongside it. [Duncan’s formal acceptance](#formal-acceptance) completes TL17.
 
 The same finite identity can describe staying still and climbing an octave. A caller can now ask for every symmetry connecting two states, choose a concrete path and recover the full registered motion. In [Counterflight](artifacts/acceptance/Counterflight.mid), two different shortest paths give the winds and strings a way to trade registers without ever playing the same four pitches together at an arrival.
 
@@ -33,3 +33,13 @@ The five signed controls at size four, changed origins, invalid domains and inte
 ## Release boundary
 
 The [package record](artifacts/acceptance/README.md#distribution) includes digests and the 1,131-test mt-rs 0.8.0 control. No combined acoustics and Project05 release exists in this review. Repeat distribution, acoustics examples and downstream checks on the eventual combined revision and again verify the actual 0.2.0 package identity. [Project11](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/ledger.md) retains consumer acceptance including MT11-14–17. MT11-06 retains musical voicing selection and MT11-18 remains Duncan’s separate consumer decision. The manifest here is still 0.1.0. No release, tag, publication or migration decision follows from this review.
+
+## Formal acceptance
+
+On 28 December 2026 Duncan McGreggor accepted Project05 in the coordinating conversation.
+
+> 1000% YES!! :-D I formally accept Project05!
+
+This completes all 17 [project criteria](ledger.md) for the candidate above. The [independent review](cdc-verification.md) and [acceptance evidence](artifacts/acceptance/README.md) at planning `e7b5f64` preserve the technical decision that preceded Duncan’s approval.
+
+Duncan authorised the closeout commit and the push of `planning`. The combined acoustics checks, version change, publication and mt-rs migration remain separate. [DM-10](../project01-extract-general-maths/backlog.md#dm-10--simplify-two-readme-examples) tracks the optional README cleanup.

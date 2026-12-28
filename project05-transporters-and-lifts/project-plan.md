@@ -1,7 +1,7 @@
 ---
 project: project05-transporters-and-lifts
-version: '1.8'
-status: active
+version: '1.9'
+status: closed
 depends-on: ["project03-groups-fibres"]
 blocks: []
 related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics", "music-comp-discrete-maths 0.2.0"]
@@ -11,7 +11,7 @@ related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics",
 
 [Project ledger](ledger.md) · [Original requests](../project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Project03 design](../project03-groups-fibres/project-plan.md) · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/project-plan.md)
 
-**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/closing-report.md) is accepted locally at `a17134e`. Listen to [Eight Ways Across](arc02-transporters/artifacts/README.md). [Arc03](arc03-registered-returns/closing-report.md) is accepted locally at `5b3152b`. [Compare both ascents](arc03-registered-returns/artifacts/README.md). All three delivery arcs have passed local review. [Technical review](closing-report.md) covers TL01–16. Duncan’s decision remains open at TL17. The [D3 comparison](closing-report.md#periodic-arithmetic) supports retaining the two existing operations.
+**Closed 28 December 2026 · Target release 0.2.0.** [Arc01](arc01-integer-lifts/closing-report.md) is accepted locally at `6c1e5e8`. Listen to [One Floor Higher](arc01-integer-lifts/artifacts/README.md). [Arc02](arc02-transporters/closing-report.md) is accepted locally at `a17134e`. Listen to [Eight Ways Across](arc02-transporters/artifacts/README.md). [Arc03](arc03-registered-returns/closing-report.md) is accepted locally at `5b3152b`. [Compare both ascents](arc03-registered-returns/artifacts/README.md). All three delivery arcs have passed local review. [Technical review](closing-report.md) covers TL01–16. Duncan’s [formal acceptance](closing-report.md#formal-acceptance) completes TL17. The [D3 comparison](closing-report.md#periodic-arithmetic) supports retaining the two existing operations.
 
 ## How far did the players go?
 
@@ -80,7 +80,7 @@ The accepted baseline is `9c5ac78a19640b1cc5a3d558245a2349b178c81c` on `release/
 
 ## Authority and status
 
-Duncan confirmed `.worktrees/planning/project05-transporters-and-lifts/` on the existing `planning` branch. Duncan authorised [Arc01’s recorded assignments](arc01-integer-lifts/arc-plan.md#authority) through its local close only, on release/0.2.x, under the same OpenAI Codex Autonomous Mode configuration. Duncan subsequently authorised the Arc01 push and [Arc02’s assignments](arc02-transporters/arc-plan.md#authority) through local Arc02 closure on release/0.2.x. Duncan then authorised the Arc02 push and [Arc03 assignments](arc03-registered-returns/arc-plan.md#authority) through local arc closure. Duncan authorised the Arc03 push and [Project05-wide Autonomous Mode](artifacts/acceptance/assignment.md) through local technical review. His project decision and any later publication remain separate. The coordinating chat owns project direction and the first handoff for each arc with Duncan. Under the default two-contributor workflow CDC prepares slices and independently reviews CC’s implementation. Carry design questions both ways and return material contract or scope changes to Duncan before proceeding.
+Duncan confirmed `.worktrees/planning/project05-transporters-and-lifts/` on the existing `planning` branch. Duncan authorised [Arc01’s recorded assignments](arc01-integer-lifts/arc-plan.md#authority) through its local close only, on release/0.2.x, under the same OpenAI Codex Autonomous Mode configuration. Duncan subsequently authorised the Arc01 push and [Arc02’s assignments](arc02-transporters/arc-plan.md#authority) through local Arc02 closure on release/0.2.x. Duncan then authorised the Arc02 push and [Arc03 assignments](arc03-registered-returns/arc-plan.md#authority) through local arc closure. Duncan authorised the Arc03 push and [Project05-wide Autonomous Mode](artifacts/acceptance/assignment.md) through local technical review. After independent verification, Duncan accepted Project05 and authorised the closeout commit and push to `planning`. Publication remains a separate decision. The coordinating chat owns project direction and the first handoff for each arc with Duncan. Under the default two-contributor workflow CDC prepares slices and independently reviews CC’s implementation. Carry design questions both ways and return material contract or scope changes to Duncan before proceeding.
 
 Retain sibling ledgers, slice evidence under `artifacts/`, attributed `cdc-verification.md`, `cdc-retrospective.md` and `closing-report.md` at the appropriate scale. At project review reconcile all child decisions and obtain fresh independent reproduction and Duncan’s explicit acceptance. Mark the requests in the backlog only after recording their dispositions.
 
@@ -95,3 +95,4 @@ Retain sibling ledgers, slice evidence under `artifacts/`, attributed `cdc-verif
 - **1.6 · 28 December 2026** — [Arc03](arc03-registered-returns/closing-report.md#provider-handoff) completes the DM-08 provider operations. Keep TL14 and the assembled project decision open.
 - **1.7 · 28 December 2026** — Begin local acceptance at `5b3152b` after [both hosted jobs passed](https://github.com/music-comp/discrete-maths/actions/runs/52359243298). Review all three increments together and reconcile D3.
 - **1.8 · 28 December 2026** — Reconcile Arcs01–03 on the same packaged revision. Retain existing Euclidean operations after D3 inspection and record the combined-release recheck. No change to delivery scope.
+- **1.9 · 28 December 2026** — Close Project05 after Duncan accepted the combined results of Arcs01–03 at `5b3152b`. All 17 criteria are complete. The release boundary is unchanged.
