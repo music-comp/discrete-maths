@@ -1,6 +1,6 @@
 ---
 project: project04-acoustics
-version: '1.3'
+version: '1.4'
 status: open
 depends-on: ["music-comp-discrete-maths 0.1.0 public baseline"]
 blocks: ["music-comp/mt-rs project10-harmonics, by paired increment"]
@@ -75,7 +75,7 @@ Use Rust 2024, the declared Rust 1.91.0 floor and current stable unless the agre
 
 ## Authority and evidence
 
-[Arc01](arc01-multiples-and-ratios/closing-report.md) closed locally at `a5914c3`. Project04 remains open. D2 awaits separate authority. The [integration watch](arc01-multiples-and-ratios/closing-report.md#project-follow-through) records the Project03 README and CI conflicts. Project acceptance remains separate.
+[Arc01](arc01-multiples-and-ratios/closing-report.md) closed locally. [Arc02](arc02-logarithmic-intervals-and-grids/arc-plan.md) is active on the isolated branches. Duncan authorised the paired local Arc02s in Autonomous Mode. Only the preceding Arc01 tips and the CI changes are authorised for GitHub. Project acceptance remains separate.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
@@ -85,3 +85,5 @@ Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/
 - **1.1 · 27 December 2026** — Open Arc01 in the paired local run. Preserve the Project03 branch and use an isolated Cargo override for unpublished package checks.
 - **1.2 · 27 December 2026** — Confirm feature/acoustics from 0.1.0 and feature/harmonics from 0.8.0. Keep Project03 isolated.
 - **1.3 · 27 December 2026** — Close the first pair locally at `a5914c3`. Carry this evidence into the eventual harmonics checkpoint.
+
+- **1.4 · 28 December 2026** — Open the paired Arc02s after the hosted Arc01 checks. D2 owns the grid, the consumer owns musical policy.
