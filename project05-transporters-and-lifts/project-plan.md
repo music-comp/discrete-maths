@@ -1,7 +1,7 @@
 ---
 project: project05-transporters-and-lifts
-version: '1.0'
-status: planned
+version: '1.1'
+status: active
 depends-on: ["project03-groups-fibres"]
 blocks: []
 related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics", "music-comp-discrete-maths 0.2.0"]
@@ -11,7 +11,7 @@ related: ["music-comp/mt-rs project11-musical-transport", "project04-acoustics",
 
 [Project ledger](ledger.md) · [Original requests](../project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Project03 design](../project03-groups-fibres/project-plan.md) · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/project-plan.md)
 
-**Planned 28 December 2026 for discrete-maths 0.2.0.** Three delivery arcs are proposed. None has opened. The separate DM-09 decision belongs alongside the first acoustics checkpoint. It has no bearing on when the first two arcs can start.
+**Planned 28 December 2026 for discrete-maths 0.2.0.** [Arc01](arc01-integer-lifts/arc-plan.md) is active. Arcs02 and 03 remain planned. The separate DM-09 decision belongs alongside the first acoustics checkpoint. It has no bearing on when the first two arcs can start.
 
 ## How far did the players go?
 
@@ -80,10 +80,11 @@ The accepted baseline is `9c5ac78a19640b1cc5a3d558245a2349b178c81c` on `release/
 
 ## Authority and status
 
-Duncan confirmed `.worktrees/planning/project05-transporters-and-lifts/` on the existing `planning` branch. This request covers planning. Implementation, a new Autonomous Mode run, source branch changes and release actions have no assignment yet. The coordinating chat owns project direction and the first handoff for each arc with Duncan. Under the default two-contributor workflow CDC prepares slices and independently reviews CC’s implementation. Carry design questions both ways and return material contract or scope changes to Duncan before proceeding.
+Duncan confirmed `.worktrees/planning/project05-transporters-and-lifts/` on the existing `planning` branch. Duncan authorised [Arc01’s recorded assignments](arc01-integer-lifts/arc-plan.md#authority) through its local close only, on release/0.2.x, under the same OpenAI Codex Autonomous Mode configuration. All subsequent arcs and publication remain separate. The coordinating chat owns project direction and the first handoff for each arc with Duncan. Under the default two-contributor workflow CDC prepares slices and independently reviews CC’s implementation. Carry design questions both ways and return material contract or scope changes to Duncan before proceeding.
 
 Retain sibling ledgers, slice evidence under `artifacts/`, attributed `cdc-verification.md`, `cdc-retrospective.md` and `closing-report.md` at the appropriate scale. At project review reconcile all child decisions and obtain fresh independent reproduction and Duncan’s explicit acceptance. Mark the requests in the backlog only after recording their dispositions.
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Assign DM-07 and DM-08 to three usable increments for 0.2.0. Record the conditional DM-09 decision and the Project11 handoff.
+- **1.1 · 28 December 2026** — Start [Arc01](arc01-integer-lifts/arc-plan.md) at `9c5ac78` after publishing the initial plan at `2015059`.
