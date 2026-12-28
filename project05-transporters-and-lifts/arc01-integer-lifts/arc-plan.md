@@ -1,6 +1,6 @@
 # Arc01 · Carry the missing octave
 
-**Active · 28 December 2026** · [Project05](../project-plan.md) · [Arc ledger](ledger.md) · [Slice01](slice01-integer-lifts/slice-plan.md)
+**[Accepted locally](closing-report.md) · 28 December 2026** · [Project05](../project-plan.md) · [Arc ledger](ledger.md) · [Slice01](slice01-integer-lifts/slice-plan.md)
 
 Extend the accepted finite connection at `9c5ac78a19640b1cc5a3d558245a2349b178c81c` with an integer coordinate. A caller must be able to apply a directed step, compose and reverse maps, inspect an entire walk and trace one registered state, using the packaged crate. Two laps of a two-rank triangle must return to the starting rank with a net gain of one. This is the first usable part of DM-08, supporting Project11 Arc04.
 
@@ -15,3 +15,4 @@ Use `release/0.2.x` at `.worktrees/release-0.2.x`. Integrate isolated planning r
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the integer lift after publishing the planning records.
+- **1.1 · 28 December 2026** — Slice01 and the [composition review](cdc-verification.md) close the arc on `6c1e5e8`. The [retrospective](cdc-retrospective.md) and [project handoff](closing-report.md#bubble-up-to-project05) retain the distinction between a map and actual playback. Scope unchanged.

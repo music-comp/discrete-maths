@@ -1,0 +1,680 @@
+6c1e5e83605718e84f576be82919a5a4945eb21e
+b82254fd1678b39f1e38ebbdc472cc30ed142422
+
+RUN "rustc" "-Vv"
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-apple-darwin
+release: 1.101.0
+LLVM version: 23.1.8
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "--version"
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "fmt" "--all" "--" "--check"
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "clippy" "--locked" "--all-targets" "--all-features" "--" "-D" "warnings"
+    Checking hashbrown v0.17.2
+    Checking foldhash v0.1.5
+    Checking equivalent v1.0.3
+    Checking fixedbitset v0.5.9
+    Checking hashbrown v0.15.5
+    Checking indexmap v2.15.0
+    Checking petgraph v0.8.3
+    Checking music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.51s
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--locked" "--all-features"
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.11s
+     Running unittests src/lib.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/a72b5d8b2068e919/out/music_comp_discrete_maths-a72b5d8b2068e919)
+
+running 1 test
+test finite::tests::final_combination_at_maximum_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/choice.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/7c478484d209cffd/out/choice-7c478484d209cffd)
+
+running 2 tests
+test maxima_match_direct_reference ... ok
+test incidence_matches_direct_membership ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cycles.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/5d941ce480595c3c/out/cycles-5d941ce480595c3c)
+
+running 5 tests
+test empty_forest_and_isolates ... ok
+test wide_arithmetic_and_cancellation ... ok
+test signed_walks_and_invalid_inputs ... ok
+test forest_roots_and_based_walks ... ok
+test deep_tree_is_iterative ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.69s
+
+     Running tests/cyclic.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/6944e746f27afe13/out/cyclic-6944e746f27afe13)
+
+running 12 tests
+test canonical_distance_bounds_and_error_order ... ok
+test invalid_inputs_and_precedence ... ok
+test maximum_period ... ok
+test positive_ordered_gaps ... ok
+test partitions_and_traversals ... ok
+test signed_translation_examples_and_errors ... ok
+test signed_translation_integer_extremes ... ok
+test signed_complements_without_narrow_negation ... ok
+test every_seven_pulse_subset_and_cut ... ok
+test canonical_distances_and_complements ... ok
+test translation_orbits_match_wide_reference ... ok
+test signed_translation_matches_walk_and_composition ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/fibres.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/a8dfa3299c5ab51b/out/fibres-a8dfa3299c5ab51b)
+
+running 5 tests
+test projection_and_section_boundaries ... ok
+test admission_and_errors ... ok
+test four_returns_families_and_common_octaves ... ok
+test noncommuting_regular_action_and_origins ... ok
+test enumerate_projections_and_sections ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/finite.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/39e3fb5ef8ca5d32/out/finite-39e3fb5ef8ca5d32)
+
+running 6 tests
+test constructors_membership_and_ambient_periods ... ok
+test exchange_checks_domain_and_canonical_inputs ... ok
+test rotation_root_and_template_controls ... ok
+test extremes_do_not_require_period_sized_storage ... ok
+test combinations_match_bitmasks_and_boundaries ... ok
+test all_twelve_point_sets_against_independent_oracles ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/finite_actions.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/8d3d32ab09616088/out/finite_actions-8d3d32ab09616088)
+
+running 3 tests
+test chains_preserve_state_and_first_typed_error_without_clone ... ok
+test labelled_images_have_stable_precedence_and_checked_invariants ... ok
+test signed_distances_match_integer_oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/geometry.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/5d6bdb5f552b25f2/out/geometry-5d6bdb5f552b25f2)
+
+running 3 tests
+test projections_and_translations ... ok
+test lifts_preserve_order_and_report_first_failure ... ok
+test all_small_directed_graphs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests/graph.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/aebb0bb6c0e11381/out/graph-aebb0bb6c0e11381)
+
+running 6 tests
+test common_neighbors_invalid_and_repeated_edges ... ok
+test validation_storage_and_order ... ok
+test empty_singleton_and_disconnected_conventions ... ok
+test bfs_predecessor_order_is_not_vertex_order ... ok
+test count_overflow_does_not_block_distance_or_paths ... ok
+test exhaustive_simple_graphs_through_five ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/groups.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/97f5db25fc9f6cf1/out/groups-97f5db25fc9f6cf1)
+
+running 5 tests
+test action_validation_and_disconnected_queries ... ok
+test bounded_closure_and_determinism ... ok
+test all_dyad_pairings_retain_acting_elements ... ok
+test permutation_laws_and_invalid_images ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/holonomy.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/c777221433669f66/out/holonomy-c777221433669f66)
+
+running 3 tests
+test components_empty_fibres_and_validation_order ... ok
+test ordered_loops_and_complete_closure ... ok
+test frames_and_tree_changes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/induced.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/9642bc0711b5e499/out/induced-9642bc0711b5e499)
+
+running 2 tests
+test errors_and_bypasses ... ok
+test every_graph_and_induced_subset_through_five_vertices ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.44s
+
+     Running tests/integer_lifts.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/13ffcc29c3d55657/out/integer_lifts-13ffcc29c3d55657)
+
+running 6 tests
+test map_laws_and_order ... ok
+test topology_and_empty_fibres ... ok
+test overflow_domains ... ok
+test trace_ignores_other_rank_overflow ... ok
+test validation_order_and_inverse_indexing ... ok
+test triangle_traces_and_finite_projection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/optimisation.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/4e2f3fcafa7d25f1/out/optimisation-4e2f3fcafa7d25f1)
+
+running 5 tests
+test assignment_boundaries_and_identity ... ok
+test layered_boundaries_callbacks_and_overflow ... ok
+test long_ties_keep_only_requested_histories ... ok
+test assignment_matches_exhaustive_permutations ... ok
+test layered_paths_match_exhaustive_cartesian_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/search.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/fd1972ab380f523b/out/search-fd1972ab380f523b)
+
+running 5 tests
+test nonconsecutive_ids_and_empty_fibres ... ok
+test validation_and_budget_order ... ok
+test diamond_stops_before_surplus_siblings ... ok
+test directed_register_can_revisit_a_global_state ... ok
+test all_small_graphs_match_explicit_all_pairs_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sequence.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/a03922b4988b184f/out/sequence-a03922b4988b184f)
+
+running 4 tests
+test literal_prefixes_and_boundaries ... ok
+test standard_rotations_respect_repetition_and_empty_input ... ok
+test finite_words_match_independent_wide_sums ... ok
+test finite_frames_and_pairs_match_direct_enumeration ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transport.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/0e4a8d45cf94978e/out/transport-0e4a8d45cf94978e)
+
+running 5 tests
+test s2_sizes_and_boundaries ... ok
+test s3_walk_order_and_joins ... ok
+test s5_target_comparison_and_music ... ok
+test s4_lift_interleaved_ids ... ok
+test s1_checked_maps ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transposition.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/5c8c1cddac2f60c1/out/transposition-5c8c1cddac2f60c1)
+
+running 6 tests
+test extreme_sparse_and_cancellation ... ok
+test domains_and_validation ... ok
+test ordered_voices_and_bounds ... ok
+test alignment_inverse_composition_and_register ... ok
+test musical_and_equivariance_laws ... ok
+test small_domain_walks_and_carries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/traversal.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/debug/build/music-comp-discrete-maths/7ebcb1331a4be102/out/traversal-7ebcb1331a4be102)
+
+running 5 tests
+test uniform_shift_preserves_positions_and_checks_overflow ... ok
+test walks_reduce_each_step_without_limiting_turns ... ok
+test signed_integrals_and_differences_use_checked_intermediates ... ok
+test permutations_match_independent_selection ... ok
+test neighbours_match_unit_search_and_error_precedence ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests music_comp_discrete_maths
+
+running 32 tests
+test src/cyclic.rs - cyclic::centred_distance (line 334) ... ok
+test src/cyclic.rs - cyclic::index_orbits (line 283) ... ok
+test src/cyclic.rs - cyclic::forward_gap (line 93) ... ok
+test src/cyclic.rs - cyclic::cyclic_gaps (line 202) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 162) ... ok
+test src/finite.rs - finite::combinations (line 243) ... ok
+test src/finite.rs - finite::CyclicSet::new (line 24) ... ok
+test src/sequence.rs - sequence::finite_groups (line 75) ... ok
+test src/optimisation.rs - optimisation::top_k_layered_paths (line 228) ... ok
+test src/graph/cycles.rs - graph::cycles::CycleBasis (line 60) ... ok
+test src/finite.rs - finite::rooted_steps (line 334) ... ok
+test src/group.rs - group::Permutation::compose (line 134) ... ok
+test src/cyclic.rs - cyclic::forward_distance (line 120) ... ok
+test src/sequence.rs - sequence::strided_pairs (line 103) ... ok
+test src/cyclic.rs - cyclic::points_from_gaps (line 241) ... ok
+test src/sequence.rs - sequence::pairs_within (line 118) ... ok
+test src/optimisation.rs - optimisation::positional_l1 (line 79) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 151) ... ok
+test src/finite/actions.rs - finite::actions::try_chain (line 138) ... ok
+test src/transport.rs - transport::Connection<'_>::reframe (line 450) ... ok
+test src/sequence.rs - sequence::exclusive_prefix_sums (line 41) ... ok
+test src/transport.rs - transport (line 12) ... ok
+test src/transport/integer.rs - transport::integer::IntegerMap (line 71) ... ok
+test src/fibre.rs - fibre (line 10) ... ok
+test src/transport/search.rs - transport::search::Connection<'_>::shortest_lift (line 156) ... ok
+test src/traversal.rs - traversal::index_permutations (line 21) ... ok
+test src/traversal.rs - traversal::neighbour_displacements (line 134) ... ok
+test src/traversal.rs - traversal::walk (line 99) ... ok
+test src/traversal.rs - traversal::integrate (line 64) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::shift (line 150) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_to (line 174) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_voices (line 227) ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.50s; merged doctests compilation took 0.35s
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--locked" "--release" "--all-features"
+   Compiling equivalent v1.0.3
+   Compiling foldhash v0.1.5
+   Compiling hashbrown v0.17.2
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+    Finished `release` profile [optimized] target(s) in 4.32s
+     Running unittests src/lib.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/ef4707e4335ef121/out/music_comp_discrete_maths-ef4707e4335ef121)
+
+running 1 test
+test finite::tests::final_combination_at_maximum_bound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/choice.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/13b2b05d162935d9/out/choice-13b2b05d162935d9)
+
+running 2 tests
+test incidence_matches_direct_membership ... ok
+test maxima_match_direct_reference ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cycles.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/7a6626d085284567/out/cycles-7a6626d085284567)
+
+running 5 tests
+test empty_forest_and_isolates ... ok
+test forest_roots_and_based_walks ... ok
+test signed_walks_and_invalid_inputs ... ok
+test wide_arithmetic_and_cancellation ... ok
+test deep_tree_is_iterative ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/cyclic.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/c395e486577493be/out/cyclic-c395e486577493be)
+
+running 12 tests
+test canonical_distance_bounds_and_error_order ... ok
+test invalid_inputs_and_precedence ... ok
+test maximum_period ... ok
+test every_seven_pulse_subset_and_cut ... ok
+test partitions_and_traversals ... ok
+test positive_ordered_gaps ... ok
+test signed_complements_without_narrow_negation ... ok
+test signed_translation_examples_and_errors ... ok
+test canonical_distances_and_complements ... ok
+test signed_translation_integer_extremes ... ok
+test translation_orbits_match_wide_reference ... ok
+test signed_translation_matches_walk_and_composition ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fibres.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/c86209a66ce78177/out/fibres-c86209a66ce78177)
+
+running 5 tests
+test admission_and_errors ... ok
+test noncommuting_regular_action_and_origins ... ok
+test four_returns_families_and_common_octaves ... ok
+test projection_and_section_boundaries ... ok
+test enumerate_projections_and_sections ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/finite.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/d544508d302c2206/out/finite-d544508d302c2206)
+
+running 6 tests
+test extremes_do_not_require_period_sized_storage ... ok
+test combinations_match_bitmasks_and_boundaries ... ok
+test constructors_membership_and_ambient_periods ... ok
+test exchange_checks_domain_and_canonical_inputs ... ok
+test rotation_root_and_template_controls ... ok
+test all_twelve_point_sets_against_independent_oracles ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/finite_actions.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/0112374f10550b79/out/finite_actions-0112374f10550b79)
+
+running 3 tests
+test chains_preserve_state_and_first_typed_error_without_clone ... ok
+test labelled_images_have_stable_precedence_and_checked_invariants ... ok
+test signed_distances_match_integer_oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/geometry.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/240e6340023acdea/out/geometry-240e6340023acdea)
+
+running 3 tests
+test projections_and_translations ... ok
+test lifts_preserve_order_and_report_first_failure ... ok
+test all_small_directed_graphs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/graph.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/8144e79139c2b710/out/graph-8144e79139c2b710)
+
+running 6 tests
+test validation_storage_and_order ... ok
+test common_neighbors_invalid_and_repeated_edges ... ok
+test empty_singleton_and_disconnected_conventions ... ok
+test count_overflow_does_not_block_distance_or_paths ... ok
+test bfs_predecessor_order_is_not_vertex_order ... ok
+test exhaustive_simple_graphs_through_five ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/groups.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/078adcf8309db1c1/out/groups-078adcf8309db1c1)
+
+running 5 tests
+test all_dyad_pairings_retain_acting_elements ... ok
+test action_validation_and_disconnected_queries ... ok
+test bounded_closure_and_determinism ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+test permutation_laws_and_invalid_images ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/holonomy.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/66eff8a1613b8abc/out/holonomy-66eff8a1613b8abc)
+
+running 3 tests
+test frames_and_tree_changes ... ok
+test ordered_loops_and_complete_closure ... ok
+test components_empty_fibres_and_validation_order ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/induced.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/ffaace66c0317306/out/induced-ffaace66c0317306)
+
+running 2 tests
+test errors_and_bypasses ... ok
+test every_graph_and_induced_subset_through_five_vertices ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests/integer_lifts.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/106ac3336b2e5d6b/out/integer_lifts-106ac3336b2e5d6b)
+
+running 6 tests
+test topology_and_empty_fibres ... ok
+test overflow_domains ... ok
+test map_laws_and_order ... ok
+test trace_ignores_other_rank_overflow ... ok
+test triangle_traces_and_finite_projection ... ok
+test validation_order_and_inverse_indexing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/optimisation.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/2489935a1b2b4d4d/out/optimisation-2489935a1b2b4d4d)
+
+running 5 tests
+test assignment_boundaries_and_identity ... ok
+test layered_boundaries_callbacks_and_overflow ... ok
+test long_ties_keep_only_requested_histories ... ok
+test assignment_matches_exhaustive_permutations ... ok
+test layered_paths_match_exhaustive_cartesian_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/search.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/6e1fc67da475115c/out/search-6e1fc67da475115c)
+
+running 5 tests
+test nonconsecutive_ids_and_empty_fibres ... ok
+test directed_register_can_revisit_a_global_state ... ok
+test diamond_stops_before_surplus_siblings ... ok
+test validation_and_budget_order ... ok
+test all_small_graphs_match_explicit_all_pairs_oracle ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sequence.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/881883881e39f710/out/sequence-881883881e39f710)
+
+running 4 tests
+test literal_prefixes_and_boundaries ... ok
+test standard_rotations_respect_repetition_and_empty_input ... ok
+test finite_frames_and_pairs_match_direct_enumeration ... ok
+test finite_words_match_independent_wide_sums ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transport.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/b9212bd040d4ef98/out/transport-b9212bd040d4ef98)
+
+running 5 tests
+test s1_checked_maps ... ok
+test s2_sizes_and_boundaries ... ok
+test s3_walk_order_and_joins ... ok
+test s4_lift_interleaved_ids ... ok
+test s5_target_comparison_and_music ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transposition.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/9508e5ac844acfd7/out/transposition-9508e5ac844acfd7)
+
+running 6 tests
+test domains_and_validation ... ok
+test extreme_sparse_and_cancellation ... ok
+test alignment_inverse_composition_and_register ... ok
+test ordered_voices_and_bounds ... ok
+test musical_and_equivariance_laws ... ok
+test small_domain_walks_and_carries ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/traversal.rs (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/release/build/music-comp-discrete-maths/a69c46a61363439b/out/traversal-a69c46a61363439b)
+
+running 5 tests
+test signed_integrals_and_differences_use_checked_intermediates ... ok
+test uniform_shift_preserves_positions_and_checks_overflow ... ok
+test walks_reduce_each_step_without_limiting_turns ... ok
+test neighbours_match_unit_search_and_error_precedence ... ok
+test permutations_match_independent_selection ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests music_comp_discrete_maths
+
+running 32 tests
+test src/cyclic.rs - cyclic::cyclic_gaps (line 202) ... ok
+test src/cyclic.rs - cyclic::centred_distance (line 334) ... ok
+test src/cyclic.rs - cyclic::forward_gap (line 93) ... ok
+test src/cyclic.rs - cyclic::forward_distance (line 120) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 162) ... ok
+test src/cyclic.rs - cyclic::index_orbits (line 283) ... ok
+test src/cyclic.rs - cyclic::translate_with_carry (line 151) ... ok
+test src/sequence.rs - sequence::strided_pairs (line 103) ... ok
+test src/fibre.rs - fibre (line 10) ... ok
+test src/transport.rs - transport::Connection<'_>::reframe (line 450) ... ok
+test src/finite.rs - finite::CyclicSet::new (line 24) ... ok
+test src/optimisation.rs - optimisation::top_k_layered_paths (line 228) ... ok
+test src/group.rs - group::Permutation::compose (line 134) ... ok
+test src/finite.rs - finite::rooted_steps (line 334) ... ok
+test src/graph/cycles.rs - graph::cycles::CycleBasis (line 60) ... ok
+test src/optimisation.rs - optimisation::positional_l1 (line 79) ... ok
+test src/sequence.rs - sequence::pairs_within (line 118) ... ok
+test src/transport/integer.rs - transport::integer::IntegerMap (line 71) ... ok
+test src/finite.rs - finite::combinations (line 243) ... ok
+test src/cyclic.rs - cyclic::points_from_gaps (line 241) ... ok
+test src/transport.rs - transport (line 12) ... ok
+test src/sequence.rs - sequence::finite_groups (line 75) ... ok
+test src/sequence.rs - sequence::exclusive_prefix_sums (line 41) ... ok
+test src/finite/actions.rs - finite::actions::try_chain (line 138) ... ok
+test src/traversal.rs - traversal::index_permutations (line 21) ... ok
+test src/transport/search.rs - transport::search::Connection<'_>::shortest_lift (line 156) ... ok
+test src/traversal.rs - traversal::neighbour_displacements (line 134) ... ok
+test src/traversal.rs - traversal::integrate (line 64) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_to (line 174) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::map_voices (line 227) ... ok
+test src/traversal.rs - traversal::walk (line 99) ... ok
+test src/traversal/transposition.rs - traversal::transposition::PeriodicScale<'a>::shift (line 150) ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.52s; merged doctests compilation took 0.37s
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "doc" "--locked" "--no-deps" "--all-features"
+ Documenting music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+   Generated /private/tmp/dm05a1.gqK4wFLe/gate/stable/target/doc/music_comp_discrete_maths/index.html
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "package" "--locked" "--list"
+.cargo_vcs_info.json
+Cargo.lock
+Cargo.toml
+Cargo.toml.orig
+LICENSE
+NOTICE.md
+README.md
+examples/four_returns/Four-returns.mid
+examples/four_returns/catalogue.rs
+examples/four_returns/catalogue.txt
+examples/four_returns/main.rs
+examples/four_returns/walk.txt
+src/choice.rs
+src/cyclic.rs
+src/fibre.rs
+src/finite/actions.rs
+src/finite.rs
+src/geometry.rs
+src/graph/cycles.rs
+src/graph.rs
+src/group.rs
+src/lib.rs
+src/optimisation.rs
+src/sequence.rs
+src/transport/integer.rs
+src/transport/search.rs
+src/transport.rs
+src/traversal/transposition.rs
+src/traversal.rs
+tests/choice.rs
+tests/cycles.rs
+tests/cyclic.rs
+tests/fibres.rs
+tests/finite.rs
+tests/finite_actions.rs
+tests/geometry.rs
+tests/graph.rs
+tests/groups.rs
+tests/holonomy.rs
+tests/induced.rs
+tests/integer_lifts.rs
+tests/optimisation.rs
+tests/search.rs
+tests/sequence.rs
+tests/transport.rs
+tests/transposition.rs
+tests/traversal.rs
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/supplier" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/target" RUSTDOCFLAGS="-D warnings" "cargo" "package" "--locked"
+   Packaging music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+    Packaged 47 files, 396.8KiB (96.7KiB compressed)
+   Verifying music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/supplier)
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/package/music-comp-discrete-maths-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.92s
+RUN "tar" "-xf" "/private/tmp/dm05a1.gqK4wFLe/gate/stable/target/package/music-comp-discrete-maths-0.1.0.crate" "-C" "/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist"
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--locked" "--test" "integer_lifts"
+   Compiling hashbrown v0.17.2
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.14s
+     Running tests/integer_lifts.rs (target/debug/build/music-comp-discrete-maths/13ffcc29c3d55657/out/integer_lifts-13ffcc29c3d55657)
+
+running 6 tests
+test map_laws_and_order ... ok
+test trace_ignores_other_rank_overflow ... ok
+test topology_and_empty_fibres ... ok
+test overflow_domains ... ok
+test validation_order_and_inverse_indexing ... ok
+test triangle_traces_and_finite_projection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Four Returns baseline matched 563 bytes
+Four Returns baseline matched 563 bytes
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/stable/client" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/client/target" RUSTDOCFLAGS="-D warnings" "cargo" "generate-lockfile"
+     Locking 9 packages to highest Rust 1.101.0 compatible versions
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/stable/client" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/client/target" RUSTDOCFLAGS="-D warnings" "cargo" "tree" "--locked"
+registered-return v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/client)
+├── midly v0.5.3
+└── music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+    └── petgraph v0.8.3
+        ├── fixedbitset v0.5.9
+        ├── hashbrown v0.15.5
+        │   └── foldhash v0.1.5
+        └── indexmap v2.15.0
+            ├── equivalent v1.0.3
+            └── hashbrown v0.17.2
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/stable/client" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/client/target" RUSTDOCFLAGS="-D warnings" "cargo" "test" "--doc" "--locked"
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling fixedbitset v0.5.9
+   Compiling midly v0.5.3
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/client)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.09s
+   Doc-tests registered_return
+
+running 28 tests
+test src/../README.md - (line 169) ... ok
+test src/../README.md - (line 197) ... ok
+test src/../README.md - (line 110) ... ok
+test src/../README.md - (line 139) ... ok
+test src/../README.md - (line 428) ... ok
+test src/../README.md - (line 183) ... ok
+test src/../README.md - (line 620) ... ok
+test src/../README.md - (line 317) ... ok
+test src/../README.md - (line 484) ... ok
+test src/../README.md - (line 30) ... ok
+test src/../README.md - (line 240) ... ok
+test src/../README.md - (line 298) ... ok
+test src/../README.md - (line 592) ... ok
+test src/../README.md - (line 540) ... ok
+test src/../README.md - (line 59) ... ok
+test src/../README.md - (line 122) ... ok
+test src/../README.md - (line 13) ... ok
+test src/../README.md - (line 405) ... ok
+test src/../README.md - (line 224) ... ok
+test src/../README.md - (line 273) ... ok
+test src/../README.md - (line 208) ... ok
+test src/../README.md - (line 44) ... ok
+test src/../README.md - (line 451) ... ok
+test src/../README.md - (line 661) ... ok
+test src/../README.md - (line 771) ... ok
+test src/../README.md - (line 72) ... ok
+test src/../README.md - (line 93) ... ok
+test src/../README.md - (line 340) ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.69s; merged doctests compilation took 0.53s
+RUN cd "/private/tmp/dm05a1.gqK4wFLe/gate/stable/client" && CARGO_NET_OFFLINE="true" CARGO_TARGET_DIR="/private/tmp/dm05a1.gqK4wFLe/gate/stable/client/target" RUSTDOCFLAGS="-D warnings" "cargo" "run" "--locked" "--" "/private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns" "/private/tmp/dm05a1.gqK4wFLe/gate/stable/One-Floor-Higher.mid"
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a1.gqK4wFLe/gate/stable/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running `target/debug/registered-return /private/tmp/dm05a1.gqK4wFLe/gate/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns /private/tmp/dm05a1.gqK4wFLe/gate/stable/One-Floor-Higher.mid`
+9600 directed voicings, 290 edges with rank-dependent offsets
+49 scored voicings, [48, 55, 62, 69] -> [50, 57, 67, 72] -> [60, 67, 74, 81]
+8 ranks, forward +1, backward -1, empty 0, same finite map
+One Floor Higher, 26 attacks and releases, 10 bars, 18 seconds
+PASS 6c1e5e83605718e84f576be82919a5a4945eb21e

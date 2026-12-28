@@ -2,6 +2,10 @@
 
 [Project plan](project-plan.md) · [DM-07 through DM-09](../project01-extract-general-maths/backlog.md#next-project--musical-transport) · [Catalogue check](../artifacts/check-musical-transport.rs) · [Project11 criteria](https://github.com/music-comp/mt-rs/blob/321e9d4c34873726834cad12badfd6622bf381a6/project11-musical-transport/ledger.md)
 
+[Arc01 local decision](arc01-integer-lifts/closing-report.md) · [Distribution evidence](arc01-integer-lifts/slice01-integer-lifts/artifacts/README.md) · [Registered playback](arc01-integer-lifts/artifacts/README.md)
+
+TL01–04 have supporting evidence at `6c1e5e8`. Recheck on the final integrated revision along with TL13 and TL15. All project rows remain open.
+
 The examples give expected observations. Close each row against the assembled candidate with a method, result, source and evidence strength. Link the relevant child decisions. The implementation author’s report remains provisional until independently checked.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
