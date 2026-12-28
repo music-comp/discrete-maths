@@ -351,3 +351,31 @@ fn main() -> Result<(), RatioError> {
 General reduction supports any positive rational period greater than one.
 Exact intermediate components must fit in `u64`; an overflow is reported.
 Floating products may round, while ratio reduction uses integer arithmetic.
+
+## Logarithmic distances and equal divisions
+
+A positive target is compared with a registered grid, retaining its signed
+index and the signed base-two distance from the selected level. For example,
+145 is closer to 200 than to 100 in logarithmic distance.
+
+```rust
+use music_comp_discrete_maths::logarithmic::{EqualDivision, log2_ratio};
+
+let grid = EqualDivision::new(100.0, 2.0, 1).unwrap();
+let nearest = grid.nearest(145.0).unwrap();
+assert_eq!((nearest.index(), nearest.value()), (1, 200.0));
+assert!(nearest.log2_error() < 0.0);
+assert_eq!(log2_ratio(100.0, 200.0).unwrap(), -1.0);
+let divisions = EqualDivision::new(440.0, 2.0, 12).unwrap();
+assert_eq!(divisions.value(-24).unwrap(), 110.0);
+```
+
+Inputs must be positive and finite, the period greater than one, and the
+number of divisions positive. Indices are signed `i32`. Levels can underflow
+or overflow, and sufficiently fine grids can have coincident represented
+levels. Nearest queries reject unresolved adjacent levels and return an exact
+hit without requiring an out-of-range neighbour. When a decision needs an
+unrepresentable neighbour, the query returns an error. Between distinct
+represented levels, the exact products `target²` and `lo * hi` determine the
+choice, with the lower level selected on equality. Non-binary powers and
+realised levels are subject to floating-point rounding.

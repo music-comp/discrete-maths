@@ -22,3 +22,5 @@ pub mod optimisation;
 pub mod geometry;
 
 pub mod choice;
+
+pub mod logarithmic;
