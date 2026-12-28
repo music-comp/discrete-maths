@@ -24,3 +24,4 @@ GitHub planning tips were `be9ee6f` and `2258d9d` respectively. [Provider CI](ht
 
 - 28 December 2026 · Open D2, gate adoption on the reviewed archive and close on the composed consumer.
 - 28 December 2026 · [Accepted slice01-logarithmic-intervals-and-grids](slice01-logarithmic-intervals-and-grids/closing-report.md) at `a9aa431`.
+- 28 December 2026 · [Local close](closing-report.md) at `a9aa431` after paired composition.
