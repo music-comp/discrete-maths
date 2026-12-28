@@ -62,7 +62,9 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 **Intake for discrete-maths 0.2.0 · 28 December 2026** · [mt-rs Project11](https://github.com/music-comp/mt-rs/blob/planning/project11-musical-transport/project-plan.md) · [Consumer ledger](https://github.com/music-comp/mt-rs/blob/planning/project11-musical-transport/ledger.md) · [Accepted Project03](../project03-groups-fibres/closing-report.md)
 
-These requests belong to the next discrete-maths project we define. They leave the accepted Project03 decision intact. No project number, implementation branch or publication is assigned here. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
+**Assigned 28 December 2026** · [Project05 · Transporters and integer lifts](../project05-transporters-and-lifts/project-plan.md) · [Acceptance ledger](../project05-transporters-and-lifts/ledger.md)
+
+Project05 Arc01 and Arc03 own DM-08. Arc02 owns DM-07. TL14 tracks the conditional DM-09 decision with Project04 D3. All three requests retain their original status. The accepted Project03 decision remains intact. The baseline is `9c5ac78`. Before the 0.2.0 API is frozen, give each proposed addition a disposition with a provider owner, the consumer rows, independent checks and a source or package pin. Record new findings here under the next unused DM identifier. Update the consumer plan if an adopted contract changes.
 
 ### DM-07 · Enumerate all witnesses of a finite action
 
