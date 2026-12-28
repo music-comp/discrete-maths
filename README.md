@@ -927,3 +927,83 @@ number, plus ordered edge and fibre lookups. Reframe validates and conjugates
 the finite maps, then reindexes each offset once. It stores the new maps and
 offsets, with permutation work linear in the sum of directed edge degrees,
 plus the finite connection's validation and lookup costs.
+
+## Positive multiples and exact ratios
+
+The multiples iterator calculates each floating-point product directly.
+An octave reduction retains both the exact fraction and the number of
+octaves removed.
+
+```rust
+use music_comp_discrete_maths::ratio::{multiples, PositiveRatio, RatioError};
+use std::num::NonZeroU32;
+
+fn main() -> Result<(), RatioError> {
+    let terms: Vec<_> = multiples(110.0, 3)?.collect();
+    assert_eq!(terms, [(1, 110.0), (2, 220.0), (3, 330.0)]);
+    let seventh = PositiveRatio::octave(NonZeroU32::new(7).unwrap());
+    assert_eq!(seventh.ratio(), PositiveRatio::new(7, 4)?);
+    assert_eq!(seventh.periods(), 2);
+    let below = PositiveRatio::new(3, 4)?.reduce(PositiveRatio::new(2, 1)?)?;
+    assert_eq!((below.ratio(), below.periods()), (PositiveRatio::new(3, 2)?, -1));
+    Ok(())
+}
+```
+
+General reduction supports any positive rational period greater than one.
+Exact intermediate components must fit in `u64`; an overflow is reported.
+Floating products may round, while ratio reduction uses integer arithmetic.
+
+## Logarithmic distances and equal divisions
+
+A positive target is compared with a registered grid, retaining its signed
+index and the signed base-two distance from the selected level. For example,
+145 is closer to 200 than to 100 in logarithmic distance.
+
+```rust
+use music_comp_discrete_maths::logarithmic::{EqualDivision, log2_ratio};
+
+let grid = EqualDivision::new(100.0, 2.0, 1).unwrap();
+let nearest = grid.nearest(145.0).unwrap();
+assert_eq!((nearest.index(), nearest.value()), (1, 200.0));
+assert!(nearest.log2_error() < 0.0);
+assert_eq!(log2_ratio(100.0, 200.0).unwrap(), -1.0);
+let divisions = EqualDivision::new(440.0, 2.0, 12).unwrap();
+assert_eq!(divisions.value(-24).unwrap(), 110.0);
+```
+
+Inputs must be positive and finite, the period greater than one, and the
+number of divisions positive. Indices are signed `i32`. Levels can underflow
+or overflow, and sufficiently fine grids can have coincident represented
+levels. Nearest queries reject unresolved adjacent levels and return an exact
+hit without requiring an out-of-range neighbour. When a decision needs an
+unrepresentable neighbour, the query returns an error. Between distinct
+represented levels, the exact products `target²` and `lo * hi` determine the
+choice, with the lower level selected on equality. Non-binary powers and
+realised levels are subject to floating-point rounding.
+
+## Explicit periodic grids
+
+Supply the ordered ratios in one period, beginning at one. The nearest
+result retains the degree, signed period, flattened index and signed
+base-two residual.
+
+```rust
+use music_comp_discrete_maths::logarithmic::PeriodicGrid;
+
+let grid = PeriodicGrid::new(100.0, 2.0, &[1.0, 1.5]).unwrap();
+let below = grid.nearest(76.0).unwrap();
+assert_eq!((below.index(), below.degree(), below.period_index()), (-1, 1, -1));
+assert_eq!(below.value(), 75.0);
+assert!(below.log2_error() > 0.0);
+assert_eq!(grid.nearest(180.0).unwrap().value(), 200.0);
+```
+
+The period must be finite and greater than one. Ratios must increase strictly
+from one to below the period. The number of degrees and flattened indices
+are limited by signed 32-bit registration. Realised values are rounded to
+`f64`, and extreme levels may be unrepresentable or coincide. A nearest
+query reports coincident selected neighbours and rejects out-of-range winners.
+Distinct represented neighbours are compared using exact products, choosing
+the lower level at equality. Power evaluation and multiplication may round
+non-binary powers. The signed residual uses the realised level.
