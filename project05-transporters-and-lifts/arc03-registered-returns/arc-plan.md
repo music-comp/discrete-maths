@@ -1,6 +1,6 @@
 # Arc03 · Compare and find registered returns
 
-**Active · 28 December 2026** · [Project](../project-plan.md) · [Composition ledger](ledger.md)
+**[Accepted locally](closing-report.md) · 28 December 2026** · [Project](../project-plan.md) · [Composition ledger](ledger.md)
 
 An identity permutation answers both zero and four laps of Four Returns. Supply a caller with the missing distinction. Compare arrivals in the destination fibre, change local coordinates without changing physical motion, and find shortest routes to complete states with checked arithmetic and a discovery budget. Compose finite transporters with the integer step on the real score.
 
@@ -15,3 +15,4 @@ After the requested push verified GitHub planning `67705ac20535d4793888b7369f2b7
 ## Version history
 
 - **1.0 · 28 December 2026** — Start registered comparison and search.
+- **1.1 · 28 December 2026** — [Fresh verification](cdc-verification.md) accepted the single slice and its assembled musical examples on `5b3152b`. The [retrospective](cdc-retrospective.md) records the review fixture repair and tie-order control. Scope unchanged.

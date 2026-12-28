@@ -1,0 +1,79 @@
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running tests/groups.rs (target/debug/build/music-comp-discrete-maths/97f5db25fc9f6cf1/out/groups-97f5db25fc9f6cf1)
+
+running 6 tests
+test bounded_closure_and_determinism ... ok
+test action_validation_and_disconnected_queries ... ok
+test transporter_validation_order_and_borrowed_group_order ... ok
+test all_dyad_pairings_retain_acting_elements ... ok
+test permutation_laws_and_invalid_images ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running `target/debug/oracle`
+S4 labelled pairings: group=24, image=6, kernel=4, ordered_queries=9, witnesses=72, wrong_side_counterexamples=48; eager_errors=pass; pointer_and_first_witness=pass
+S4 reversed generator order: group=24, image=6, kernel=4, ordered_queries=9, witnesses=72, wrong_side_counterexamples=48; eager_errors=pass; pointer_and_first_witness=pass
+S3 natural non-normal stabilizer: group=6, image=6, kernel=1, ordered_queries=9, witnesses=18, wrong_side_counterexamples=12; eager_errors=pass; pointer_and_first_witness=pass
+C2 disconnected with two fixed points: group=2, image=2, kernel=1, ordered_queries=16, witnesses=8, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+Identity-only singleton: group=1, image=1, kernel=1, ordered_queries=1, witnesses=1, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+Nontrivial group on empty carrier: group=2, image=1, kernel=2, ordered_queries=0, witnesses=0, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+PASS: independent exhaustive small-action oracle; no production examples or catalogue inputs
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/client)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running `target/debug/eight /private/tmp/dm05a3.5gV12fF8/gate/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns/catalogue.txt /private/tmp/dm05a3.5gV12fF8/gate/stable/Eight-Ways-Across.mid`
+14 orbits, 51984 pairs {0: 47592, 1: 3456, 2: 864, 4: 72}, 5472 witnesses, T0 and I9 fix the opening, I9 gives [9, 2, 7, 0]
+Slot action: 72 witnesses, 9 pairs. Two induced maps for 0 -> 1, eight orders [[0, 2, 3, 1], [1, 3, 0, 2], [2, 0, 3, 1], [2, 0, 1, 3], [3, 1, 0, 2], [3, 1, 2, 0], [0, 2, 1, 3], [1, 3, 2, 0]]
+Score order [[0, 1, 2, 3], [0, 2, 1, 3], [2, 0, 1, 3], [2, 0, 3, 1], [0, 2, 3, 1], [3, 1, 0, 2], [3, 1, 2, 0], [1, 3, 2, 0], [1, 3, 0, 2], [3, 2, 1, 0]]
+Matched 40 attacks and releases, 11 bars in 6/8, 23.76 seconds
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling foldhash v0.1.5
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+    Finished `release` profile [optimized] target(s) in 3.29s
+     Running tests/groups.rs (target/release/build/music-comp-discrete-maths/078adcf8309db1c1/out/groups-078adcf8309db1c1)
+
+running 6 tests
+test action_validation_and_disconnected_queries ... ok
+test bounded_closure_and_determinism ... ok
+test transporter_validation_order_and_borrowed_group_order ... ok
+test all_dyad_pairings_retain_acting_elements ... ok
+test permutation_laws_and_invalid_images ... ok
+test complete_ti_catalogue_matches_direct_arithmetic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling foldhash v0.1.5
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling fixedbitset v0.5.9
+   Compiling midly v0.5.3
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/dist/music-comp-discrete-maths-0.1.0)
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/client)
+    Finished `release` profile [optimized] target(s) in 3.26s
+     Running `target/release/oracle`
+S4 labelled pairings: group=24, image=6, kernel=4, ordered_queries=9, witnesses=72, wrong_side_counterexamples=48; eager_errors=pass; pointer_and_first_witness=pass
+S4 reversed generator order: group=24, image=6, kernel=4, ordered_queries=9, witnesses=72, wrong_side_counterexamples=48; eager_errors=pass; pointer_and_first_witness=pass
+S3 natural non-normal stabilizer: group=6, image=6, kernel=1, ordered_queries=9, witnesses=18, wrong_side_counterexamples=12; eager_errors=pass; pointer_and_first_witness=pass
+C2 disconnected with two fixed points: group=2, image=2, kernel=1, ordered_queries=16, witnesses=8, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+Identity-only singleton: group=1, image=1, kernel=1, ordered_queries=1, witnesses=1, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+Nontrivial group on empty carrier: group=2, image=1, kernel=2, ordered_queries=0, witnesses=0, wrong_side_counterexamples=0; eager_errors=pass; pointer_and_first_witness=pass
+PASS: independent exhaustive small-action oracle; no production examples or catalogue inputs
+   Compiling registered-return v0.0.0 (/private/tmp/dm05a3.5gV12fF8/gate/stable/client)
+    Finished `release` profile [optimized] target(s) in 0.64s
+     Running `target/release/eight /private/tmp/dm05a3.5gV12fF8/gate/stable/dist/music-comp-discrete-maths-0.1.0/examples/four_returns/catalogue.txt /private/tmp/dm05a3.5gV12fF8/gate/stable/again.mid`
+14 orbits, 51984 pairs {0: 47592, 1: 3456, 2: 864, 4: 72}, 5472 witnesses, T0 and I9 fix the opening, I9 gives [9, 2, 7, 0]
+Slot action: 72 witnesses, 9 pairs. Two induced maps for 0 -> 1, eight orders [[0, 2, 3, 1], [1, 3, 0, 2], [2, 0, 3, 1], [2, 0, 1, 3], [3, 1, 0, 2], [3, 1, 2, 0], [0, 2, 1, 3], [1, 3, 2, 0]]
+Score order [[0, 1, 2, 3], [0, 2, 1, 3], [2, 0, 1, 3], [2, 0, 3, 1], [0, 2, 3, 1], [3, 1, 0, 2], [3, 1, 2, 0], [1, 3, 2, 0], [1, 3, 0, 2], [3, 2, 1, 0]]
+Matched 40 attacks and releases, 11 bars in 6/8, 23.76 seconds
+PASS transporter clients and matched performances
