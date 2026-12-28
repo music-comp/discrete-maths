@@ -760,3 +760,54 @@ the original composition. The example does not regenerate OTH spellings or MIDI.
 The search demonstrates a shortest ascent. The archived base route specifies
 the composition. Use the command above to reproduce both computations with
 the packaged inputs.
+
+## Carry an integer around a triangle
+
+A finite return can hide a change of register. Give each directed edge an
+offset for every source rank. The two tree edges preserve ranks and coordinates.
+The closing edge swaps ranks and adds either zero or one. Its inverse subtracts
+at the corresponding arriving rank. Two laps fix both ranks and add one.
+
+```rust
+use music_comp_discrete_maths::{
+    fibre::Projection, graph::Graph, group::Permutation,
+    transport::{Connection, IntegerConnection},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
+    // The global IDs alternate between the three fibres.
+    let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2])?;
+    let id = Permutation::identity(2);
+    let swap = Permutation::new(vec![1, 0])?;
+    let finite = Connection::new(&graph, &projection, [
+        (0, 1, id.clone()), (1, 0, id.clone()),
+        (1, 2, id.clone()), (2, 1, id),
+        (2, 0, swap.clone()), (0, 2, swap),
+    ])?;
+    let lifted = IntegerConnection::new(&finite, [
+        (0, 1, vec![0, 0]), (1, 0, vec![0, 0]),
+        (1, 2, vec![0, 0]), (2, 1, vec![0, 0]),
+        (2, 0, vec![0, 1]), (0, 2, vec![-1, 0]),
+    ])?;
+    let lap = lifted.walk(0, &[1, 2, 0])?;
+    assert_eq!(lap.permutation().images(), [1, 0]);
+    assert_eq!(lap.offsets(), [0, 1]);
+    let twice = lap.compose(&lap)?;
+    assert_eq!(twice.permutation().images(), [0, 1]);
+    assert_eq!(twice.offsets(), [1, 1]);
+    assert_eq!(twice.apply(0, 7)?, (0, 8));
+
+    // Traces use global IDs, while maps use local ranks.
+    let trace = lifted.trace((0, 7), &[1, 2, 0, 1, 2, 0])?;
+    assert_eq!(trace.last(), Some(&(0, 8)));
+    let back = lifted.trace((0, 8), &[2, 1, 0, 2, 1, 0])?;
+    assert_eq!(back.last(), Some(&(0, 7)));
+    assert_eq!(twice.inverse()?.apply(0, 8)?, (0, 7));
+    Ok(())
+}
+```
+
+Whole-map walks check every prefix offset. A trace checks the actual
+coordinate at each step. Either can fail independently when an intermediate
+value exceeds the i64 range.

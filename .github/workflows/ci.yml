@@ -23,7 +23,7 @@ jobs:
       - run: cargo clippy --locked --all-targets --all-features -- -D warnings
       - run: cargo test --locked --all-features
       - run: cargo run --locked --example four_returns
-      - run: cargo test --locked --release --test cyclic --test sequence --test finite --test finite_actions --test induced --test traversal --test graph --test optimisation --test geometry --test choice --test groups --test transposition --test fibres --test transport --test cycles --test holonomy --test search
+      - run: cargo test --locked --release --test cyclic --test sequence --test finite --test finite_actions --test induced --test traversal --test graph --test optimisation --test geometry --test choice --test groups --test transposition --test fibres --test transport --test cycles --test holonomy --test search --test integer_lifts
       - run: cargo doc --locked --no-deps --all-features
         env:
           RUSTDOCFLAGS: -D warnings

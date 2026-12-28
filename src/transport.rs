@@ -576,3 +576,6 @@ impl Connection<'_> {
 
 mod search;
 pub use search::SearchError;
+
+mod integer;
+pub use integer::{IntegerConnection, IntegerLiftError, IntegerMap};
