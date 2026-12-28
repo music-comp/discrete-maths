@@ -1,0 +1,17 @@
+# CC · Project05 Arc02 Slice01
+
+Implement the complete checked transporter query on the current release/0.2.x source at `6c1e5e83605718e84f576be82919a5a4945eb21e`. Duncan chose OpenAI Codex Autonomous Mode through this arc locally. Luna (GPT-6 High) implements, Sol independently reviews and the coordinator owns planning edits, Git and integration. No staging, commits, external actions or worktree changes elsewhere.
+
+## Intake
+
+Read the issued prompt, sibling slice plan and ledger, arc and project plans and ledgers, planning AGENTS and backlog DM-07 in project01-extract-general-maths. Read source AGENTS, src/group.rs, tests/groups.rs, Cargo.toml, src/lib.rs and CI in full, README from Computing symmetries of dyad pairings through the next heading. Use collaboration-framework and rust-guidelines. Recover truncations. Record read extents and send a source-cited contract readback with the proposed signature to Sol and coordinator before coding. The existing tests supply the synthetic sets. The coordinator owns the query on packaged example data.
+
+## Recipe
+
+**Binding.** In src/group.rs provide `FiniteAction::transporters(from, to)` returning a checked borrowing iterator over references to acting permutations. Check from then to eagerly using existing errors. Scan aligned elements and maps in existing order. Do not allocate results, deduplicate, clone elements or recompute the group. Preserve witness type and first match with short circuiting, preferably by calling the same query. Preserve stabilizer and all other interfaces. Document semantics, validation order, complexity and why duplicates in induced action matter. A valid unreachable pair is empty. Distinguish it from an invalid input. Include runnable rustdoc and extend the README pairing demonstration with a complete result and a runnable disconnected case.
+
+**Recommended.** Return `Result<impl Iterator<Item = &Permutation> + '_, GroupError>`. Call `check_point` twice before returning the zip filtered on `m.images[from] == to` and mapped to the borrowed element. Use `Ok(self.transporters(from, to)?.next())` in witness. Preserve `Torsor::relative` and the Four Returns example. Private mechanics and fixture organisation are at your discretion. Explain deviations on return.
+
+**Checks.** Extend tests/groups.rs. Cover every row S1–S5, including reference identity, generator order, both error positions, zero-point and singleton cases, disconnected orbits, all nine ordered pairing queries, both cosets for every witness and at least one explicit wrong-side inequality. Use independent logic for expected results and test all 51,984 T/I pairs against direct enumeration in the existing catalogue fixture. Verify exact elements and order, multiplicities 47,592 / 3,456 / 864 / 72 at sizes 0 / 1 / 2 / 4, 5,472 total, 14 orbits, T₀ and I₉ and reversed opening traversal. Retain existing coverage and signatures. CI already runs groups. Limit the diff to these three files. Keep general maths separate from musical interpretation.
+
+Run targeted debug and release, rustdoc, fmt and Clippy on stable and Rust 1.91.0. Use external targets, Rust-only helpers. Coordinator and reviewer reproduce package and full matrices. Report evidence per row and scope, unanticipated work and omissions under Bubble-up to the arc in your scratch return.md for the coordinator. Include links to [verification](cdc-verification.md), [retrospective](cdc-retrospective.md) and [artifacts](artifacts/README.md). Escalate any material design concern before proceeding.
