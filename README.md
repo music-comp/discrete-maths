@@ -52,8 +52,8 @@ next register.
 
 - [Getting started](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/getting-started.md)
   — Follow four steps from C4 to C5, then predict what happens going down.
-- [Rust API documentation](https://docs.rs/music-comp-discrete-maths/0.2.0/music_comp_discrete_maths/)
-  — Look up functions, types and worked examples in the 0.2.0 API.
+- [Rust API documentation](https://docs.rs/music-comp-discrete-maths/)
+  — Look up functions, types and worked examples in the Rust API.
 - [Exact frequency ratios](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/ratio.rs)
   and [tuning grids](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/logarithmic.rs)
   — Compare a harmonic with the nearest pitch in a tuning.
