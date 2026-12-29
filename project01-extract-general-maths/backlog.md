@@ -19,6 +19,19 @@ Both Rust versions passed all six configurations locally, including 1,114 all-fe
 
 Add findings here as they arise. Keep the full pass first and preserve closed entries with their evidence.
 
+### DM-11 README and introductory how-to
+
+**Open · before 0.2.0 publication.** Work on `release/0.2.x`. Coordinate with [MT-07](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/backlog.md#mt-07-readme-and-introductory-how-to). Review each library on its own merits.
+
+- [ ] **Check the claims.** Read the code, comments, rustdoc, examples and prose together. Reproduce the behaviours described and check versions, defaults, prerequisites and limitations. Replace inflated or unsupported claims with precise statements. Fix errors where they originate. For an implementation defect, add a Rust regression test and rerun affected checks. Check mathematical assumptions, domains, units, rounding, ties and the limits of any generalisation. Distinguish exact ratios from floating-point approximations. Preserve attribution.
+- [ ] **Remove duplicate lessons.** Match each README example by learning goal against `examples/`, including the multi-file `four_returns` program. Note the destination for each snippet. Where a runnable example already teaches the lesson, remove the inline copy and link to the program with its run command. Do not copy it again into the guide.
+- [ ] **Assess what remains.** For each example, name what a newcomer can now do and what the result teaches. Cut repetitions, unexplained output and examples that add no understanding. Simplify setups that hide the point. Save useful, distinct lessons for the guide.
+- [ ] **Trim the README.** State who the library helps. Show the dependency and smallest working Rust integration, one or two everyday capabilities and one or two distinctive ones. A single example can cover several goals. Link directly to runnable examples and the introductory how-to. Move extended explanations to the guide and API inventories to rustdoc. Retain essential compatibility, licence and credit information.
+- [ ] **Write the introductory how-to.** Start with a concrete question in a fresh Cargo project. Give prerequisites, complete runnable steps, expected results and plain-language interpretations. Introduce one idea at a time, then offer a variation, a likely pitfall and links for deeper exploration. A reader might start by rotating through a small collection, then ask how the index can return to its starting point while the sounding note rises an octave. Let them predict a downward crossing before running it.
+- [ ] **Verify the reader’s path.** Follow the README and guide from scratch as an external user. Run every retained snippet, command and linked example with the stated features on minimum and stable Rust. Check output, links and anchors on GitHub and in the package preview. Verify the `music-comp-discrete-maths` package preview and its explicit Cargo `include` list. Ensure readers can reach the guide and example assets from the packaged README. Keep the walkthrough usable without `mt-rs`.
+
+Close with the reviewed revision, links to both finished documents, the example decisions and verification results. Confirm a new reader can reach and explain a first result using only the published instructions.
+
 ### DM-01 · Reconcile every mathematical operation
 
 **Reconciled locally. The operation register joins all six families to their owners. The remaining CLI conversion now delegates to Pitch. No additional provider Rust repair was required.** [Evidence](arc07-full-fixes-pass/slice01-audit-and-repair/closing-report.md) · [Review](arc07-full-fixes-pass/slice01-audit-and-repair/cdc-verification.md).
