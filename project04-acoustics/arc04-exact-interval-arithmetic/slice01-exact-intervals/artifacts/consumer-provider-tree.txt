@@ -1,0 +1,3 @@
+music-comp-discrete-maths v0.2.0 (/private/tmp/sol04-review.sVHmQ6/package-target/package/music-comp-discrete-maths-0.2.0)
+└── music-comp-mt v0.8.0 (/Users/oubiwann/lab/music-comp/mt-rs/crates/mt)
+    └── music-comp-mt-cli v0.8.0 (/Users/oubiwann/lab/music-comp/mt-rs/crates/mt-cli)

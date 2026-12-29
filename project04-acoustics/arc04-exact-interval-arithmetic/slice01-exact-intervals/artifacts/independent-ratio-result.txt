@@ -1,0 +1,1 @@
+Independent u128 raw-product/GCD oracle: 1125 distinct boundary/small ratios; 1265625 ordered pairs plus 50000 deterministic wide pairs; 1944411 fitting operation results and 2002464 true overflow results; product and both quotient directions. All explicit music, cancellation, nontrivial factors, register and reduction witnesses passed.

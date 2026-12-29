@@ -29,12 +29,14 @@ Durable supporting evidence belongs to this slice's `artifacts/`; temporary buil
 
 ## Assignment history
 
-Current assignment: initial `cc-prompt.md`, being authored and issued by the coordinator. Sol's open set establishes the acceptance contract; it does not itself claim the implementation prompt is ready or issued.
+Current assignment: initial `cc-prompt.md`, issued by the coordinator to luna04 and independently accepted by sol04 on 29 December 2026. The original preparation wording is superseded by this close-time reconciliation; the coordinator confirmed that its earlier issuance-state patch had not applied. No issued prompt is altered.
 
 | Date | Assignment | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| 2026-12-29 | `cc-prompt.md` | none | Exact provider operations and paired musical adoption | Preparation; coordinator owns issuance |
+| 2026-12-29 | `cc-prompt.md` | none | Exact provider operations and paired musical adoption | Issued to luna04 by coordinator; returned proposed-done; accepted by sol04 (zero implementation remediation rounds) |
 
 ## Version history
 
 - **1.0 · 29 December 2026** — Open one joint slice for exact arithmetic and consumer adoption, retaining legacy output and explicit registration.
+
+- **1.1 · 29 December 2026** — Slice01 accepted at provider 39fe0a5 and consumer ebcfa3d; reconcile actual assignment issuance/acceptance, preserve review correction and close all five rows. No scope change.

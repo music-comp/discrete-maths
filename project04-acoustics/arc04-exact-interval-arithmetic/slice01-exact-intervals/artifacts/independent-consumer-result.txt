@@ -1,0 +1,16 @@
+1.95.0 debug actual pure_fifths: independently parsed and passed
+1.95.0 debug actual two_routes_to_e: independently parsed and passed
+1.95.0 debug actual periodic_harmonics: independently parsed and passed
+1.95.0 debug existing public study: 8619 transport compositions and musical/exact reference checks passed
+1.95.0 release actual pure_fifths: independently parsed and passed
+1.95.0 release actual two_routes_to_e: independently parsed and passed
+1.95.0 release actual periodic_harmonics: independently parsed and passed
+1.95.0 release existing public study: 8619 transport compositions and musical/exact reference checks passed
+1.91.0 debug actual pure_fifths: independently parsed and passed
+1.91.0 debug actual two_routes_to_e: independently parsed and passed
+1.91.0 debug actual periodic_harmonics: independently parsed and passed
+1.91.0 debug existing public study: 8619 transport compositions and musical/exact reference checks passed
+1.91.0 release actual pure_fifths: independently parsed and passed
+1.91.0 release actual two_routes_to_e: independently parsed and passed
+1.91.0 release actual periodic_harmonics: independently parsed and passed
+1.91.0 release existing public study: 8619 transport compositions and musical/exact reference checks passed

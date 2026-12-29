@@ -1,0 +1,7 @@
+C⟨5⟩  partials [16, 24, 36, 54]  nearest MIDI [48, 55, 62, 69]
+A⟨4⟩  partials [54, 72, 96, 128]  nearest MIDI [69, 74, 79, 84]
+80  E5  654.063913 Hz  -13.686286 cents
+81  E5  662.239712 Hz  +7.820003 cents
+81/80  21.506290 cents
+8619 signed two-step compositions
+Exact reference: fourth, stacked fifths, both comma directions and overflow checked
