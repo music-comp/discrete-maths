@@ -6,17 +6,17 @@ both the return to C and the rise in register?
 
 ## Create a project
 
-Install Rust 1.91 or later with Cargo and Git. Create a fresh project.
+Install Rust 1.91 or later with Cargo. Create a fresh project.
 
 ```sh
 cargo new first-cycle
 cd first-cycle
 ```
 
-Add the following dependency under `[dependencies]` in `Cargo.toml`. This release is still in preparation. The Git revision can be replaced with a published version when one becomes available.
+Add this line under `[dependencies]` in `Cargo.toml`.
 
 ```toml
-music-comp-discrete-maths = { git = "https://github.com/music-comp/discrete-maths", rev = "39fe0a52709ad13a6f3a1f96c2e0f0de05cf4e1b" }
+music-comp-discrete-maths = "0.2"
 ```
 
 ## Follow a cycle

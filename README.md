@@ -1,7 +1,7 @@
 # The Discrete Mathematics of Music
 
 [![CI](https://github.com/music-comp/discrete-maths/actions/workflows/ci.yml/badge.svg?branch=release%2F0.2.x)](https://github.com/music-comp/discrete-maths/actions/workflows/ci.yml?query=branch%3Arelease%2F0.2.x)
-[![Coverage snapshot](https://img.shields.io/badge/coverage-89.76%25%20at%2039fe0a5-blue)](https://github.com/music-comp/discrete-maths/blob/planning/project04-acoustics/arc04-exact-interval-arithmetic/artifacts/replay.md)
+[![Coverage snapshot](https://img.shields.io/badge/coverage-89.76%25-blue)](https://github.com/music-comp/discrete-maths/blob/planning/project04-acoustics/arc04-exact-interval-arithmetic/artifacts/replay.md)
 [![crates.io](https://img.shields.io/crates/v/music-comp-discrete-maths.svg)](https://crates.io/crates/music-comp-discrete-maths)
 [![docs.rs](https://docs.rs/music-comp-discrete-maths/badge.svg)](https://docs.rs/music-comp-discrete-maths)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/LICENSE)
@@ -13,8 +13,6 @@ measure cyclic gaps, move through a collection with register carry, and work
 with finite graphs and their lifted paths.
 
 ## Capabilities
-
-Version 0.2.0 is in development on this branch.
 
 | Name | Description | Introduced in |
 |---|---|---|
@@ -29,13 +27,11 @@ Version 0.2.0 is in development on this branch.
 
 ## Try it
 
-With Rust 1.91 or later and Git installed, add this dependency under
-`[dependencies]` in a fresh Cargo project. The crate is in preparation, so
-the dependency points to a source revision. Replace it with the published
-version once available.
+With Rust 1.91 or newer, add the crate under `[dependencies]` in your
+project’s `Cargo.toml`.
 
 ```toml
-music-comp-discrete-maths = { git = "https://github.com/music-comp/discrete-maths", rev = "39fe0a52709ad13a6f3a1f96c2e0f0de05cf4e1b" }
+music-comp-discrete-maths = "0.2"
 ```
 
 ```rust
@@ -56,10 +52,8 @@ next register.
 
 - [Getting started](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/getting-started.md)
   — Follow four steps from C4 to C5, then predict what happens going down.
-- [Rust API documentation](https://docs.rs/music-comp-discrete-maths/0.1.0/music_comp_discrete_maths/)
-  — Look up functions and types in the published 0.1.0 crate. See the
-  [0.2 module index](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/lib.rs)
-  for this branch.
+- [Rust API documentation](https://docs.rs/music-comp-discrete-maths/0.2.0/music_comp_discrete_maths/)
+  — Look up functions, types and worked examples in the 0.2.0 API.
 - [Exact frequency ratios](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/ratio.rs)
   and [tuning grids](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/logarithmic.rs)
   — Compare a harmonic with the nearest pitch in a tuning.
