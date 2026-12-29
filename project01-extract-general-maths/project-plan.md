@@ -147,6 +147,7 @@ CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC
 
 ## Version History
 
+- **v1.23 · 2026-12-29.** [Reader documentation](arc08-release-documentation/closing-report.md) completed locally at `28aeffd` for [DM-11](backlog.md#dm-11-readme-and-introductory-how-to). Earlier project verdicts stand. Live links and registry verification remain release work.
 - **v1.22 · 2026-12-24.** [Paired repairs](arc07-full-fixes-pass/closing-report.md) closed locally at 2f32bf2 and e048196. Preserve the six extraction verdicts and the open project gates.
 - **v1.21 · 2026-12-24.** Duncan authorised the paired remediation pass after green Arc06 CI. Keep the six original arc verdicts and project gates.
 - **v1.20 · 2026-12-24.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). All six arcs closed locally. Start the [paired fixes pass](backlog.md) before new feature work. Registry, hosted checks on these revisions and independent project acceptance remain open.
