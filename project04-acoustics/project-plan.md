@@ -1,6 +1,6 @@
 ---
 project: project04-acoustics
-version: '1.8'
+version: '1.9'
 status: open
 depends-on: ["music-comp-discrete-maths 0.1.0 public baseline"]
 blocks: ["music-comp/mt-rs project10-harmonics, by paired increment"]
@@ -76,6 +76,10 @@ The [combined candidate and UAT receipt](artifacts/uat-0.2.0/README.md) records 
 - Record the provider commit, tree, crate version and archive digest, consumer commit and tree, toolchains, dependency resolution and results together in the owning arc records. Reference that same pair in the sibling close. Send failures back to the owner with the smallest reproducible Rust case. Record changes to this agreement in **both** project histories.
 - Build the packaged provider in isolation. In a disposable consumer copy use a version-compatible Cargo override to that unpacked archive, regenerating only the disposable lockfile as required. Check `cargo metadata --locked --format-version 1` and `cargo tree --locked -i music-comp-discrete-maths` for the actual path and a single provider. Fail a rehearsal that silently selects the published crate. Use no personal Cargo overrides or local paths in shipped manifests.
 - Local acceptance can use that verified pair. Keep an unreleased consumer off shared release branches until its dependency can resolve in clean CI or an explicit candidate CI arrangement is agreed. If releasing, publish and verify the maths crate first. Resolve its registry version and checksum without overrides, rerun the consumer checks, then release the library before the CLI. Verify clean registry installs separately. Local results do not establish hosted CI or publication.
+
+## Arc04 · Exact interval arithmetic
+
+On 29 December 2026 Duncan commissioned [Arc04](arc04-exact-interval-arithmetic/arc-plan.md) following [Two routes to E](artifacts/harmonics-review/README.md). Support exact checked products and directed quotients in discrete-maths and use them in the mt-rs release examples. DA11–13 extend the standing ledger. Project10 and Project11 remain closed. This commission ends at local Arc04 acceptance.
 
 ## Authority and evidence
 
