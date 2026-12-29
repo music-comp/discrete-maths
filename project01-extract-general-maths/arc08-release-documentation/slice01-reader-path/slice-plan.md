@@ -2,11 +2,11 @@
 
 [Arc plan](../arc-plan.md) · [Ledger](ledger.md) · [Backlog DM-11](../../backlog.md#dm-11-readme-and-introductory-how-to)
 
-Status: active. Deliver a concise, accurate README and progressive introductory how-to for a Rust newcomer using `music-comp-discrete-maths`, with one home for each lesson and a working package path. The reviewable candidate is distinct from Sophie’s integrated release and from a published crate.
+Status: locally accepted. Deliver a concise, accurate README and progressive introductory how-to for a Rust newcomer using `music-comp-discrete-maths`, with one home for each lesson and a working package path. The reviewable candidate is distinct from Sophie’s integrated release and from a published crate.
 
 ## Authority and ownership
 
-Duncan authorised paired README/how-to work in Autonomous Mode. Sophie coordinates the pair, writes preserved CC prompts, integrates source, owns Git planning commits, cross-repository checks, packaging and the long replay suite. Sol is CDC slice designer/overseer and independent slice reviewer; Luna (`luna_docs_dm`, GPT-6 High) implements. Sol writes only this slice’s `slice-plan.md`, `ledger.md`, `cdc-verification.md` and `cdc-retrospective.md`; no source edits, Git writes, remote actions or delegation. Corrections pass through Sophie for preserved prompt issuance. Independent verification uses `cdc-verification.md`; the later fresh composition reviewer remains a separate gate. No publication authority is implied. Hosted macOS CI remains pending, with the local start separately authorised by Duncan.
+Duncan authorised paired README/how-to work in Autonomous Mode. Sophie coordinates the pair, writes preserved CC prompts, integrates source, owns Git planning commits, cross-repository checks, packaging and the long replay suite. Sol is CDC slice designer/overseer and independent slice reviewer; Luna (`luna_docs_dm`, GPT-6 High) implements. Sol writes only this slice’s `slice-plan.md`, `ledger.md`, `cdc-verification.md` and `cdc-retrospective.md`; no source edits, Git writes, remote actions or delegation. Corrections pass through Sophie for preserved prompt issuance. Independent verification uses `cdc-verification.md`; the later fresh composition reviewer remains a separate gate. No publication authority is implied. At intake, hosted macOS CI was pending, with the local start separately authorised by Duncan; the v1.1 note records the later Linux-only direction.
 
 Baseline: `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/release-0.2.x`, release/0.2.x at `39fe0a5`. Compare against paired mt-rs release/0.9.x at `0ff677b`, without making mt-rs a prerequisite for this guide. Source status was clean at initial inspection. Revalidate HEAD and worktree state before review.
 
@@ -30,8 +30,8 @@ Current assignment: `arc08-release-documentation/slice01-reader-path/cc-prompt-i
 
 | Date | Prompt | Predecessor | Reason | Status |
 |---|---|---|---|---|
-| 2026-12-29 | `arc08-release-documentation/slice01-reader-path/cc-prompt.md` | none | Implement DM-11 reader path | active |
-| 2026-12-29 | `arc08-release-documentation/slice01-reader-path/cc-prompt-iteration01.md` | `cc-prompt.md` | Duncan’s badges and linked image addition | active; additive |
+| 2026-12-29 | `arc08-release-documentation/slice01-reader-path/cc-prompt.md` | none | Implement DM-11 reader path | accepted locally |
+| 2026-12-29 | `arc08-release-documentation/slice01-reader-path/cc-prompt-iteration01.md` | `cc-prompt.md` | Duncan’s badges and linked image addition | accepted locally; additive |
 
 ## Version history
 
