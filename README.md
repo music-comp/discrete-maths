@@ -35,23 +35,28 @@ fn main() {
 ```
 
 G to D spans seven semitones forward. The move crosses C, so D lies in the
-next register. Follow the [getting-started guide](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/getting-started.md)
-to explore a complete cycle.
+next register.
 
 ## Explore
 
-The [Four Returns example](https://github.com/music-comp/discrete-maths/tree/release/0.2.x/examples/four_returns)
-checks how a finite circuit lifts into register. From a repository checkout,
-run `cargo run --example four_returns`. Its assertions check the recorded
-walk, graph, transport and return. See the [API reference](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/lib.rs)
-for contracts on the individual modules.
+- [Getting started](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/getting-started.md)
+  — Follow four steps from C4 to C5, then predict what happens going down.
+- [Rust API documentation](https://docs.rs/music-comp-discrete-maths/0.1.0/music_comp_discrete_maths/)
+  — Look up functions and types in the published 0.1.0 crate. See the
+  [0.2 module index](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/lib.rs)
+  for this branch.
+- [Exact frequency ratios](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/ratio.rs)
+  and [tuning grids](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/logarithmic.rs)
+  — Compare a harmonic with the nearest pitch in a tuning.
+- [Advanced studies](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/advanced-studies.md)
+  — Use group actions, fibres and transport to see how two routes to G major
+  can lead to different bass notes.
+- [Four Returns](https://github.com/music-comp/discrete-maths/tree/release/0.2.x/examples/four_returns)
+  — Play the [MIDI file](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/examples/four_returns/Four-returns.mid)
+  to hear four voices return an octave higher. Run `cargo run --example four_returns`
+  from the repository root to check the journey step by step.
 
-The [advanced studies](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/advanced-studies.md)
-explore finite actions, fibres and returns with small runnable programs.
-For acoustics, compare [exact frequency ratios](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/ratio.rs)
-with [distances on a tuning grid](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/logarithmic.rs).
+## License and credits
 
-The crate is available independently of mt-rs. It requires Rust 1.91 or later.
-See [LICENSE](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/LICENSE)
-and [NOTICE.md](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/NOTICE.md)
-for licensing and the attribution of historical witnesses.
+[MIT license](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/LICENSE) ·
+[Contributors and provenance](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/NOTICE.md)
