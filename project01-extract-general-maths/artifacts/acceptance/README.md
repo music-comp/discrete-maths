@@ -105,7 +105,7 @@ Eight targeted OTH tests passed. [Independent Rust orbit calculation](orbits.rs)
 
 #### Source target follow-up
 
-A second check compared the text at each numbered source link. The 0.8.0 targets are sound, including a deliberate shift to the Orbit declaration. Fourteen links shifted in 0.9.0. [MT-08 and its tested proposal](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/artifacts/acceptance/README.md#guide-targets) remain with mt-rs. The newer guide programs still pass. Do not infer complete 0.9.0 link accuracy from the file checks above.
+A second check compared the text at each numbered source link. The 0.8.0 targets were sound, including a deliberate shift to the Orbit declaration. Fourteen links shifted in 0.9.0. [MT-08](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/artifacts/acceptance/README.md#guide-targets) closed when mt-rs restored the targets on release/0.9.x in [0b50f666](https://github.com/music-comp/mt-rs/commit/0b50f66674f48339b1c13230216ac80bb2d8be00). All 67 targets matched on recheck.
 
 ## Second execution of the independent maths tests
 

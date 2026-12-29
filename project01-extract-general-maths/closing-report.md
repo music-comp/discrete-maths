@@ -1,6 +1,6 @@
 # Project01 · Extract the general mathematics of music
 
-**Proposed completion · 29 December 2026.** Duncan’s decision remains open in P16. [Plan](project-plan.md) · [Ledger](ledger.md) · [Reproduction and results](artifacts/acceptance/README.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md)
+**Accepted and closed on 29 December 2026.** All 16 criteria are complete. [Plan](project-plan.md) · [Ledger](ledger.md) · [Reproduction and results](artifacts/acceptance/README.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md)
 
 ## What the project delivered
 
@@ -30,8 +30,8 @@ Historical chord differences and scale prefixes feed Arc01. Arc02 identifies nin
 - [Arc07](arc07-full-fixes-pass/closing-report.md) repaired the CLI duplication, packaging isolation and guide issues, and explained the coverage discrepancy. The [backlog](backlog.md) records branch checks, registry delivery and the disposition of later requests. [Arc08](arc08-release-documentation/closing-report.md) owns the later reader work.
 - [The paired review](artifacts/acceptance/README.md) replaces staged-only evidence with checks of six actual archives, two registry installations, both compiler matrices and eight successful push workflows. The initial 1.91 formatting and lint invocations needed missing components. Both providers passed after an isolated toolchain retry.
 - The coordinator used Rust equivalents for the legacy orbit and rendering steps and preserved the original inputs, probes and strict MIDI reader. [One correction](artifacts/acceptance/cc-prompt-iteration01.md) expanded the first handoff. The final public comparison includes the complete finite domains specified in P11. The original score matches 49 musical rows, 52 attacks and all 698 bytes after 9,600 transport checks.
-- The original 0.8.0 documentation route passes. The subsequent 0.9.0 field manual has 14 shifted source targets. The [MT-08 proposal](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/artifacts/acceptance/README.md#guide-targets) restores them in scratch. This separate documentation task remains open. No source was changed in either release checkout.
+- The original 0.8.0 documentation route passed. [MT-08](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/artifacts/acceptance/README.md#guide-targets) corrected 14 later source references on release/0.9.x in [0b50f666](https://github.com/music-comp/mt-rs/commit/0b50f66674f48339b1c13230216ac80bb2d8be00). All 67 targets matched and 60 reader checks passed on each compiler.
 
-## Decision requested
+## Formal acceptance
 
-Accept Project01 together with mt-rs Project08 on the original migration boundary, retaining the explicit Project06 handoff and MT-08 follow-up. This review makes no claim that every future generalisation has been exhausted. It starts no new project and grants no release authority.
+Duncan formally accepted Project01 and mt-rs Project08 on 29 December 2026 after independent technical review. This completes P16 and closes Project01. DM-05 and MT-05 remain deferred to Project06 · Rhythm and Musical Time. No new project was opened.
