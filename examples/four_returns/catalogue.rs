@@ -16,13 +16,16 @@ pub struct Catalogue {
     pub voices: Vec<Voices>,
 }
 
-pub fn classes(voices: Voices) -> Classes {
+/// One entry per voice, including any octave doublings. Catalogue rows
+/// separately require four distinct pitch classes.
+fn sorted_pitch_classes(voices: Voices) -> Classes {
     let mut result = voices.map(|p| p.rem_euclid(12) as u8);
     result.sort_unstable();
     result
 }
 
-pub fn same_octave(a: Voices, b: Voices) -> bool {
+/// Each voice must move by the same integer number of octaves.
+pub fn matches_by_common_octave_shift(a: Voices, b: Voices) -> bool {
     let delta = a[0] - b[0];
     delta % 12 == 0 && a.iter().zip(b).all(|(&x, y)| x - y == delta)
 }
@@ -51,7 +54,7 @@ impl Catalogue {
                     .collect::<Vec<_>>()
                     .try_into()
                     .expect("four seed voices");
-                assert_eq!(classes(current), set);
+                assert_eq!(sorted_pitch_classes(current), set);
                 assert!(current.windows(2).all(|w| w[0] < w[1]));
                 assert!(current.iter().all(|&p| (0..=127).contains(&p)));
                 let scale = PeriodicScale::new(&scale, i64::from(current[0]))?;
@@ -144,11 +147,11 @@ impl Catalogue {
     }
 
     pub fn row(&self, voices: Voices) -> usize {
-        self.index[&classes(voices)]
+        self.index[&sorted_pitch_classes(voices)]
     }
 
     pub fn carry(&self, voices: Voices, target: usize) -> Option<Voices> {
-        let source = classes(voices);
+        let source = sorted_pitch_classes(voices);
         let destination = self.classes[target];
         let removed: Vec<_> = source
             .iter()
@@ -176,5 +179,29 @@ impl Catalogue {
         let mut result = voices;
         result[slot] = result[slot].checked_add(delta)?;
         Some(result)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_common_octave_shift_preserves_the_voicing() {
+        let opening = [48, 55, 62, 69];
+        let raised_top = [48, 55, 62, 81];
+        assert_eq!(
+            sorted_pitch_classes(opening),
+            sorted_pitch_classes(raised_top)
+        );
+        assert!(matches_by_common_octave_shift(
+            opening,
+            opening.map(|p| p + 24)
+        ));
+        assert!(!matches_by_common_octave_shift(opening, raised_top));
+        assert!(!matches_by_common_octave_shift(
+            opening,
+            opening.map(|p| p + 1)
+        ));
     }
 }

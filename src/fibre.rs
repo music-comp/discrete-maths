@@ -4,8 +4,9 @@
 //! those IDs in increasing order. An action on a fibre uses their local ranks.
 //!
 //! In *Four Returns*, the two midpoint arrivals differ by one scalar step.
-//! Here the four quintal states are numbered in successor order. The quartal
-//! family is a separate choice of four states above the same pitch set.
+//! The quintal and quartal stacks at the opening generate two families of
+//! voicings over the same four pitch classes. Here the four states in the
+//! quintal family are numbered in successor order.
 //!
 //! ```
 //! use music_comp_discrete_maths::{

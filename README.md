@@ -29,9 +29,15 @@ assert_eq!(max_positions(&[7, 2, 7]), [0, 2]);
 
 ## Notes in order and as a set
 
-C G D A has pitch classes 0, 7, 2, 9. Reading the notes in their supplied order gives three forward gaps of 7. Equal endpoints make a full turn, so a repeated pitch class gives 12.
+In Open Tone Harmony (OTH), C–G–D–A is a quintal tetrad. Its four
+distinct pitch classes give it cardinality four. Its construction is
+quintal because each step in this stack is a fifth. In stack order the
+pitch classes are 0, 7, 2, 9, giving three forward gaps of 7 semitones.
+Equal endpoints make a full turn, so a repeated pitch class gives 12.
 
-For the chord scale, the canonical points are 0, 2, 7, 9. Their gaps include the return to C.
+Sorting the pitch-class set gives 0, 2, 7, 9. The cyclic gaps of this
+chord scale include the return to C. The quartal stack A–D–G–C gives
+the same set, though its three perfect fourths each span 5 semitones.
 
 ```rust
 use music_comp_discrete_maths::cyclic::{cyclic_gaps, forward_gap, points_from_gaps};
@@ -332,9 +338,9 @@ assert_eq!(trace, [1, 3, 6]);
 
 ## Computing symmetries of dyad pairings
 
-Label the notes C G D A by slots 0 through 3. Pairing 0 is C–G / D–A.
-There are three ways to partition the notes into two unordered dyads.
-Relabel the notes with a four-cycle and a swap of two slots. These generate
+Label the stack positions of C–G–D–A by slots 0 through 3. Pairing 0 is C–G / D–A.
+There are three ways to partition the four pitch classes into two unordered dyads.
+Relabel the slots with a four-cycle and a swap of two slots. These generate
 all 24 permutations. The swap here is a permutation of slots, distinct
 from a pitch transposition. Sort within each dyad and then sort the two
 dyads to recognise the resulting pairing.
@@ -505,8 +511,9 @@ its first failing index and no partial result.
 
 In *Four Returns*, the two routes to the midpoint give B2 F3 C4 A♭4
 and C3 A♭3 F4 B4. One successor step takes the first voicing to the
-second. Number the four quintal voicings in successor order, identifying
-voicings that differ by a common octave. Each family has four selected states
+second. Number the four states in the quintal family in successor order.
+Two voicings represent the same state if shifting every voice by the same
+whole number of octaves carries one to the other. Each family has four selected states
 under this equivalence. At the opening, the quintal seed is C3 G3 D4 A4
 and the quartal seed is A2 D3 G3 C4. The quartal family is counted
 in predecessor order in its usual naming. Changing the direction alone does
@@ -514,7 +521,7 @@ not turn one seed into the other. Their union need not be transitive under
 the scalar action.
 
 The example uses positions in the voicing list as global state IDs. The
-projection forgets the voicing and keeps the pitch set. A section chooses
+projection forgets the voicing and keeps the pitch-class set. A section chooses
 one state over each base point. Its choice can serve as the origin for
 relative coordinates. Choosing a different origin changes the labels.
 
@@ -749,15 +756,15 @@ the original composition. The example does not regenerate OTH spellings or MIDI.
 ### From the opening to a return
 
 1. **Classify the opening.** The twelve transpositions and twelve inversions
-   act on the 228 pitch-class sets. The opening `{0, 2, 7, 9}` has an orbit
+   act on the 228 pitch-class sets of OTH tetrads. The opening `{0, 2, 7, 9}` has an orbit
    of 12 and a stabiliser of 2 in the order-24 group. The example applies
    a witness from the least catalogue representative to recover the opening.
    This pitch-class action differs from the slot action on dyad pairings above.
-2. **Choose the voices.** A fibre contains the states over one pitch set.
+2. **Choose the voices.** A fibre contains the states over one pitch-class set.
    A section selects one state in each fibre. The quintal and quartal seeds
    give separate four-state families. A successor moves every player to the
    next member of the period-12 collection. The four states identify tuples
-   differing by a *common* octave only. Voice slots remain in instrument order.
+   related by a *common* octave shift. Voice slots remain in instrument order.
    The opening section is C3 G3 D4 A4, or `[48,55,62,69]`.
    Its successor is D3 A3 G4 C5, or `[50,57,67,72]`. The cyclic
    action is free and transitive on each family, so its torsor gives a unique
@@ -781,8 +788,9 @@ the original composition. The example does not regenerate OTH spellings or MIDI.
    both voicings lie over the same chord. The full voices must move by
    `2 + 2 + 5 + 3 = 12` semitones. Each permitted move raises one voice
    one semitone, so the returned 12-move route attains the lower bound.
-   Search retains the full tuple, checks MIDI bounds 0–127 and ordered
-   distinct voices, and uses a discovery ceiling of 1,000,000 states.
+   Search retains the full tuple and checks that the MIDI pitches ascend
+   strictly within 0–127 and match the selected voicing up to a common
+   octave shift. The discovery ceiling is 1,000,000 states.
    A limit error leaves reachability undecided. Another shortest route
    would be equally valid.
 6. **Play the chosen composition.** The example separately repeats the

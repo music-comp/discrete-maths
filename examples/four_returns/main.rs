@@ -1,6 +1,6 @@
 mod catalogue;
 
-use catalogue::{Catalogue, Voices, same_octave};
+use catalogue::{Catalogue, Voices, matches_by_common_octave_shift};
 use music_comp_discrete_maths::{
     fibre::Projection,
     graph::{CycleBasis, Graph},
@@ -74,10 +74,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let carried = cat.carry(cat.voices[a * 8 + local], b).expect("edge carry");
             let family = local / 4;
             let matches: Vec<_> = (family * 4..family * 4 + 4)
-                .filter(|&j| same_octave(carried, cat.voices[b * 8 + j]))
+                .filter(|&j| matches_by_common_octave_shift(carried, cat.voices[b * 8 + j]))
                 .collect();
             assert_eq!(matches.len(), 1);
-            assert!(same_octave(
+            assert!(matches_by_common_octave_shift(
                 cat.carry(carried, a).unwrap(),
                 cat.voices[a * 8 + local]
             ));
@@ -135,8 +135,11 @@ fn check_midpoint(
         .unwrap();
     assert_eq!(up_voices, [48, 56, 65, 71]);
     assert_eq!(down_voices, [47, 53, 60, 68]);
-    assert!(same_octave(up_voices, cat.voices[up]));
-    assert!(same_octave(down_voices, cat.voices[down]));
+    assert!(matches_by_common_octave_shift(up_voices, cat.voices[up]));
+    assert!(matches_by_common_octave_shift(
+        down_voices,
+        cat.voices[down]
+    ));
     assert_eq!(projection.project(up)?, projection.project(down)?);
     let midpoint = projection.project(up)?;
     let collection = music_comp_discrete_maths::finite::CyclicSet::new(
@@ -224,7 +227,7 @@ fn check_search(
     let valid = |id: usize, voices: &Voices| {
         voices.iter().all(|v| (0..=127).contains(v))
             && voices.windows(2).all(|w| w[0] < w[1])
-            && same_octave(*voices, cat.voices[id])
+            && matches_by_common_octave_shift(*voices, cat.voices[id])
     };
     let advance = |from: usize, voices: &Voices, to: usize| {
         let next = cat.carry(*voices, to / 8)?;
@@ -260,7 +263,7 @@ fn check_search(
         let (id, voices) = pair[0];
         let (next_id, next) = pair[1];
         assert_eq!(projection.project(id)?, cat.row(voices));
-        assert!(same_octave(voices, cat.voices[id]));
+        assert!(matches_by_common_octave_shift(voices, cat.voices[id]));
         assert_eq!(
             connection.lift(id, &[projection.project(next_id)?])?[1],
             next_id
@@ -304,7 +307,7 @@ fn replay(
             voices = cat.carry(voices, row).expect("recorded base step");
             state = connection.lift(state, &[row])?[1];
             assert_eq!(state, lifted[count]);
-            assert!(same_octave(voices, cat.voices[state]));
+            assert!(matches_by_common_octave_shift(voices, cat.voices[state]));
             let entry = &score[count];
             assert_eq!((entry.lap, entry.step), (lap_number, step));
             assert_eq!(voices, entry.voices);
@@ -312,7 +315,7 @@ fn replay(
             count += 1;
         }
         bass.push(voices[0].rem_euclid(12));
-        assert!(same_octave(voices, cat.voices[state]));
+        assert!(matches_by_common_octave_shift(voices, cat.voices[state]));
         let lap_map = connection.loop_map(start / 8, &lap[1..])?;
         assert_eq!(lap_map.apply(start % 8), Some(goal % 8));
         let mut expected = cat.voices[start];

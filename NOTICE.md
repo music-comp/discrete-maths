@@ -69,7 +69,8 @@ for this crate is in LICENSE.
 
 Duncan McGreggor's
 [`enumerate_all` and `is_adjacent`](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/base_space.rs)
-provide the ordered quartet and unique-exchange witnesses. The
+provide examples of enumerating sets of four distinct pitch classes in
+lexicographic order and identifying a single pitch-class exchange. The
 [`PcChord` constructor](https://github.com/music-comp/mt-rs/blob/abd53eab409beec4a2286da0177a7af9ea616a05/crates/mt/src/quintal/types.rs)
 validates the sorted distinct representation. The generic iterator and
 allocation-free merge are newly written. The musical legality and
