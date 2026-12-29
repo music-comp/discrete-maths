@@ -21,3 +21,9 @@ Three Markdown pages contained 29 links, including five anchors. All 20 distinct
 From fresh GitHub clones, Rust 1.91.0 and 1.95.0 each ran 14 standalone Rust programs, the downward crossing and Four Returns. The checks used cached Cargo dependencies. The new README matched the extracted package previews byte for byte on both toolchains. The walkthrough ran independently of mt-rs.
 
 After publication, check the registry rendering of the new README and resolve the published 0.2.0 dependency in a clean application.
+
+## Explore navigation · 29 December 2026
+
+[Explore](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/README.md#explore) now runs from a first project to advanced studies in five link-first bullets. [Linux CI](https://github.com/music-comp/discrete-maths/actions/runs/52584591604) passed at `968015a`. Only README.md changed from `28aeffd`. The Rust programs were unchanged.
+
+The final inventory covers 31 links across three documents, including five anchors. All eight links in the list returned HTTP 200. The direct Rust API reference opens the published 0.1.0 documentation. The Four Returns MIDI download matched the tracked file byte for byte. We checked the rendered section and rebuilt the package previews on Rust 1.91.0 and 1.95.0. The packaged READMEs matched the public checkout. Across the two repositories the final set of 174 distinct URLs resolved. Publication checks remain separate.
