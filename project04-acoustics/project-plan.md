@@ -95,3 +95,4 @@ Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/
 - **1.6 · 28 December 2026** — Open the paired Arc03s with the approved hosted Mac capacity exception. Close the consumer arc before recording the independently reproduced D3 harmonics checkpoint.
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. The initial harmonics checkpoint is recorded. Project04 remains open.
 - **1.8 · 28 December 2026** — Combine the accepted D3 work with Project05 on local release/0.2.x. Recheck both sets of operations and stage one package for mt-rs without changing the accepted checkpoint.
+- **1.9 · 29 December 2026** — Open the commissioned fourth arc, including the mt-rs 0.9.x adopter, with separate acceptance from D1–D3.
