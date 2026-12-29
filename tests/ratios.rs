@@ -139,3 +139,82 @@ fn checked_arithmetic_cancels_and_rejects_limits() {
     assert_eq!(ratio(2, 1).reduce(p), Err(RatioError::RatioOverflow));
     assert_eq!(ratio(1, 2).reduce(p), Err(RatioError::RatioOverflow));
 }
+
+fn widened_ratio(n: u128, d: u128) -> Result<PositiveRatio, RatioError> {
+    let (mut a, mut b) = (n, d);
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    let n = u64::try_from(n / a).map_err(|_| RatioError::RatioOverflow)?;
+    let d = u64::try_from(d / a).map_err(|_| RatioError::RatioOverflow)?;
+    PositiveRatio::new(n, d)
+}
+
+#[test]
+fn exact_products_and_quotients_match_widened_oracle() {
+    let m = u64::MAX;
+    let mut values: Vec<_> = (1..=12)
+        .flat_map(|n| (1..=12).map(move |d| ratio(n, d)))
+        .collect();
+    for n in [1, 2, 3, 5, m / 2, m / 2 + 1, m - 2, m - 1, m] {
+        for d in [1, 2, 3, m - 1, m] {
+            values.push(ratio(n, d));
+        }
+    }
+    for &a in &values {
+        for &b in &values {
+            let (an, ad) = (u128::from(a.numerator()), u128::from(a.denominator()));
+            let (bn, bd) = (u128::from(b.numerator()), u128::from(b.denominator()));
+            let product = widened_ratio(an * bn, ad * bd);
+            assert_eq!(a.checked_mul(b), product);
+            assert_eq!(b.checked_mul(a), product);
+            assert_eq!(a.checked_div(b), widened_ratio(an * bd, ad * bn));
+        }
+        assert_eq!(a.checked_mul(ratio(1, 1)), Ok(a));
+        assert_eq!(a.checked_div(a), Ok(ratio(1, 1)));
+        assert_eq!(
+            a.checked_mul(ratio(a.denominator(), a.numerator())),
+            Ok(ratio(1, 1))
+        );
+    }
+}
+
+#[test]
+fn directed_values_and_overflow_boundaries() {
+    let m = u64::MAX;
+    let a = ratio(m, m - 1);
+    let b = ratio(m - 1, m);
+    assert_eq!(a.checked_mul(b), Ok(ratio(1, 1)));
+    assert_eq!(a.checked_div(a), Ok(ratio(1, 1)));
+    assert_eq!(a.checked_div(b), Err(RatioError::RatioOverflow));
+    assert_eq!(
+        ratio(m, 1).checked_mul(ratio(2, 1)),
+        Err(RatioError::RatioOverflow)
+    );
+    assert_eq!(
+        ratio(1, m).checked_mul(ratio(1, 2)),
+        Err(RatioError::RatioOverflow)
+    );
+    assert_eq!(
+        ratio(m, 1).checked_div(ratio(1, 2)),
+        Err(RatioError::RatioOverflow)
+    );
+    assert_eq!(
+        ratio(1, m).checked_div(ratio(2, 1)),
+        Err(RatioError::RatioOverflow)
+    );
+    assert_eq!(ratio(2, 1).checked_div(ratio(3, 2)), Ok(ratio(4, 3)));
+    assert_eq!(ratio(81, 1).checked_div(ratio(80, 1)), Ok(ratio(81, 80)));
+    assert_eq!(ratio(80, 1).checked_div(ratio(81, 1)), Ok(ratio(80, 81)));
+    let reverse = ratio(80, 81).reduce(ratio(2, 1)).unwrap();
+    assert_eq!((reverse.ratio(), reverse.periods()), (ratio(160, 81), -1));
+    let mut stack = ratio(1, 1);
+    for _ in 0..40 {
+        stack = stack.checked_mul(ratio(3, 2)).unwrap();
+    }
+    assert_eq!(stack, ratio(12_157_665_459_056_928_801, 1_099_511_627_776));
+    assert_eq!(
+        stack.checked_mul(ratio(3, 2)),
+        Err(RatioError::RatioOverflow)
+    );
+}

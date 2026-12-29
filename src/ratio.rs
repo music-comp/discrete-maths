@@ -181,7 +181,20 @@ impl PositiveRatio {
         self.denominator
     }
 
-    fn multiply(self, other: Self) -> Result<Self, RatioError> {
+    /// Multiply exactly, cancelling common factors before checking the range.
+    /// The product is returned in lowest terms without period reduction.
+    ///
+    /// # Errors
+    /// Returns [`RatioError::RatioOverflow`] if either reduced component exceeds `u64`.
+    ///
+    /// # Examples
+    /// ```
+    /// use music_comp_discrete_maths::ratio::PositiveRatio;
+    /// let fifth = PositiveRatio::new(3, 2)?;
+    /// assert_eq!(fifth.checked_mul(PositiveRatio::new(4, 3)?)?, PositiveRatio::new(2, 1)?);
+    /// # Ok::<(), music_comp_discrete_maths::ratio::RatioError>(())
+    /// ```
+    pub fn checked_mul(self, other: Self) -> Result<Self, RatioError> {
         let left = gcd(self.numerator, other.denominator);
         let right = gcd(other.numerator, self.denominator);
         let numerator = (self.numerator / left)
@@ -193,6 +206,28 @@ impl PositiveRatio {
         Ok(Self {
             numerator,
             denominator,
+        })
+    }
+
+    /// Divide exactly by another ratio, preserving direction and register.
+    /// The reciprocal is applied internally and common factors cancel before multiplication.
+    /// Use [`Self::reduce`] to remove periods explicitly.
+    ///
+    /// # Errors
+    /// Returns [`RatioError::RatioOverflow`] if either reduced component exceeds `u64`.
+    ///
+    /// # Examples
+    /// ```
+    /// use music_comp_discrete_maths::ratio::PositiveRatio;
+    /// let octave = PositiveRatio::new(2, 1)?;
+    /// assert_eq!(octave.checked_div(PositiveRatio::new(3, 2)?)?, PositiveRatio::new(4, 3)?);
+    /// assert_eq!(PositiveRatio::new(80, 1)?.checked_div(PositiveRatio::new(81, 1)?)?, PositiveRatio::new(80, 81)?);
+    /// # Ok::<(), music_comp_discrete_maths::ratio::RatioError>(())
+    /// ```
+    pub fn checked_div(self, other: Self) -> Result<Self, RatioError> {
+        self.checked_mul(Self {
+            numerator: other.denominator,
+            denominator: other.numerator,
         })
     }
 
@@ -235,10 +270,10 @@ impl PositiveRatio {
         // Since the numerator is at least two, 128 steps cannot fit.
         for _ in 0..128 {
             if ratio >= period {
-                ratio = ratio.multiply(inverse)?;
+                ratio = ratio.checked_mul(inverse)?;
                 periods += 1;
             } else if ratio < one {
-                ratio = ratio.multiply(period)?;
+                ratio = ratio.checked_mul(period)?;
                 periods -= 1;
             } else {
                 return Ok(PeriodReduction { ratio, periods });
