@@ -1,13 +1,30 @@
 # Advanced studies
 
-Start with the [getting-started guide](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/getting-started.md). These independent Rust programs use the same dependency. Replace `src/main.rs` with one program at a time and run `cargo run`. Assertions check the stated results. The chosen maps illustrate the mathematical contracts. The [Four Returns example](https://github.com/music-comp/discrete-maths/tree/release/0.2.x/examples/four_returns) applies them to a recorded walk.
+Use the project from [Getting started](getting-started.md). Each program
+stands alone. Replace `src/main.rs` and run `cargo run`. Most finish quietly
+when their assertions pass. Try changing one prediction before you run it.
+
+| Musical question | Where to start |
+|---|---|
+| How many ways can four players split into two duos? | [Permutations](#permutations-acting-on-pairings) |
+| Does every voice move the same distance in a scale step? | [Chromatic and scalar steps](#chromatic-and-scalar-steps) |
+| How do I measure a move between voicings of one chord? | [Fibre origins](#choose-a-fibre-origin) |
+| Can the route to G major change the bass? | [Two routes](#compare-two-routes) |
+| What changes when the players return to the first chord? | [Registered returns](#compare-registered-returns) and [Four Returns](https://github.com/music-comp/discrete-maths/tree/release/0.2.x/examples/four_returns) |
 
 ## Permutations acting on pairings
 
-Relabel four notes and count the permutations that fix or move a pairing. The action can identify distinct relabelings with the same effect.
+Give the four players numbers from 0 to 3. Player 0 has three possible
+partners. Each choice determines the other duo. There are 24 ways to
+relabel the players, but only six ways to permute those three pairings.
+Look for the four relabellings that leave **every** pairing unchanged.
+They form the kernel of the action. If we only require the first pairing
+to stay fixed, eight relabellings qualify. This is its stabiliser.
 
 ```rust
-use music_comp_discrete_maths::group::{FiniteAction, GroupError, Permutation, PermutationGroup};
+use music_comp_discrete_maths::group::{
+    FiniteAction, GroupError, Permutation, PermutationGroup,
+};
 
 fn canonical(mut pairs: [[usize; 2]; 2]) -> [[usize; 2]; 2] {
     for pair in &mut pairs {
@@ -25,10 +42,16 @@ fn main() -> Result<(), GroupError> {
     ];
     let group = PermutationGroup::new(4, &generators, 24)?;
     let action = FiniteAction::new(&group, 3, |g| {
-        let images = pairings.iter().map(|pairs| {
-            let image = canonical(pairs.map(|pair| pair.map(|i| g.images()[i])));
-            pairings.iter().position(|p| *p == image).expect("a pairing")
-        }).collect();
+        let images = pairings
+            .iter()
+            .map(|pairs| {
+                let image = canonical(pairs.map(|pair| pair.map(|i| g.images()[i])));
+                pairings
+                    .iter()
+                    .position(|p| *p == image)
+                    .expect("a pairing")
+            })
+            .collect();
         Permutation::new(images).expect("relabeling is bijective")
     })?;
 
@@ -44,12 +67,19 @@ fn main() -> Result<(), GroupError> {
     assert_eq!(matches.first().copied(), Some(witness));
     let mut images: Vec<_> = matches.iter().map(|g| g.images().to_vec()).collect();
     images.sort();
-    assert_eq!(images, [
-        vec![0, 2, 1, 3], vec![0, 2, 3, 1],
-        vec![1, 3, 0, 2], vec![1, 3, 2, 0],
-        vec![2, 0, 1, 3], vec![2, 0, 3, 1],
-        vec![3, 1, 0, 2], vec![3, 1, 2, 0],
-    ]);
+    assert_eq!(
+        images,
+        [
+            vec![0, 2, 1, 3],
+            vec![0, 2, 3, 1],
+            vec![1, 3, 0, 2],
+            vec![1, 3, 2, 0],
+            vec![2, 0, 1, 3],
+            vec![2, 0, 3, 1],
+            vec![3, 1, 0, 2],
+            vec![3, 1, 2, 0],
+        ]
+    );
     Ok(())
 }
 ```
@@ -59,7 +89,9 @@ fn main() -> Result<(), GroupError> {
 A valid point can lie outside the starting orbit. Compare an empty transporter with an invalid point.
 
 ```rust
-use music_comp_discrete_maths::group::{FiniteAction, GroupError, Permutation, PermutationGroup};
+use music_comp_discrete_maths::group::{
+    FiniteAction, GroupError, Permutation, PermutationGroup,
+};
 
 fn main() -> Result<(), GroupError> {
     let swap = Permutation::new(vec![1, 0])?;
@@ -71,7 +103,10 @@ fn main() -> Result<(), GroupError> {
     })?;
     assert_eq!(action.transporters(0, 1)?.count(), 1);
     assert_eq!(action.transporters(0, 2)?.count(), 0);
-    assert!(matches!(action.transporters(0, 3), Err(GroupError::PointOutOfRange { .. })));
+    assert!(matches!(
+        action.transporters(0, 3),
+        Err(GroupError::PointOutOfRange { .. })
+    ));
     Ok(())
 }
 ```
@@ -82,17 +117,30 @@ Compare a semitone shift with a step through a collection. Four scalar steps ret
 
 ```rust
 fn main() {
-use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+    use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
 
-let collection = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
-let scale = PeriodicScale::new(&collection, 48).unwrap();
-let opening = [48, 55, 62, 69];
-assert_eq!(opening.map(|x| x + 1), [49, 56, 63, 70]); // T₁
-let step = scale.map_voices(scale, &opening, 1, Some(0..=127)).unwrap();
-assert_eq!(step.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [50, 57, 67, 72]);
-assert_eq!(step.iter().map(|m| m.carry).collect::<Vec<_>>(), [0, 0, 0, 1]);
-assert_eq!(scale.map_voices(scale, &opening, 4, None).unwrap()
-    .iter().map(|m| m.coordinate).collect::<Vec<_>>(), [60, 67, 74, 81]);
+    let collection = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
+    let scale = PeriodicScale::new(&collection, 48).unwrap();
+    let opening = [48, 55, 62, 69];
+    assert_eq!(opening.map(|x| x + 1), [49, 56, 63, 70]); // T₁
+    let step = scale.map_voices(scale, &opening, 1, Some(0..=127)).unwrap();
+    assert_eq!(
+        step.iter().map(|m| m.coordinate).collect::<Vec<_>>(),
+        [50, 57, 67, 72]
+    );
+    assert_eq!(
+        step.iter().map(|m| m.carry).collect::<Vec<_>>(),
+        [0, 0, 0, 1]
+    );
+    assert_eq!(
+        scale
+            .map_voices(scale, &opening, 4, None)
+            .unwrap()
+            .iter()
+            .map(|m| m.coordinate)
+            .collect::<Vec<_>>(),
+        [60, 67, 74, 81]
+    );
 }
 ```
 
@@ -102,23 +150,38 @@ Change the target origin to compare the sounding voices and their carries.
 
 ```rust
 fn main() {
-use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+    use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
 
-let a = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
-let b = CyclicSet::new(12, [0, 5, 8, 11]).unwrap();
-let source = PeriodicScale::new(&a, 48).unwrap();
-let at_c = PeriodicScale::new(&b, 48).unwrap();
-let at_b = PeriodicScale::new(&b, 47).unwrap();
-let opening = [48, 55, 62, 69];
-let up = source.map_voices(at_c, &opening, 0, None).unwrap();
-let down = source.map_voices(at_b, &opening, 0, None).unwrap();
-assert_eq!(up.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [48, 56, 65, 71]);
-assert_eq!(down.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [47, 53, 60, 68]);
-assert_eq!(down.iter().map(|m| m.carry).collect::<Vec<_>>(), [-1, 0, 0, 0]);
-let lower = down.iter().map(|m| m.coordinate).collect::<Vec<_>>();
-let next = at_b.map_voices(at_b, &lower, 1, None).unwrap();
-assert_eq!(next.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [48, 56, 65, 71]);
-assert_eq!(next.iter().map(|m| m.carry).collect::<Vec<_>>(), [1, 0, 0, 0]);
+    let a = CyclicSet::new(12, [0, 2, 7, 9]).unwrap();
+    let b = CyclicSet::new(12, [0, 5, 8, 11]).unwrap();
+    let source = PeriodicScale::new(&a, 48).unwrap();
+    let at_c = PeriodicScale::new(&b, 48).unwrap();
+    let at_b = PeriodicScale::new(&b, 47).unwrap();
+    let opening = [48, 55, 62, 69];
+    let up = source.map_voices(at_c, &opening, 0, None).unwrap();
+    let down = source.map_voices(at_b, &opening, 0, None).unwrap();
+    assert_eq!(
+        up.iter().map(|m| m.coordinate).collect::<Vec<_>>(),
+        [48, 56, 65, 71]
+    );
+    assert_eq!(
+        down.iter().map(|m| m.coordinate).collect::<Vec<_>>(),
+        [47, 53, 60, 68]
+    );
+    assert_eq!(
+        down.iter().map(|m| m.carry).collect::<Vec<_>>(),
+        [-1, 0, 0, 0]
+    );
+    let lower = down.iter().map(|m| m.coordinate).collect::<Vec<_>>();
+    let next = at_b.map_voices(at_b, &lower, 1, None).unwrap();
+    assert_eq!(
+        next.iter().map(|m| m.coordinate).collect::<Vec<_>>(),
+        [48, 56, 65, 71]
+    );
+    assert_eq!(
+        next.iter().map(|m| m.carry).collect::<Vec<_>>(),
+        [1, 0, 0, 0]
+    );
 }
 ```
 
@@ -128,14 +191,14 @@ A forward step and its reverse carry in opposite directions.
 
 ```rust
 fn main() {
-use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
+    use music_comp_discrete_maths::{finite::CyclicSet, traversal::PeriodicScale};
 
-let set = CyclicSet::new(8, [0, 3, 5]).unwrap();
-let scale = PeriodicScale::new(&set, 0).unwrap();
-let forward = scale.shift(5, 1).unwrap();
-let backward = scale.shift(forward.coordinate, -1).unwrap();
-assert_eq!((forward.coordinate, forward.carry), (8, 1));
-assert_eq!((backward.coordinate, backward.carry), (5, -1));
+    let set = CyclicSet::new(8, [0, 3, 5]).unwrap();
+    let scale = PeriodicScale::new(&set, 0).unwrap();
+    let forward = scale.shift(5, 1).unwrap();
+    let backward = scale.shift(forward.coordinate, -1).unwrap();
+    assert_eq!((forward.coordinate, forward.carry), (8, 1));
+    assert_eq!((backward.coordinate, backward.carry), (5, -1));
 }
 ```
 
@@ -146,8 +209,8 @@ A section selects an origin. A free transitive action lets a group element descr
 ```rust
 use music_comp_discrete_maths::{
     fibre::{Projection, Torsor},
-    group::{FiniteAction, Permutation, PermutationGroup},
     finite::CyclicSet,
+    group::{FiniteAction, Permutation, PermutationGroup},
     traversal::PeriodicScale,
 };
 
@@ -182,7 +245,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Compare two routes
 
-Chosen edge maps carry ranks along a triangle. Compare the arrivals of a direct route and a route through F.
+Play C3–E3–G3. Go straight to G major, then try arriving by way of F
+major. Each chord has three voicings, numbered by their position in
+its list. We choose a rule that exchanges the first two positions on
+the F–G edge. The direct path lands on B2–G3–D4. The detour lands on
+D3–G3–B3. Both end on G major. The different bass notes follow from
+our choice of edge maps.
 
 ```rust
 use music_comp_discrete_maths::{
@@ -197,16 +265,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let projection = Projection::new(3, vec![0, 0, 0, 1, 1, 1, 2, 2, 2])?;
     let id = Permutation::identity(3);
     let swap = Permutation::new(vec![1, 0, 2])?;
-    let connection = Connection::new(&graph, &projection, [
-        (0, 1, id.clone()), (1, 0, id.clone()),
-        (1, 2, swap.clone()), (2, 1, swap),
-        (0, 2, id.clone()), (2, 0, id),
-    ])?;
+    let connection = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, id.clone()),
+            (1, 0, id.clone()),
+            (1, 2, swap.clone()),
+            (2, 1, swap),
+            (0, 2, id.clone()),
+            (2, 0, id),
+        ],
+    )?;
     let indirect = connection.lift(0, &[1, 2])?;
     let direct = connection.lift(0, &[2])?;
     assert_eq!(indirect, [0, 3, 7]);
     assert_eq!(direct, [0, 6]);
-    println!("{:?} -> {:?} -> {:?}", c[0], f[indirect[1] - 3], g[indirect[2] - 6]);
+    println!(
+        "{:?} -> {:?} -> {:?}",
+        c[0],
+        f[indirect[1] - 3],
+        g[indirect[2] - 6]
+    );
     println!("{:?} -> {:?}", c[0], g[direct[1] - 6]);
     assert_eq!(g[indirect[2] - 6], [50, 55, 59]);
     assert_eq!(g[direct[1] - 6], [47, 55, 62]);
@@ -248,8 +328,10 @@ Tree frames make tree edges identities. A return can still exchange ranks, and i
 
 ```rust
 use music_comp_discrete_maths::{
-    fibre::Projection, graph::{CycleBasis, Graph},
-    group::Permutation, transport::Connection,
+    fibre::Projection,
+    graph::{CycleBasis, Graph},
+    group::Permutation,
+    transport::Connection,
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -257,11 +339,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let projection = Projection::new(3, vec![0, 0, 1, 1, 2, 2])?;
     let id = Permutation::identity(2);
     let swap = Permutation::new(vec![1, 0])?;
-    let connection = Connection::new(&graph, &projection, [
-        (0, 1, swap.clone()), (1, 0, swap),
-        (0, 2, id.clone()), (2, 0, id),
-        (1, 2, Permutation::identity(2)), (2, 1, Permutation::identity(2)),
-    ])?;
+    let connection = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, swap.clone()),
+            (1, 0, swap),
+            (0, 2, id.clone()),
+            (2, 0, id),
+            (1, 2, Permutation::identity(2)),
+            (2, 1, Permutation::identity(2)),
+        ],
+    )?;
     let basis = CycleBasis::new(&graph, Some(0))?;
     let frames = connection.tree_frames(&basis)?;
     assert_eq!(frames[1].images(), [1, 0]); // Relabel F by exchanging its ranks.
@@ -287,13 +376,18 @@ use music_comp_discrete_maths::{
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let graph = Graph::new(3, &[(0, 1), (1, 2), (0, 2)])?;
     let projection = Projection::new(3, vec![0, 1, 2])?;
-    let connection = Connection::new(&graph, &projection,
-        graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))))?;
+    let connection = Connection::new(
+        &graph,
+        &projection,
+        graph.arcs().map(|(a, b)| (a, b, Permutation::identity(1))),
+    )?;
     assert_eq!(connection.shortest_lift(0, 2, 3)?, Some(vec![0, 2]));
 
     // A directional policy makes a lap increase a caller-defined register.
     let path = connection.shortest_lift_by(
-        (0, 0u8), (0, 1u8), 4,
+        (0, 0u8),
+        (0, 1u8),
+        4,
         |_, register| *register <= 1,
         |from, register, to| match (from, to) {
             (0, 1) | (1, 2) => Some(*register),
@@ -312,7 +406,9 @@ Offsets depend on the source rank. Two laps can fix the ranks while increasing t
 
 ```rust
 use music_comp_discrete_maths::{
-    fibre::Projection, graph::Graph, group::Permutation,
+    fibre::Projection,
+    graph::Graph,
+    group::Permutation,
     transport::{Connection, IntegerConnection},
 };
 
@@ -322,16 +418,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let projection = Projection::new(3, vec![0, 1, 2, 0, 1, 2])?;
     let id = Permutation::identity(2);
     let swap = Permutation::new(vec![1, 0])?;
-    let finite = Connection::new(&graph, &projection, [
-        (0, 1, id.clone()), (1, 0, id.clone()),
-        (1, 2, id.clone()), (2, 1, id),
-        (2, 0, swap.clone()), (0, 2, swap),
-    ])?;
-    let lifted = IntegerConnection::new(&finite, [
-        (0, 1, vec![0, 0]), (1, 0, vec![0, 0]),
-        (1, 2, vec![0, 0]), (2, 1, vec![0, 0]),
-        (2, 0, vec![0, 1]), (0, 2, vec![-1, 0]),
-    ])?;
+    let finite = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, id.clone()),
+            (1, 0, id.clone()),
+            (1, 2, id.clone()),
+            (2, 1, id),
+            (2, 0, swap.clone()),
+            (0, 2, swap),
+        ],
+    )?;
+    let lifted = IntegerConnection::new(
+        &finite,
+        [
+            (0, 1, vec![0, 0]),
+            (1, 0, vec![0, 0]),
+            (1, 2, vec![0, 0]),
+            (2, 1, vec![0, 0]),
+            (2, 0, vec![0, 1]),
+            (0, 2, vec![-1, 0]),
+        ],
+    )?;
     let lap = lifted.walk(0, &[1, 2, 0])?;
     assert_eq!(lap.permutation().images(), [1, 0]);
     assert_eq!(lap.offsets(), [0, 1]);
@@ -356,7 +465,8 @@ Four laps restore the finite permutation while shifting the register. Bounded se
 
 ```rust
 use music_comp_discrete_maths::{
-    fibre::Projection, graph::Graph,
+    fibre::Projection,
+    graph::Graph,
     group::{FiniteAction, Permutation, PermutationGroup},
     transport::{Connection, IntegerConnection},
 };
@@ -367,16 +477,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let projection = Projection::new(3, [0, 1, 2].repeat(4))?;
     let id = Permutation::identity(4);
     let cycle = Permutation::new(vec![1, 2, 3, 0])?;
-    let finite = Connection::new(&graph, &projection, [
-        (0, 1, id.clone()), (1, 0, id.clone()),
-        (1, 2, id.clone()), (2, 1, id),
-        (2, 0, cycle.clone()), (0, 2, cycle.inverse()),
-    ])?;
-    let lift = IntegerConnection::new(&finite, [
-        (0, 1, vec![0; 4]), (1, 0, vec![0; 4]),
-        (1, 2, vec![0; 4]), (2, 1, vec![0; 4]),
-        (2, 0, vec![0, 0, 0, 1]), (0, 2, vec![-1, 0, 0, 0]),
-    ])?;
+    let finite = Connection::new(
+        &graph,
+        &projection,
+        [
+            (0, 1, id.clone()),
+            (1, 0, id.clone()),
+            (1, 2, id.clone()),
+            (2, 1, id),
+            (2, 0, cycle.clone()),
+            (0, 2, cycle.inverse()),
+        ],
+    )?;
+    let lift = IntegerConnection::new(
+        &finite,
+        [
+            (0, 1, vec![0; 4]),
+            (1, 0, vec![0; 4]),
+            (1, 2, vec![0; 4]),
+            (2, 1, vec![0; 4]),
+            (2, 0, vec![0, 0, 0, 1]),
+            (0, 2, vec![-1, 0, 0, 0]),
+        ],
+    )?;
     let four_laps = [1, 2, 0].repeat(4);
     let zero = lift.walk(0, &[])?;
     let four = lift.walk(0, &four_laps)?;
@@ -392,8 +515,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let witnesses: Vec<_> = action.transporters(0, 0)?.collect();
     assert_eq!(witnesses, [&Permutation::identity(4)]);
 
-    let path = lift.shortest_lift_by((0, 0), (0, 1), 32,
-        |_, k| (0..=1).contains(&k), |_, _| true)?.unwrap();
+    let path = lift
+        .shortest_lift_by((0, 0), (0, 1), 32, |_, k| (0..=1).contains(&k), |_, _| true)?
+        .unwrap();
     assert_eq!(path.len() - 1, 12);
     assert_eq!(path.last(), Some(&(0, 1)));
 

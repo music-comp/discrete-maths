@@ -1,6 +1,8 @@
-# Getting started
+# Getting started with a cycle of three-semitone steps
 
-How can a note return to C while rising an octave? Follow a small cycle and keep track of the register as well as the position.
+Start on middle C. Play four jumps of three semitones each, all going up.
+You land on C again, an octave higher. How can a program keep track of
+both the return to C and the rise in register?
 
 ## Create a project
 
@@ -45,11 +47,20 @@ position 9, register 4
 position 0, register 5
 ```
 
-Positions count semitones from C in a twelve-step period. Each move adds three semitones. At the final move, position zero returns and the carry raises the register by one. The pair records both parts of the result.
+Read those rows as E♭4, F♯4, A4 and C5. We chose C as position zero
+and numbered the twelve positions in semitones. On the last jump,
+`9 + 3` reaches 12. The function returns `(1, 0)`. The first number
+is the **carry**, the number of octave boundaries crossed with direction.
+The second is the new position. Add the carry to 4 and you get octave 5.
 
 ## Predict a downward crossing
 
-What happens if the shift is `-3` and the starting position is `0`? Predict the first line, then change the shift and run again. The first line is `position 9, register 3`. A negative carry moves into the previous register.
+Predict the first note if you start on C4 and go down three semitones.
+Change the last argument in `translate_with_carry(12, position, 3)`
+to `-3` and run `cargo run` again.
+
+The first line is `position 9, register 3`. That's A3. A carry of −1
+takes you into the previous octave. After four jumps you reach C3.
 
 Keep the carry when updating the register. Discarding it makes a downward crossing appear to rise within the same register. Supply a positive period and a position in `0..period` to `translate_with_carry`.
 

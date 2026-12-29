@@ -48,6 +48,8 @@ for contracts on the individual modules.
 
 The [advanced studies](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/docs/advanced-studies.md)
 explore finite actions, fibres and returns with small runnable programs.
+For acoustics, compare [exact frequency ratios](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/ratio.rs)
+with [distances on a tuning grid](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/src/logarithmic.rs).
 
 The crate is available independently of mt-rs. It requires Rust 1.91 or later.
 See [LICENSE](https://github.com/music-comp/discrete-maths/blob/release/0.2.x/LICENSE)
