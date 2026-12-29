@@ -77,3 +77,7 @@ Duncan confirmed the independent `planning` branch and `.worktrees/planning/proj
 ## Project05 planning
 
 Duncan confirmed the existing `planning` worktree at `.worktrees/planning/project05-transporters-and-lifts/` with `project-plan.md`, `ledger.md` and the standard arc and slice layout at kickoff. Durable slice evidence belongs in the owning slice’s `artifacts/` directory.
+
+## Project06 planning
+
+Duncan confirmed the existing `planning` branch and `.worktrees/planning/project06-rhythm/` for Rhythm and Musical Time. Keep `project-plan.md` and `ledger.md` at the project root. Open the standard arc and slice records as work begins. Durable slice evidence belongs in the owning `sliceNN-<slug>/artifacts/` directory.
