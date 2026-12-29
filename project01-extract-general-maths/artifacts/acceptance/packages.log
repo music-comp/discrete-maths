@@ -1,0 +1,10 @@
+music-comp-discrete-maths-0.1.0 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae 762e4a6f2c096801f7adcdbe8508bfa872feeaabb2b248114611572724817986 rust_files=20, manifest, licence, README, registry and lock verified
+stable: pulses [0, 2, 7, 9] gaps [2, 5, 2, 3] carry +/-1 and both invalid inputs checked
+1.91.0: pulses [0, 2, 7, 9] gaps [2, 5, 2, 3] carry +/-1 and both invalid inputs checked
+music-comp-mt-0.8.0 99dfc2d3467dce4cdadc79dd3065912e9bc434d5 783ca35ce92944559c060f2e6b3f95162e02f3f9c8bfdd5f1b3ef46844bce4d4 rust_files=163, manifest, licence, README, registry and lock verified
+music-comp-mt-cli-0.8.0 99dfc2d3467dce4cdadc79dd3065912e9bc434d5 0871360416fa9994f7ac959d7a37837d830afd7daf2b0874f46629dc8217cce9 rust_files=4, manifest, licence, README, registry and lock verified
+music-comp-discrete-maths-0.2.0 8aa82260acb8352100c041dd85f25df7531a9b37 76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c rust_files=42, manifest, licence, README, registry and lock verified
+stable: pulses [0, 2, 7, 9] gaps [2, 5, 2, 3] carry +/-1 and both invalid inputs checked
+1.91.0: pulses [0, 2, 7, 9] gaps [2, 5, 2, 3] carry +/-1 and both invalid inputs checked
+music-comp-mt-0.9.0 f52038140b11a9008de622356bb6ddf3116bdc36 8e491275dea9a9cc9a6e189b4c9cec258f64965ba5a927b20006da0c88951cba rust_files=189, manifest, licence, README, registry and lock verified
+music-comp-mt-cli-0.9.0 f52038140b11a9008de622356bb6ddf3116bdc36 0fae88b377df93b7a9fc1c0837925871e19a0cc6c8c43930191477e3de712021 rust_files=6, manifest, licence, README, registry and lock verified

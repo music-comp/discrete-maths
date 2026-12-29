@@ -1,0 +1,53 @@
+dm01 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae
+dm01-stable-fmt.log exit status: 0 0 passed 0 ignored
+dm01-stable-lint.log exit status: 0 0 passed 0 ignored
+dm01-stable-doc.log exit status: 0 0 passed 0 ignored
+dm01-stable-tests.log exit status: 0 71 passed 0 ignored
+dm01-stable-package.log exit status: 0 0 passed 0 ignored
+dm01-1.91.0-fmt.log exit status: 1 0 passed 0 ignored
+dm01-1.91.0-lint.log exit status: 1 0 passed 0 ignored
+dm01-1.91.0-doc.log exit status: 0 0 passed 0 ignored
+dm01-1.91.0-tests.log exit status: 0 71 passed 0 ignored
+dm01-1.91.0-package.log exit status: 0 0 passed 0 ignored
+mt08 99dfc2d3467dce4cdadc79dd3065912e9bc434d5
+mt08-stable-workspace.log exit status: 0 1131 passed 0 ignored
+mt08-stable-default.log exit status: 0 1035 passed 0 ignored
+mt08-stable-midi.log exit status: 0 1041 passed 0 ignored
+mt08-stable-serde.log exit status: 0 1057 passed 0 ignored
+mt08-stable-midi,serde.log exit status: 0 1063 passed 0 ignored
+mt08-stable-lint.log exit status: 0 0 passed 0 ignored
+mt08-stable-docs.log exit status: 0 0 passed 0 ignored
+mt08-stable-package.log exit status: 0 0 passed 0 ignored
+mt08-1.91.0-workspace.log exit status: 0 1131 passed 0 ignored
+mt08-1.91.0-default.log exit status: 0 1035 passed 0 ignored
+mt08-1.91.0-midi.log exit status: 0 1041 passed 0 ignored
+mt08-1.91.0-serde.log exit status: 0 1057 passed 0 ignored
+mt08-1.91.0-midi,serde.log exit status: 0 1063 passed 0 ignored
+mt08-1.91.0-package.log exit status: 0 0 passed 0 ignored
+dm02 8aa82260acb8352100c041dd85f25df7531a9b37
+dm02-stable-fmt.log exit status: 0 0 passed 0 ignored
+dm02-stable-lint.log exit status: 0 0 passed 0 ignored
+dm02-stable-doc.log exit status: 0 0 passed 0 ignored
+dm02-stable-tests.log exit status: 0 157 passed 0 ignored
+dm02-stable-package.log exit status: 0 0 passed 0 ignored
+dm02-1.91.0-fmt.log exit status: 1 0 passed 0 ignored
+dm02-1.91.0-lint.log exit status: 1 0 passed 0 ignored
+dm02-1.91.0-doc.log exit status: 0 0 passed 0 ignored
+dm02-1.91.0-tests.log exit status: 0 157 passed 0 ignored
+dm02-1.91.0-package.log exit status: 0 0 passed 0 ignored
+mt09 f52038140b11a9008de622356bb6ddf3116bdc36
+mt09-stable-workspace.log exit status: 0 1183 passed 0 ignored
+mt09-stable-default.log exit status: 0 1080 passed 0 ignored
+mt09-stable-midi.log exit status: 0 1086 passed 0 ignored
+mt09-stable-serde.log exit status: 0 1103 passed 0 ignored
+mt09-stable-midi,serde.log exit status: 0 1109 passed 0 ignored
+mt09-stable-lint.log exit status: 0 0 passed 0 ignored
+mt09-stable-docs.log exit status: 0 0 passed 0 ignored
+mt09-stable-package.log exit status: 0 0 passed 0 ignored
+mt09-1.91.0-workspace.log exit status: 0 1183 passed 0 ignored
+mt09-1.91.0-default.log exit status: 0 1080 passed 0 ignored
+mt09-1.91.0-midi.log exit status: 0 1086 passed 0 ignored
+mt09-1.91.0-serde.log exit status: 0 1103 passed 0 ignored
+mt09-1.91.0-midi,serde.log exit status: 0 1109 passed 0 ignored
+mt09-1.91.0-package.log exit status: 0 0 passed 0 ignored
+Error: "4 failed checks"

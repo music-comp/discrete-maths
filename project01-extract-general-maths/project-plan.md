@@ -16,7 +16,9 @@ A composer writes C G D A. As **ordered notes**, these give three ascending gaps
 
 ## Scope and authority
 
-**[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). Post-fix hosted checks, registry delivery, historical timing scope and project-level acceptance remain open.
+**29 December 2026 · Technical review complete.** [Proposed completion](closing-report.md) · [Independent review](cdc-verification.md) · [Ledger](ledger.md). Duncan’s formal decision remains open. The following arc notes record the status on their respective dates.
+
+**[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). At this checkpoint the hosted checks, registry delivery, historical timing scope and project-level acceptance were still open.
 
 **Arc06 closed locally · 24 December 2026.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). The [full fixes pass](backlog.md) followed the two Arc06 assignments.
 
@@ -145,7 +147,15 @@ The [ledger](ledger.md) governs completion. All six capabilities must compose in
 
 CC supplies per-row evidence and `closing-report.md` as proposed completion. CDC independently reproduces and records slice review in `cdc-verification.md`. CDC assembles the arc close with a fresh independent context or Duncan checking composition. Project completion requires independent system review and Duncan's explicit acceptance. Preserve each issued prompt, name a new `cc-prompt-iterationNN.md` for corrections, and stop at five refinement passes for re-scoping. Each close compares delivered scope with the originating commitments, reports omissions and updates the parent by dated amendment. Do not create success records in advance.
 
+## Paired project acceptance · 29 December 2026
+
+Duncan authorised the [Autonomous Mode review](artifacts/acceptance/assignment.md) through the technical verdict on P07–P16 with mt-rs Project08. DM-05 and MT-05 move to Project06 · Rhythm and Musical Time. No change to active extraction scope. Duncan retains final acceptance.
+
 ## Version History
+
+- **v1.25 · 2026-12-29.** [Technical review](closing-report.md) completed on both release pairs. Original migration proposed for acceptance. Duncan retains the decision. MT-08 records later guide drift.
+
+- **v1.24 · 2026-12-29.** Open the paired review. Preserve the original 0.1.x and 0.8.x migration pair separately from the latest releases.
 
 - **v1.23 · 2026-12-29.** [Reader documentation](arc08-release-documentation/closing-report.md) completed locally at `28aeffd` for [DM-11](backlog.md#dm-11-readme-and-introductory-how-to). Earlier project verdicts stand. Live links and registry verification remain release work.
 - **v1.22 · 2026-12-24.** [Paired repairs](arc07-full-fixes-pass/closing-report.md) closed locally at 2f32bf2 and e048196. Preserve the six extraction verdicts and the open project gates.

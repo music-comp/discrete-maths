@@ -1,0 +1,52 @@
+dm01 README.md 18 Rust blocks
+dm01 stable: 18 passed / 18 explicit Rust fences, exit status: 0
+music-comp-discrete-maths v0.1.0
+dm01 1.91.0: 18 passed / 18 explicit Rust fences, exit status: 0
+music-comp-discrete-maths v0.1.0
+mt08 README.md 25 Rust blocks
+mt08 01-orientation.md 1 Rust blocks
+mt08 02-representations.md 3 Rust blocks
+mt08 03-core-and-parsing.md 5 Rust blocks
+mt08 04-harmony-and-analysis.md 3 Rust blocks
+mt08 05-oth-sets-and-stacks.md 6 Rust blocks
+mt08 06-oth-fibers-and-geometry.md 4 Rust blocks
+mt08 07-oth-modes-and-functional-views.md 5 Rust blocks
+mt08 08-set-class.md 4 Rust blocks
+mt08 09-assignment-and-harmonization.md 4 Rust blocks
+mt08 10-figured-bass-and-counterpoint.md 4 Rust blocks
+mt08 11-cli-and-midi-examples.md 0 Rust blocks
+mt08 12-maintenance-and-release.md 1 Rust blocks
+mt08 stable: 67 passed / 65 explicit Rust fences, exit status: 0
+music-comp-mt v0.8.0
+music-comp-discrete-maths v0.1.0
+mt08 1.91.0: 67 passed / 65 explicit Rust fences, exit status: 0
+music-comp-mt v0.8.0
+music-comp-discrete-maths v0.1.0
+dm02 README.md 1 Rust blocks
+dm02 getting-started.md 1 Rust blocks
+dm02 advanced-studies.md 12 Rust blocks
+dm02 stable: 14 passed / 14 explicit Rust fences, exit status: 0
+music-comp-discrete-maths v0.2.0
+dm02 1.91.0: 14 passed / 14 explicit Rust fences, exit status: 0
+music-comp-discrete-maths v0.2.0
+mt09 README.md 1 Rust blocks
+mt09 01-orientation.md 1 Rust blocks
+mt09 02-representations.md 3 Rust blocks
+mt09 03-core-and-parsing.md 5 Rust blocks
+mt09 04-harmony-and-analysis.md 3 Rust blocks
+mt09 05-oth-sets-and-stacks.md 6 Rust blocks
+mt09 06-oth-fibers-and-geometry.md 4 Rust blocks
+mt09 07-oth-modes-and-functional-views.md 5 Rust blocks
+mt09 08-set-class.md 4 Rust blocks
+mt09 09-assignment-and-harmonization.md 4 Rust blocks
+mt09 10-figured-bass-and-counterpoint.md 4 Rust blocks
+mt09 11-cli-and-midi-examples.md 0 Rust blocks
+mt09 12-maintenance-and-release.md 1 Rust blocks
+mt09 getting-started.md 1 Rust blocks
+mt09 advanced-studies.md 18 Rust blocks
+mt09 stable: 60 passed / 60 explicit Rust fences, exit status: 0
+music-comp-mt v0.9.0
+music-comp-discrete-maths v0.2.0
+mt09 1.91.0: 60 passed / 60 explicit Rust fences, exit status: 0
+music-comp-mt v0.9.0
+music-comp-discrete-maths v0.2.0

@@ -1,0 +1,108 @@
+discrete-maths 0.1.0 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae
+music-comp-discrete-maths v0.1.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/dm01)
+music-comp-discrete-maths	0.1.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/dm01/Cargo.toml
+https://github.com/music-comp/discrete-maths/actions/runs/52030992699	main	1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae	success	push
+check (1.91.0)	success
+check (stable)	success
+https://github.com/music-comp/discrete-maths/actions/runs/51995954749	release/0.1.x	1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae	success	push
+check (stable)	success
+check (1.91.0)	success
+mt-rs 0.8.0 99dfc2d3467dce4cdadc79dd3065912e9bc434d5
+music-comp-mt v0.8.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt08/crates/mt)
+music-comp-discrete-maths v0.1.0
+music-comp-mt-cli v0.8.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt08/crates/mt-cli)
+music-comp-mt v0.8.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt08/crates/mt) (*)
+music-comp-discrete-maths	0.1.0	registry+https://github.com/rust-lang/crates.io-index	/Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/music-comp-discrete-maths-0.1.0/Cargo.toml
+music-comp-mt	0.8.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt08/crates/mt/Cargo.toml
+music-comp-mt-cli	0.8.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt08/crates/mt-cli/Cargo.toml
+Notes:              D3 A3 G4 C5
+Pitch classes:      [0, 2, 7, 9]
+Spacing:            verified
+
+OTH
+  Symbol:           C⟨5⟩/D
+  Generating root:  C
+  Perspective:      Quintal
+  Inversion:        1
+  Intervals:        <7,7,7>
+  Open position:    C G D A
+  Dual:             A⟨4⟩
+  Orbit:            Q777
+
+Natural scale
+  Parent key:       G major
+  Mode:             C Lydian
+  Notes:            C D E F♯ G A B
+
+Jazz
+  Symbol:           D7sus4
+https://github.com/music-comp/mt-rs/actions/runs/52030999253	main	99dfc2d3467dce4cdadc79dd3065912e9bc434d5	success	push
+Check & Lint	success
+MSRV 1.91.0 tests (ubuntu-latest)	success
+Stable tests (ubuntu-latest)	success
+Stable tests (macos-26-intel)	success
+Coverage	success
+Stable tests (windows-latest)	success
+https://github.com/music-comp/mt-rs/actions/runs/52029920567	release/0.8.x	99dfc2d3467dce4cdadc79dd3065912e9bc434d5	success	push
+Check & Lint	success
+MSRV 1.91.0 tests (ubuntu-latest)	success
+Coverage	success
+Stable tests (ubuntu-latest)	success
+Stable tests (windows-latest)	success
+Stable tests (macos-26-intel)	success
+discrete-maths 0.2.0 8aa82260acb8352100c041dd85f25df7531a9b37
+music-comp-discrete-maths v0.2.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/dm02)
+music-comp-discrete-maths	0.2.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/dm02/Cargo.toml
+https://github.com/music-comp/discrete-maths/actions/runs/52595890502	main	8aa82260acb8352100c041dd85f25df7531a9b37	success	push
+check (1.91.0)	success
+check (stable)	success
+https://github.com/music-comp/discrete-maths/actions/runs/52595646606	release/0.2.x	8aa82260acb8352100c041dd85f25df7531a9b37	success	push
+check (1.91.0)	success
+check (stable)	success
+mt-rs 0.9.0 f52038140b11a9008de622356bb6ddf3116bdc36
+music-comp-mt v0.9.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt09/crates/mt)
+music-comp-discrete-maths v0.2.0
+music-comp-mt-cli v0.9.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt09/crates/mt-cli)
+music-comp-mt v0.9.0 (/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt09/crates/mt) (*)
+music-comp-discrete-maths	0.2.0	registry+https://github.com/rust-lang/crates.io-index	/Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/music-comp-discrete-maths-0.2.0/Cargo.toml
+music-comp-mt	0.9.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt09/crates/mt/Cargo.toml
+music-comp-mt-cli	0.9.0	workspace	/private/tmp/paired-acceptance-e7c1f57-e9c4c194/mt09/crates/mt-cli/Cargo.toml
+Notes:              D3 A3 G4 C5
+Pitch classes:      [0, 2, 7, 9]
+Spacing:            verified
+
+OTH
+  Symbol:           C⟨5⟩/D
+  Generating root:  C
+  Perspective:      Quintal
+  Inversion:        1
+  Intervals:        <7,7,7>
+  Open position:    C G D A
+  Dual:             A⟨4⟩
+  Orbit:            Q777
+
+Natural scale
+  Parent key:       G major
+  Mode:             C Lydian
+  Notes:            C D E F♯ G A B
+
+Jazz
+  Symbol:           D7sus4
+Partial  Frequency (Hz)  Note  MIDI  Cents
+      1         110.000  A     A2     0.00
+      2         220.000  A     A3     0.00
+      3         330.000  E     E4    +1.96
+      4         440.000  A     A4     0.00
+      5         550.000  C♯    C♯5  -13.69
+      6         660.000  E     E5    +1.96
+      7         770.000  G     G5   -31.17
+https://github.com/music-comp/mt-rs/actions/runs/52598477865	main	f52038140b11a9008de622356bb6ddf3116bdc36	success	push
+Check & Lint	success
+Stable tests (ubuntu-latest)	success
+Coverage	success
+MSRV 1.91.0 tests (ubuntu-latest)	success
+https://github.com/music-comp/mt-rs/actions/runs/52597701135	release/0.9.x	f52038140b11a9008de622356bb6ddf3116bdc36	success	push
+Check & Lint	success
+MSRV 1.91.0 tests (ubuntu-latest)	success
+Coverage	success
+Stable tests (ubuntu-latest)	success

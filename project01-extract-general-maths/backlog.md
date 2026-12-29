@@ -76,7 +76,7 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 ### DM-05 · Historical rhythm calculations
 
-**Awaiting scope decision from Duncan.** [Timing evidence](arc06-assignment-and-optimal-paths/slice02-optimisation-adoption/artifacts/files.md#timing-disposition). Two retired operations have no current callers. Decide whether to commission checked duration ratios and conversion from ticks to elapsed time, including rounding, invalid tempo and overflow. This is a possible extension, separate from repairs to current behaviour.
+**Deferred by Duncan on 29 December 2026 to discrete-maths Project06 · Rhythm and Musical Time.** [Timing evidence](arc06-assignment-and-optimal-paths/slice02-optimisation-adoption/artifacts/files.md#timing-disposition) · [MT-05](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/backlog.md#mt-05--historical-timing-scope). The retired Duration::to_ticks and duration_to_ms have no active callers. When Project06 opens, revisit credit, dotted and triplet ratios, non-divisible PPQ, tempo validation, rounding, accuracy and overflow. The decision settles this migration’s scope. It neither starts Project06 nor restores playback.
 
 ### DM-06 · Verify the corrected workflow on GitHub
 
