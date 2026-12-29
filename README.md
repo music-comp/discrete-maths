@@ -12,6 +12,21 @@ Discrete mathematics for music, rhythms and other cyclic structures. Use it to
 measure cyclic gaps, move through a collection with register carry, and work
 with finite graphs and their lifted paths.
 
+## Capabilities
+
+Version 0.2.0 is in development on this branch.
+
+| Name | Description | Introduced in |
+|---|---|---|
+| Cyclic movement | Measure gaps between notes or beats and count crossings of an octave or bar. | 0.1.0 |
+| Patterns and sets | Find distinct rotations of a pattern or compare pitch sets under transposition and reflection. | 0.1.0 |
+| Acoustics | Calculate harmonic frequencies, combine exact ratios and find the nearest pitch in a tuning. | 0.2.0 |
+| Scalar transposition | Move by scale steps and track where each voice lands across octaves. | 0.2.0 |
+| Voice assignment | Match voices between two chords to minimise total movement. | 0.1.0 |
+| Graphs and paths | Find shortest routes and identify the points that lie on many of them. | 0.1.0 |
+| Group actions | Find which permutations preserve a pattern and which transform it into another. | 0.2.0 |
+| Fibres and transport | Compare how different paths to the same chord affect its voicing and register. | 0.2.0 |
+
 ## Try it
 
 With Rust 1.91 or later and Git installed, add this dependency under
