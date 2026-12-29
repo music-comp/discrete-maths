@@ -13,7 +13,18 @@ Both Rust versions passed all six configurations locally, including 1,114 all-fe
 - [x] Audit both complete libraries together, including inherited code, the CLI, examples, package contents, dependencies, documentation, workflows and test infrastructure. Review every arc and slice ledger, correction, verification, retrospective and closing report alongside open issues and new changes on main. Include findings outside the extraction itself.
 - [x] Give each finding one owning repository, evidence, impact, reproduction, expected behaviour and a regression check. Link matching entries across repositories. Recheck earlier corrections against the final pair. Separate already fixed items, genuine defects, research hypotheses and release prerequisites.
 - [x] Fix every confirmed defect. Record the repair commit and independent result beside each item. Explain any false positive or duplicate. Keep unresolved items visible until fixed or explicitly deferred by Duncan with a reason and a condition for reopening.
-- [ ] Complete hosted platform checks on the new pair (DM-06) and ordinary unpatched installation (DM-04 and MT-03). Local source, staged delivery and musical comparisons passed.
+- [x] Verify the corrected GitHub workflows on the paired migration commits (DM-06 and MT-06).
+- [x] Verify the ordinary maths dependency in a fresh client and mt-rs (DM-04). The mt-rs package release remains tracked in MT-03.
+
+## Release checklist for discrete-maths 0.2.0
+
+**Published 29 December 2026.** [Crates.io](https://crates.io/crates/music-comp-discrete-maths/0.2.0) · [GitHub release](https://github.com/music-comp/discrete-maths/releases/tag/0.2.0) · [Rust API](https://docs.rs/music-comp-discrete-maths/)
+
+- [x] Reviewed the changes since 0.1.0. The Rust source additions leave existing definitions in place. Checked licences, attribution and the 54-file package. Switched both dependency examples to `music-comp-discrete-maths = "0.2"` and linked the version-free API page.
+- [x] Verified [release CI](https://github.com/music-comp/discrete-maths/actions/runs/52595646606) and [main CI](https://github.com/music-comp/discrete-maths/actions/runs/52595890502) on stable and Rust 1.91. Both branches and the annotated tag `0.2.0` resolve to `8aa82260acb8352100c041dd85f25df7531a9b37`.
+- [x] Ran clean locked packaging and publication dry run with Cargo 1.95.0. Published the crate and compared the public download byte for byte with the verified archive. Its VCS revision matches the tag. The registry and archive SHA-256 agree at `76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c`.
+- [x] Verified the rendered README, docs.rs and all 14 Rust programs from the README and guides on Rust 1.91 and stable against both the candidate archive and the registry.
+- [x] Verified [mt-rs](https://github.com/music-comp/mt-rs/tree/release/0.9.x) with a fresh registry lock, one copy of the release, all-feature tests and a local CLI install. Project04 remains open.
 
 ## Current entries
 
@@ -31,7 +42,7 @@ Add findings here as they arise. Keep the full pass first and preserve closed en
 - [x] **Local replay.** Both compilers passed the [package and reader checks](arc08-release-documentation/artifacts/package-review.md).
 - [x] **Verify the reader’s path after delivery.** Follow the README and guide from scratch as an external user. Run every retained snippet, command and linked example with the stated features on minimum and stable Rust. Check output, links and anchors on GitHub and in the package preview. Verify the `music-comp-discrete-maths` package preview and its explicit Cargo `include` list. Ensure readers can reach the guide and example assets from the packaged README. Keep the walkthrough usable without `mt-rs`.
 
-- [ ] **Registry follow-up.** After publication, check the registry rendering of the new README and resolve the published 0.2.0 dependency in a clean application.
+- [x] **Registry follow-up.** Verified the rendered README and fresh applications against crates.io. See the [release checklist](#release-checklist-for-discrete-maths-020).
 
 ### DM-01 · Reconcile every mathematical operation
 
@@ -61,8 +72,7 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 ### DM-04 · Provider release dependency
 
-**Waiting for release decision.** Verify the approved provider archive, version, notices, checksums and external clients. The normal mt-rs build needs the released provider on crates.io. Coordinate with [MT-03](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/backlog.md). Publication needs separate authorisation.
-
+**Complete.** The [release checklist](#release-checklist-for-discrete-maths-020) records the public download, checksum and unpatched downstream verification. [MT-03](https://github.com/music-comp/mt-rs/blob/planning/project08-discrete-maths-migration/backlog.md) covers the separate mt-rs release.
 
 ### DM-05 · Historical rhythm calculations
 
@@ -70,7 +80,7 @@ Repeat with matching compiler, target, feature set, test binaries and coverage t
 
 ### DM-06 · Verify the corrected workflow on GitHub
 
-**Open until the corrected commits run on GitHub.** Checkout v6 replaces the deprecated runtime at 2f32bf2 and 98aeec4. The adopter pins that provider in its nested checkout and updates the main-only Codecov action. Local workflow and dependency checks passed. When authorised, push the provider first, confirm its exact SHA and then run the consumer against it. Verify every platform job. The main-only upload remains outside release-branch CI.
+**Verified.** [The provider run](https://github.com/music-comp/discrete-maths/actions/runs/51811031814) passed both jobs at `2f32bf2`. [The mt-rs run](https://github.com/music-comp/mt-rs/actions/runs/51811038408) passed all six jobs at `e0481968`. That commit contains the workflow from `98aeec4` unchanged and its checkout action selects exactly `2f32bf2`. These historical results cover the migration workflows. The main-only Codecov upload and the next release candidates require separate checks.
 
 ## Next project · Musical transport
 
