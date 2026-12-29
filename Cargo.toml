@@ -7,7 +7,7 @@ license = "MIT"
 description = "Discrete mathematical operations for music and other cyclic structures"
 repository = "https://github.com/music-comp/discrete-maths"
 readme = "README.md"
-include = ["Cargo.toml", "Cargo.lock", "src/**", "tests/**", "examples/four_returns/**", "README.md", "LICENSE", "NOTICE.md"]
+include = ["Cargo.toml", "Cargo.lock", "src/**", "tests/**", "examples/four_returns/**", "docs/getting-started.md", "docs/advanced-studies.md", "README.md", "LICENSE", "NOTICE.md"]
 
 [dependencies]
 petgraph = { version = "0.8.3", default-features = false, features = ["std"] }
