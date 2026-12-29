@@ -19,6 +19,6 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
-| DA11 | Exact positive ratio composition | Check reduced products and both quotient directions, including cancellation and genuine overflow, against independent integer arithmetic. | correctness-grade | Arc04 | open | [A1](arc04-exact-interval-arithmetic/ledger.md) | Retain D1 reduction. |
-| DA12 | Musical adoption | Derive the rising fifths, complementary fourths and 81/80 from the same series. Retain existing demonstration results. | correctness-grade | Arc04 | open | [A2](arc04-exact-interval-arithmetic/ledger.md) | Preserve register. |
-| DA13 | Combined checkpoint | Verify packaged maths in both mt-rs builds, previous harmonics behaviour and independent review. | correctness-grade | Arc04 | open | [A3](arc04-exact-interval-arithmetic/ledger.md) | Local only. |
+| DA11 | Exact positive ratio composition | Check reduced products and both quotient directions, including cancellation and genuine overflow, against independent integer arithmetic. | correctness-grade | Arc04 | done | [A1](arc04-exact-interval-arithmetic/closing-report.md#acceptance-walk) | Retain D1 reduction. |
+| DA12 | Musical adoption | Derive the rising fifths, complementary fourths and 81/80 from the same series. Retain existing demonstration results. | correctness-grade | Arc04 | done | [A2](arc04-exact-interval-arithmetic/closing-report.md#acceptance-walk) | Preserve register. |
+| DA13 | Combined checkpoint | Verify packaged maths in both mt-rs builds, previous harmonics behaviour and independent review. | correctness-grade | Arc04 | done | [A3](arc04-exact-interval-arithmetic/closing-report.md#acceptance-walk) | Local only. |

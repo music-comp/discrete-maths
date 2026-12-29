@@ -1,6 +1,6 @@
 ---
 project: project04-acoustics
-version: '1.9'
+version: '1.10'
 status: open
 depends-on: ["music-comp-discrete-maths 0.1.0 public baseline"]
 blocks: ["music-comp/mt-rs project10-harmonics, by paired increment"]
@@ -83,7 +83,7 @@ On 29 December 2026 Duncan commissioned [Arc04](arc04-exact-interval-arithmetic/
 
 ## Authority and evidence
 
-[Arc03](arc03-explicit-periodic-grids/closing-report.md) closed locally. The initial harmonics checkpoint is recorded. Project04 remains open.
+[Arc04](arc04-exact-interval-arithmetic/closing-report.md) closed locally after the initial harmonics checkpoint. The exact interval pair passed at discrete-maths `39fe0a5` and mt-rs `ebcfa3d`. Project04 remains open. Use the [new package record](arc04-exact-interval-arithmetic/artifacts/replay.md) for this pair. The earlier UAT archive lacks the checked interval methods.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
@@ -100,3 +100,4 @@ Use the confirmed `planning` branch at `.worktrees/planning/project04-acoustics/
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. The initial harmonics checkpoint is recorded. Project04 remains open.
 - **1.8 · 28 December 2026** — Combine the accepted D3 work with Project05 on local release/0.2.x. Recheck both sets of operations and stage one package for mt-rs without changing the accepted checkpoint.
 - **1.9 · 29 December 2026** — Open the commissioned fourth arc, including the mt-rs 0.9.x adopter, with separate acceptance from D1–D3.
+- **1.10 · 29 December 2026** — Close Arc04 after the paired consumer, package and independent composition checks. DA11–13 passed. Keep the historical UAT receipt, the original D1–D3 evidence and the standing project.

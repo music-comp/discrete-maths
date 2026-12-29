@@ -17,3 +17,5 @@ Use the independent widened reference in the study and exercise nontrivial facto
 ## Version history
 
 - **1.0 · 29 December 2026** — Pair exact arithmetic with its two consuming demonstrations.
+
+- **1.1 · 29 December 2026** — [Slice01](slice01-exact-intervals/closing-report.md) closed at planning `13202a7`. Existing Project10 fixtures required byte-compatible fifths output. The new two-route demonstration has its own example. The previous UAT extraction lacked the exact API, so the adoption guide now stages the reviewed archive. The scope and single-slice design were unchanged.
